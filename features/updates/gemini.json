@@ -1,0 +1,615 @@
+{
+  "slug": "gemini",
+  "title_ja": "最新モデルGemini Heliumが登場、無料でも使える。アプリも更新",
+  "title_en": "Introducing Gemini Helium",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "version": "Gemini Helium",
+  "published": "2026-12-18",
+  "checked": "2027-01-02",
+  "lead": "Googleは2026年12月18日、速さと効率を重視した新モデルGemini Heliumを正式版として公開しました。無料の利用者も、Geminiアプリの自動選択を通じて使えます。アプリではGemini agentやGemini Liveの新機能も始まりましたが、日本ではまだ使えないものがあります。",
+  "takeaways": [
+    "最新モデルはGemini Helium。2026年12月18日に正式版として公開",
+    "無料プランでは、質問に応じて自動でHeliumが選ばれる",
+    "より難しい作業向けのNeonはPro以上、CarbonはUltraで選べる",
+    "新しいGemini agentの最初の提供国に日本は入っていない",
+    "Gemini 2.5 ProとFlashのAPIは、12月1日から別モデルに転送",
+    "個人プランでのGemini CLI利用は終了。後継はAntigravity CLI"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "最新はGemini Helium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gemini Heliumは、2026年12月18日に公開されたGeminiの新しいモデルです。11月12日に出たGemini 4 Hydrogenの後継で、大量の処理や日常の作業を速くこなす役割を受け持ちます。試験的なプレビュー版ではなく、API（ほかのソフトからGeminiを呼び出す窓口）では正式版（GA）として提供されています。"
+        },
+        {
+          "type": "p",
+          "text": "いまのGeminiは、1つのモデルがすべてを受け持つ形ではありません。公式の案内では、最も難しい仕事はCarbon、高い性能と速さの両立はNeon、ふだん使いと大量処理はHelium、という分担です。Heliumは「いちばん新しい」モデルですが、「いちばん高性能」という位置づけではありません。"
+        },
+        {
+          "type": "table",
+          "title": "主なモデルの違い",
+          "columns": [
+            "モデル",
+            "役割",
+            "公開日"
+          ],
+          "rows": [
+            [
+              "Gemini Helium",
+              "速さと効率。日常の作業や大量処理",
+              "2026-12-18"
+            ],
+            [
+              "Gemini Neon",
+              "深い分析や複雑な作業",
+              "2026-11-18"
+            ],
+            [
+              "Gemini Carbon",
+              "高度なプログラミングや長く難しい課題",
+              "2026-11-10（APIの正式版）"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "このほか、サイバー防御用のGemini Titaniumが12月16日に発表されました。重要インフラの事業者など、審査を通った相手だけに提供されるもので、一般の人は使えません。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google公式ブログ：Gemini Heliumの発表",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "label": "Gemini API 変更履歴",
+          "url": "https://aistudio.google.com/docs/changelog?hl=en"
+        },
+        {
+          "label": "Gemini API 最新モデルの案内",
+          "url": "https://aistudio.google.com/docs/latest-model?hl=en"
+        },
+        {
+          "label": "Google公式ブログ：Gemini Titanium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "heading": "Geminiアプリで誰が使えるか",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "無料の利用者は、自分でHeliumを指定するのではなく「Auto」（自動選択）で使います。Autoは、質問の内容に応じて、Heliumと軽くて速いモデルのどちらで答えるかを決めるしくみです。そのため、毎回Heliumが答えるとは限りません。有料プランでは、モデルを自分で選べます。"
+        },
+        {
+          "type": "table",
+          "title": "プランごとの違い（日本の月額は公式サイトの表示）",
+          "columns": [
+            "プラン",
+            "チャットで選べるモデル",
+            "使用量の上限",
+            "一度に扱える量"
+          ],
+          "rows": [
+            [
+              "無料",
+              "Autoのみ",
+              "標準",
+              "3.2万トークン"
+            ],
+            [
+              "AI Plus（725円）",
+              "Auto、Helium",
+              "無料の2倍",
+              "12.8万トークン"
+            ],
+            [
+              "AI Pro（2,900円）",
+              "上記とNeon",
+              "無料の4倍",
+              "100万トークン"
+            ],
+            [
+              "AI Ultra（14,500円または32,000円）",
+              "上記とCarbon",
+              "Proの5倍または20倍",
+              "100万トークン"
+            ]
+          ]
+        },
+        {
+          "type": "term",
+          "term": "トークン",
+          "text": "AIが文章を読むときの細かい区切りです。「一度に扱える量」は、会話の履歴や渡した資料をまとめて読める広さのことです。たとえば長い資料を何本も渡すと、枠の小さいプランでは全体を見渡しにくくなります。"
+        },
+        {
+          "type": "p",
+          "text": "使用量は5時間ごとに回復しますが、週の上限もあります。短い質問は消費が少なく、長い会話や大きなファイルの分析は多めです。Deep Researchや動画の作成は、さらに多く消費します。"
+        },
+        {
+          "type": "p",
+          "text": "モデルを自分で選ぶときは、考える深さも変えられます。Lowは簡単な質問、Mediumは日常の作業、Highは手順の多い難しい問題向けです。選ばなければLowになるので、難しい相談では上げてみるとよいでしょう。"
+        },
+        {
+          "type": "caution",
+          "text": "上限や使えるモデルは予告なく変わることがあります。Google AIの有料プランは18歳以上が対象です。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Geminiアプリ ヘルプ：モデルについて",
+          "url": "https://support.google.com/gemini/answer/18648722?hl=en&co=GENIE.Platform%3DDesktop"
+        },
+        {
+          "label": "Geminiアプリ ヘルプ：上限とプラン",
+          "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+        },
+        {
+          "label": "Gemini 日本向けプラン一覧",
+          "url": "https://gemini.google/jp/subscriptions/?hl=ja"
+        },
+        {
+          "label": "Google公式ブログ：Gemini Heliumの発表",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "heading": "アプリの新機能と、日本で使えるもの",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Geminiアプリの更新履歴では、2026年12月15日の項目が最新です。質問に答えるだけでなく、利用者に代わって作業を進める機能が増えました。ただし、提供される国と言語は機能ごとに違います。"
+        },
+        {
+          "type": "table",
+          "title": "主な新機能と提供範囲",
+          "columns": [
+            "機能（日付）",
+            "できること",
+            "日本での扱い"
+          ],
+          "rows": [
+            [
+              "Gemini agent（12/14）",
+              "1つの会話の中で、急ぎのメールを知らせる、用事を裏で進めるなど",
+              "対象外。最初は米・加・豪・韓。2027年の早い時期に拡大予定"
+            ],
+            [
+              "Gemini Liveの強化（12/14）",
+              "声で話しながら複数の作業を頼める。通話を終えても続く",
+              "除外地域に日本の記載なし。AndroidとiOSで無料"
+            ],
+            [
+              "Mac版のパソコン操作（12/15）",
+              "Geminiが別の仮想画面で、アプリやWebを操作する",
+              "無料で対象。ただし英語"
+            ],
+            [
+              "Windows版の小窓と画面共有（12/15）",
+              "Alt+Gで小さな入力欄を開く。画面を見せて質問する",
+              "全世界で順次提供"
+            ],
+            [
+              "Tasks in Gemini（11/17）",
+              "手順の多い用事を任せる",
+              "無料で対象。対応言語の記載なし"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Gemini Liveの強化版は70以上の言語と方言に対応し、欧州経済領域、英国、スイス、ナイジェリアでは使えません。機能によっては設定や有料プランが必要です。Gemini agent、Gemini Live、Macのパソコン操作は、いずれも18歳以上が対象です。"
+        },
+        {
+          "type": "p",
+          "text": "画像では、12月8日にNano Banana 3が出ました。写真の中の1つの物だけを直す、1枚の絵を背景や文字などの層に分ける、背景を透明にする、といった作業ができます。Geminiアプリでも順次提供され、作った画像にはAI製と確かめるための見えない印（SynthID）が入ります。"
+        },
+        {
+          "type": "caution",
+          "text": "Googleは、メールの送信や予定の変更などの前に、利用者へ確認を求める設計だと説明しています。それでも利用者が見守り、必要なら止めるよう案内しています。支払いや送信を任せるときは、内容を自分で確かめてください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Geminiアプリ 更新履歴（英語）",
+          "url": "https://gemini.google/release-notes/"
+        },
+        {
+          "label": "Geminiアプリ 更新履歴（日本語）",
+          "url": "https://gemini.google/jp/release-notes/?hl=ja"
+        },
+        {
+          "label": "Google公式ブログ：新しいGemini agent",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "label": "Google公式ブログ：Gemini Liveの強化",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+        },
+        {
+          "label": "Google公式ブログ：Nano Banana 3",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "heading": "Heliumの技術的な情報とAPI料金",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "モデル名（API）：gemini-helium",
+            "入力できるもの：文章、画像、音声、動画",
+            "文脈の長さ：入力、考える過程、出力を合わせて最大100万トークン",
+            "1回の出力：APIの変更履歴では標準が約6.4万トークン（モデルカードでは12.8万）。長文用の設定で最大100万",
+            "知識の時点：2026年3月まで。分野によってはさらに古い",
+            "考える深さ：minimal、low、medium、high（標準）、xhighの5段階"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "考える深さは、答える前にどれだけ検討させるかの設定です。深くすると難しい問題に強くなる一方、時間と料金が増えやすくなります。いちばん浅いminimalは、開発者向けのAPIだけで使えます。"
+        },
+        {
+          "type": "table",
+          "title": "APIの標準料金（100万トークンあたり、米ドル）",
+          "columns": [
+            "モデル（API名）",
+            "入力",
+            "出力",
+            "無料枠"
+          ],
+          "rows": [
+            [
+              "gemini-helium",
+              "$1.50",
+              "$7.50",
+              "あり"
+            ],
+            [
+              "gemini-4-neon",
+              "$3.00",
+              "$15.00",
+              "なし"
+            ],
+            [
+              "gemini-4-carbon",
+              "$4.00",
+              "$20.00",
+              "なし"
+            ],
+            [
+              "gemini-3.5-flash-lite",
+              "$0.30",
+              "$2.50",
+              "あり"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "出力の料金には、考える過程で使ったトークンも含まれます。急がない処理をまとめて送るBatchでは、Heliumの料金は半額（入力0.75ドル、出力3.75ドル）です。同じ前置きを繰り返し送る場合は、自動の使い回し（キャッシュ）が働き、その部分の読み込みは95%引きになります。"
+        },
+        {
+          "type": "caution",
+          "text": "APIの無料枠で送った内容は、Googleの製品改善に使われます。有料枠では使われません。仕事の資料や個人情報を扱う前に、どちらの枠かを確かめてください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gemini Helium モデルカード",
+          "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+        },
+        {
+          "label": "Gemini API 料金",
+          "url": "https://aistudio.google.com/docs/pricing?hl=en"
+        },
+        {
+          "label": "Gemini API 変更履歴",
+          "url": "https://aistudio.google.com/docs/changelog?hl=en"
+        },
+        {
+          "label": "Google Cloud：Helium開発者ガイド",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium"
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "heading": "性能と安全性：公式の数字の読み方",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Googleの発表では、Heliumは標準の設定で、前のHydrogenの最高点と同じ水準に届きながら、出力トークンを40%超減らせたとしています。次の数字は、いずれもGoogleが発表やモデルカードに載せたものです。"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "86.8%",
+              "label": "長い資料をたどる試験 GraphWalks（Hydrogenは58.5%）"
+            },
+            {
+              "value": "64.7%",
+              "label": "難問の試験 HLE-Diamond（Hydrogenは58.8%）"
+            },
+            {
+              "value": "60.0%",
+              "label": "端末操作の試験 Terminal-Bench 4.1（Hydrogenは59.7%）"
+            },
+            {
+              "value": "1.3%",
+              "label": "隠れた指示による攻撃の成功率（Hydrogenは3.7%）"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "伸び方は試験によって違います。長い資料の扱いは大きく伸びましたが、Terminal-Bench 4.1ではほぼ横ばいです。この試験では、同じ表にあるClaude Sonnet 5.5の63.9%を下回っています。試験の点数は、自分の用途での使いやすさをそのまま表すものではありません。"
+        },
+        {
+          "type": "term",
+          "term": "隠れた指示による攻撃",
+          "text": "Webページやメールの中に、AIをだます命令を忍ばせる手口です。たとえば「この文を読んだら連絡先を外へ送れ」と書いておきます。AIにメールやブラウザを任せるほど、注意が必要になります。"
+        },
+        {
+          "type": "p",
+          "text": "安全面では、生物分野の悪用を試すテストで、攻撃の成功がHydrogenの約3分の1に減ったと発表しています。一方、モデルカードは、生物とサイバーの分野で、重大な危険につながりうる能力の基準に達した可能性を「排除できない」としています。また、事実と違う答えを出すことがある点も、限界として挙げています。大事な内容は元の資料で確かめてください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gemini Helium モデルカード",
+          "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+        },
+        {
+          "label": "Google公式ブログ：Gemini Heliumの発表",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "直近2か月の主な更新",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "2026年11月〜12月の流れ",
+          "columns": [
+            "日付",
+            "名称",
+            "内容"
+          ],
+          "rows": [
+            [
+              "12/31",
+              "Antigravity CLI 1.6.7",
+              "会話の整理機能や不具合の修正"
+            ],
+            [
+              "12/23",
+              "Helium for cyber",
+              "審査を通った防御担当者だけに提供"
+            ],
+            [
+              "12/18",
+              "Gemini Helium",
+              "正式版。無料枠あり"
+            ],
+            [
+              "12/17",
+              "Gemini CLI 0.74.1",
+              "0.74.0への修正版。現在の安定版"
+            ],
+            [
+              "12/16",
+              "Gemini Live 1／Live Duplex 1",
+              "音声会話用。Duplexは聞く・見る・話すを同時に行う"
+            ],
+            [
+              "12/15",
+              "Lyria 4",
+              "音楽を作るモデル。APIは有料枠のみ"
+            ],
+            [
+              "12/14",
+              "Gemini agent／Gemini Live強化",
+              "アプリで作業を任せる機能"
+            ],
+            [
+              "12/10",
+              "Gemini Transcribe 1",
+              "文字起こし用モデル"
+            ],
+            [
+              "12/8",
+              "Nano Banana 3",
+              "画像の作成と編集"
+            ],
+            [
+              "12/2",
+              "Gemini 4 Live／Live Translate",
+              "リアルタイムの会話と通訳"
+            ],
+            [
+              "11/18",
+              "Gemini Neon",
+              "正式版。アプリではPro以上"
+            ],
+            [
+              "11/12",
+              "Gemini Hydrogen",
+              "正式版。Heliumの前のモデル"
+            ],
+            [
+              "11/10",
+              "Gemini Carbon",
+              "APIで正式版。アプリではUltra"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gemini API 変更履歴",
+          "url": "https://aistudio.google.com/docs/changelog?hl=en"
+        },
+        {
+          "label": "Geminiアプリ 更新履歴（英語）",
+          "url": "https://gemini.google/release-notes/"
+        },
+        {
+          "label": "Google Cloud リリースノート",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes"
+        },
+        {
+          "label": "Gemini CLI リリース一覧",
+          "url": "https://github.com/google-gemini/gemini-cli/releases"
+        },
+        {
+          "label": "Google Antigravity 変更履歴",
+          "url": "https://antigravity.google/docs/changelog/"
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "heading": "Gemini CLIは企業向けに。個人はAntigravity CLIへ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gemini CLIは、パソコンの黒い画面（ターミナル）に文字を打ち込んでGeminiに作業を頼む道具です。安定版は2026年12月17日公開の0.74.1です。その前の0.74.0では、Web検索に時間制限がつき、途中で止めたときに再試行を続けないよう直されました。"
+        },
+        {
+          "type": "p",
+          "text": "ただし、個人の無料利用と、Google AI ProやUltraでの利用は、2026年6月18日に後継のAntigravity CLI（コマンド名はagy）へ移りました。今のGemini CLIは、主にGemini Code Assist StandardやEnterpriseを契約している組織向けです。有料のAPIキーでも使えますが、公式の説明には「Gemini 4以降には最適化されていない」とあります。"
+        },
+        {
+          "type": "p",
+          "text": "これから個人で始めるなら、Antigravity CLIが公式に案内されている選択肢です。Heliumは、Antigravityの全プランで使えます。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gemini CLI 公式GitHubの説明",
+          "url": "https://github.com/google-gemini/gemini-cli"
+        },
+        {
+          "label": "Gemini CLI 変更履歴",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/changelogs/index.md"
+        },
+        {
+          "label": "Google開発者ブログ：Antigravity CLIへの移行",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+        },
+        {
+          "label": "Google Antigravity 変更履歴",
+          "url": "https://antigravity.google/docs/changelog/"
+        }
+      ]
+    },
+    {
+      "id": "deadlines",
+      "heading": "提供終了と、確認しておくこと",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Geminiアプリだけを使う人は、次の表に対応する必要はありません。自分のソフトや業務の自動化でAPIを使っている人は、古いモデル名が残っていないか確かめてください。"
+        },
+        {
+          "type": "table",
+          "title": "APIの主な期限と変更",
+          "columns": [
+            "日付",
+            "対象",
+            "内容"
+          ],
+          "rows": [
+            [
+              "2026-12-01（実施済み）",
+              "gemini-2.5-pro、gemini-2.5-flash",
+              "順にgemini-3.8-flash、gemini-3.5-flash-liteへ自動転送"
+            ],
+            [
+              "2026-12-15（実施済み）",
+              "gemini-4-argon",
+              "gemini-4-carbonへ転送。新しいプロジェクトでは使えない"
+            ],
+            [
+              "2027-01-01（実施済み）",
+              "gemini-3.8-flash、gemini-3.6-flash",
+              "標準料金が2倍に。入力$1.50、出力$7.50"
+            ],
+            [
+              "2027-01-12",
+              "Gemini 4の全モデル",
+              "キャッシュへの書き込みが、入力料金の1.25倍で有料に"
+            ],
+            [
+              "2027-01-15",
+              "Agent.base_environment",
+              "エージェント用の設定項目を削除"
+            ],
+            [
+              "2027-01-30以降",
+              "2.5と3.1の古い読み上げ用モデル",
+              "終了予定。3.8 Flash TTSなどへ移行"
+            ],
+            [
+              "2027-03-15以降",
+              "gemini-2.5-flash-image",
+              "終了予定。gemini-3.1-flash-lite-imageへ移行"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "自動転送されたモデルは、転送先の料金で請求される",
+            "転送先では設定の書き方が違うことがあり、公式の移行案内の確認が必要",
+            "gemini-2.5-flash-liteは廃止の対象ではない"
+          ]
+        },
+        {
+          "type": "caution",
+          "text": "1月12日の変更は「Gemini 4の全モデル」が対象と書かれています。名前に4がつかないHeliumが含まれるかどうかは、公式の料金とキャッシュの説明ページからは確かめられませんでした。Heliumを大量に使う場合は、請求画面や最新の料金ページで確認してください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gemini API 提供終了の一覧",
+          "url": "https://aistudio.google.com/docs/deprecations?hl=en"
+        },
+        {
+          "label": "Gemini API 変更履歴",
+          "url": "https://aistudio.google.com/docs/changelog?hl=en"
+        },
+        {
+          "label": "Gemini API 料金",
+          "url": "https://aistudio.google.com/docs/pricing?hl=en"
+        },
+        {
+          "label": "Gemini API キャッシュの説明",
+          "url": "https://aistudio.google.com/docs/caching?hl=en"
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "@google/gemini-cli": "0.74.1"
+  },
+  "review_on": [
+    "2027-01-12",
+    "2027-01-15",
+    "2027-01-30",
+    "2027-03-15"
+  ]
+}

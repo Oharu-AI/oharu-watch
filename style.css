@@ -158,7 +158,50 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; }
 .source-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 24px; background: var(--accent); color: #fff; font-weight: 700; }
 .source-link:hover { background: var(--accent-hover); color: #fff; }
 
-@media (max-width: 1099px) {
+/* ---- 最新バージョンの要約（一覧の枠と update-*.html） ---- */
+.update-panel { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.update-panel > * { min-width: 0; }
+.update-panel h3 { font-size: 1.4rem; line-height: 1.45; }
+.update-panel h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.update-points { margin: 0; padding: 12px 16px 12px 2.2em; border-left: 3px solid var(--accent); background: var(--paper-tint); font-size: 0.9rem; line-height: 1.65; }
+.update-points li + li { margin-top: 5px; }
+.update-lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.85; }
+.update-notice { margin-top: 14px; padding: 10px 0; border-block: 1px solid var(--rule); color: var(--ink-muted); font-size: 0.85rem; }
+.update-toc { margin-top: 24px; }
+.update-toc h2 { font-size: 1.1rem; }
+.update-toc ol { margin: 6px 0 0; padding-left: 1.6em; }
+.update-toc a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.update-section { margin-top: 36px; }
+.update-section > h2 { padding: 10px 0 8px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); font-size: 1.35rem; line-height: 1.45; }
+.update-section > p, .update-section > ul { margin: 14px 0 0; line-height: 1.85; }
+.update-section > ul { padding-left: 1.3em; }
+.update-section > ul li + li { margin-top: 6px; }
+.feature-term, .feature-caution { margin-top: 16px; padding: 12px 16px; background: var(--paper-tint); font-size: 0.95rem; }
+.feature-caution { border-left: 3px solid var(--accent); }
+.feature-caution strong { color: var(--accent); }
+.feature-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0 0; }
+.feature-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--rule); }
+.feature-stats dt { color: var(--ink-secondary); font-size: 0.85rem; line-height: 1.6; }
+.feature-stats dd { margin: 0; color: var(--accent); font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+.feature-table { margin: 18px 0 0; }
+.feature-table figcaption { margin-bottom: 6px; font-size: 0.9rem; font-weight: 700; }
+.feature-table-scroll { overflow-x: auto; }
+.feature-table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.feature-table table { width: 100%; border-collapse: collapse; background: var(--paper-surface); font-size: 0.875rem; line-height: 1.6; }
+.feature-table th, .feature-table td { min-width: 5.5em; padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.feature-table thead th { background: var(--paper-tint); }
+.update-sources { margin-top: 14px; color: var(--ink-muted); font-size: 0.85rem; }
+.update-sources summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.update-sources ul { margin: 0; padding-left: 1.3em; }
+.update-sources a { display: inline-block; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 文字「大」でもタグが1行に収まるようにする */
+@media (min-width: 1200px) {
+  html[data-font-size="lg"] .brand-badge { display: none; }
+  html[data-font-size="lg"] .category-nav { gap: 12px; }
+}
+
+@media (max-width: 1199px) {
   /* 題字とカテゴリを1行に収めず2段にし、カテゴリの帯だけを上に残す */
   .site-header, .masthead { display: contents; }
   .brand { width: min(1120px, 100% - 40px); margin-inline: auto; padding: 8px 0 4px; }
@@ -172,6 +215,7 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; }
 }
 
 @media (max-width: 899px) {
+  .update-panel { grid-template-columns: minmax(0, 1fr); }
   .front-grid, .front-more { grid-template-columns: minmax(0, 1fr); }
   .front-col, .front-more .story { padding-inline: 0; border-left: 0; }
   .front-col + .front-col { border-top: 1px solid var(--rule); }
