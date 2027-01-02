@@ -91,6 +91,22 @@ class NewspaperLayoutTest(unittest.TestCase):
         self.assertNotEqual(useful_summary(self.article(1)), "")
 
 
+class AnthropicTagTest(unittest.TestCase):
+    def test_tag_leads_to_every_report_on_the_feature_page(self):
+        reports = load_reports()
+        page = render_index([{"id": "a", "title": "見出し", "category": "AI最新情報（国内）"}])
+        self.assertIn('<a href="#anthropic">Anthropic', page)
+        section = page.split('id="anthropic"')[1].split("</section>")[0]
+        feature = render_feature_page(reports)
+        for report in reports:
+            self.assertIn(f'href="anthropic-rsi.html#{report["slug"]}"', section)
+            self.assertIn(f'id="{report["slug"]}"', feature)
+        # ニュースではないので、好みの記録（良い／不要）の対象にしない。
+        self.assertNotIn("data-read-id", section)
+        self.assertIn('href="index.html#anthropic"', render_article_page([]))
+        self.assertIn('href="index.html#anthropic"', feature)
+
+
 class FeaturePageTest(unittest.TestCase):
     def test_feature_page_has_every_section_and_working_anchors(self):
         reports = load_reports()
