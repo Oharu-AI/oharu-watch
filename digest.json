@@ -1,0 +1,96 @@
+{
+  "generated_at": "2027-01-02T21:00:00+09:00",
+  "writer": "Claude",
+  "items": [
+    {
+      "level": "要対応",
+      "title": "Plaudの録音・文字起こしに不正アクセス。一部利用者のデータが見られた",
+      "summary": "AI録音機のPlaudが、12月15日に不正アクセスを検知したと公表しました。一部の利用者の録音・文字起こし・要約が見られています。人数は公表されていません。",
+      "audience": "Plaudを使う人",
+      "impact": "対象者にはPlaudから直接連絡が来ます。見られたファイルも、近くアプリ内で知らせる予定です。アプリと登録メールを確認してください。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+    },
+    {
+      "level": "要対応",
+      "title": "iPhoneを狙う新しい攻撃を確認。iOS 27.3以降へ更新を",
+      "summary": "不正なサイトを開くだけで始まる攻撃「d0wnp0ur」が見つかりました。入口の弱点はiOS 27.3で修正済みです。実際に情報を盗まれた証拠は、まだ確認されていません。",
+      "audience": "iPhoneを使う人",
+      "impact": "iOS 27.0〜27.2.1の人は更新が必要です。「設定→一般→情報」で確認できます。1月1日時点の最新は27.3.1です。",
+      "source": "iPhone Mania",
+      "url": "https://iphone-mania.jp/ios-611255/"
+    },
+    {
+      "level": "要確認",
+      "title": "Claude、会話の題名を2年半にわたり外部企業へ誤って送信",
+      "summary": "Anthropicが、会話やプロジェクトの題名を不正対策会社Siftへ送っていたと認めました。期間は2024年6月〜2026年12月で、全プランが対象です。スマホ版は位置情報も送った可能性があります。",
+      "audience": "Claudeを使う人",
+      "impact": "題名には、入力した文がそのまま入ることがあります。同社はSiftと削除を進めています。個人名や秘密の情報は、最初の一文に書かないほうが安全です。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+      "level": "要確認",
+      "title": "ChatGPTのパソコン用アプリ、送信を断る設定でもコードの変更を送信",
+      "summary": "CodexでGitの変更内容がOpenAIへ送られていたと、セキュリティ会社が報告しました。OpenAIは6月からの不具合と認め、12月31日に機能を止めました。届いたデータは使っていないと説明しています。",
+      "audience": "アプリ版のCodexを使う人",
+      "impact": "保存前の変更や新しいファイルも対象でした。その中に鍵やパスワードを書いていた人は、作り直すのが確実です。コマンド版のCodexでは確認されていません。",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/"
+    },
+    {
+      "level": "要確認",
+      "title": "Gemini FlashのAPI料金、1月1日から2倍に",
+      "summary": "Gemini 3.8 Flashと3.6 Flashの有料料金が上がりました。100万トークンあたり、入力は0.75ドルから1.50ドル、出力は3.75ドルから7.50ドルです。",
+      "audience": "Gemini APIを使う人",
+      "impact": "自作の自動化で有料のGemini APIを使っている人は、どのモデルを使っているか確認を。同じ使い方でも請求が2倍になります。",
+      "source": "Google公式",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "level": "期限あり",
+      "title": "ChatGPTアプリとCodex、Intel製Macの公式サポートを1月15日で終了",
+      "summary": "対象はChatGPTのMac用アプリ、Codexのコマンド版、エディタ用の拡張機能です。今入っているものが使えなくなるわけではありません。",
+      "audience": "古いMacを使う人",
+      "impact": "M1以降のMacなら買い替えは不要です。ただしIntel版のアプリを入れている場合は、Appleシリコン版に入れ直してください。",
+      "source": "OpenAI",
+      "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
+    },
+    {
+      "level": "期限あり",
+      "title": "三菱UFJ銀行アプリ、1月12日から順次iOS 18未満ではログイン不可に",
+      "summary": "iOS 18に上げられないiPhoneで「MUFGあんしんパス」を登録したままだと、パソコンからのログインもできなくなります。",
+      "audience": "三菱UFJ銀行を使う人",
+      "impact": "対象はiPhone X・8以前と初代SEなどです。家族の古いiPhoneも確認を。更新できない機種は、1月12日より前にあんしんパスの解除が必要です。",
+      "source": "AppBank",
+      "url": "https://www.appbank.net/2027/01/01/iphone-news/3219394.php"
+    },
+    {
+      "level": "知っておく",
+      "title": "GoogleのGemini 4、2モデルのコードが盗まれる",
+      "summary": "12月24日と25日に、社内のテスト環境へ侵入されました。盗まれたのはGemini 4 HydrogenとCarbonのコードです。お客様や利用者のデータに触れられた形跡はないとしています。",
+      "audience": "Geminiを使う人",
+      "impact": "Geminiの利用者がすぐにすることはありません。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+    },
+    {
+      "level": "知っておく",
+      "title": "Grok 5のベータ版が公開。総合評価はGemini 4 Neonとほぼ同じ",
+      "summary": "第三者の総合評価で60点でした。Claude Opus 5.6は65点、GPT-6.3 Astraは61点、Gemini 4 Neonは59点です。使えるのは月200ドルのUltra会員と招待された人です。",
+      "audience": "AIを選んでいる人",
+      "impact": "ほかのAIを契約している人が、急いで乗り換えるほどの差は見えません。一般公開を待ってから試せば十分です。",
+      "source": "9to5Mac",
+      "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/"
+    },
+    {
+      "level": "知っておく",
+      "title": "AI文章の判定ツール、単語を1種類変えただけで結果が正反対に",
+      "summary": "判定ツールPangramが「100％AI」とした文章で、「Claude」を「Chrome」に変えると「100％人間」になりました。読点にあたるカンマを1つ消しただけで変わった例もあります。",
+      "audience": "文章を提出する人",
+      "impact": "自分で書いたレポートや応募文が、AI製と誤判定されることがあります。下書きやメモを残しておくと説明できます。",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
+    }
+  ]
+}
