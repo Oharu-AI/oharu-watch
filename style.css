@@ -190,6 +190,39 @@ img {
   letter-spacing: 0.11em;
 }
 
+.feature-banner {
+  min-height: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.feature-banner-label {
+  padding: 2px 9px;
+  background: var(--acid);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.feature-banner strong {
+  font-size: 18px;
+}
+
+.feature-banner-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.feature-banner:hover strong {
+  color: var(--acid);
+}
+
 .lead-section {
   margin-top: 20px;
   display: grid;

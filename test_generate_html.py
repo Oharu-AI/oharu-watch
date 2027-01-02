@@ -3,6 +3,7 @@ import hashlib
 import re
 import unittest
 
+from feature_page import load_reports, render_block, render_feature_page, source_url
 from generate_html import add_security_meta, article_image, render_article_page, safe_image_url
 
 
@@ -51,6 +52,27 @@ class ImageUrlTest(unittest.TestCase):
     def test_unsafe_thumbnail_falls_back_to_category_default(self):
         article = {"category": "AI最新情報（国内）", "thumbnail_url": "javascript:alert(1)"}
         self.assertEqual(article_image(article), "assets/default-ai.png")
+
+
+class FeaturePageTest(unittest.TestCase):
+    def test_feature_page_has_every_section_and_working_anchors(self):
+        reports = load_reports()
+        page = add_security_meta(render_feature_page(reports))
+        self.assertEqual(page.count('<article class="feature-report"'), 3)
+        ids = re.findall(r' id="([^"]+)"', page)
+        self.assertEqual(len(ids), len(set(ids)))
+        for anchor in re.findall(r'href="#([^"]+)"', page):
+            self.assertIn(anchor, ids)
+        # CSPで無効になるインラインの装飾やスクリプトを持ち込まない。
+        self.assertNotIn("<script", page)
+        self.assertNotIn(" style=", page)
+
+    def test_feature_text_is_escaped(self):
+        self.assertNotIn("<script>", render_block({"type": "p", "text": "<script>alert(1)</script>"}))
+
+    def test_feature_rejects_unexpected_source_url(self):
+        with self.assertRaises(ValueError):
+            source_url("javascript:alert(1)")
 
 
 if __name__ == "__main__":

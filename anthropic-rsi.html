@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https: data:; connect-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>特集：AIがAIを作る - OHARU WATCH</title>
+  <meta name="description" content="Anthropicの「再帰的自己改善」に関する3本のレポートを、日本語でやさしく解説">
+  <link rel="stylesheet" href="style.css?v=20270102-feature">
+  <link rel="stylesheet" href="feature.css?v=20270102">
+</head>
+<body class="feature-page">
+  <header class="site-header">
+    <div class="signal-strip"><span>OHARU WATCH / DAILY INTELLIGENCE</span><span>AI &amp; APPLE NEWS</span></div>
+    <div class="header-inner">
+      <div class="brand-block">
+        <a class="site-title" href="index.html">OHARU<i>/</i>WATCH</a>
+        <span class="site-tagline">AIとAppleの重要ニュースを日本語で</span>
+      </div>
+      <nav class="category-nav" aria-label="カテゴリ">
+        <a href="index.html#ai-japan">AI（国内）</a>
+        <a href="index.html#ai-global">AI（国外）</a>
+        <a href="index.html#apple-official">Apple（公式）</a>
+        <a href="index.html#apple-rumors">Apple（リーク）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="feature-shell">
+    <header class="feature-hero">
+      <p class="feature-kicker">特集</p>
+      <h1>AIがAIを作る</h1>
+      <p class="feature-lead">AIが、自分より賢い次のAIを作る「再帰的自己改善」。Anthropicが公開した3本のレポートを、数字と限界も含めて日本語でやさしく読み解きます。</p>
+      <p class="feature-meta">2027年1月2日作成 ／ きっかけ：<a href="https://www.youtube.com/watch?v=7GJdL44AOfE" target="_blank" rel="noopener noreferrer">にゃんたのAIチャンネルの解説動画</a></p>
+    </header>
+    <section class="feature-notice">
+      <p>このページは原文の翻訳ではなく、OHARU WATCHが内容を読んで書いた解説です。Anthropicの公式ページではありません。正確な表現や図は、各レポートの末尾にある原文でご確認ください。</p>
+    </section>
+    <nav class="feature-map" aria-label="3本のレポート">
+      <ol>
+<li><a href="#recursive-self-improvement"><span class="feature-map-no">01</span><strong>AIがAIを作る日は来るのか：Anthropicが示した社内データと3つの未来</strong><span class="feature-map-desc">そもそも何が起きているのか</span></a></li>
+<li><a href="#ai-changing-ai-research"><span class="feature-map-no">02</span><strong>AIはAI研究の現場をどう変えているか：Anthropicの社内データ</strong><span class="feature-map-desc">社内の仕事はどこまで任されたか</span></a></li>
+<li><a href="#acceleration-in-ai-capabilities"><span class="feature-map-no">03</span><strong>AIの進歩はさらに加速するのか：219通りの試算</strong><span class="feature-map-desc">この先どれだけ速くなりうるか</span></a></li>
+      </ol>
+    </nav>
+
+    <article class="feature-report" id="recursive-self-improvement">
+      <header class="feature-report-head">
+        <p class="feature-report-no">REPORT 01</p>
+        <h2>AIがAIを作る日は来るのか：Anthropicが示した社内データと3つの未来</h2>
+        <p class="feature-report-en" lang="en">When AI builds itself</p>
+        <p class="feature-report-meta">Anthropic ／ 公開 2026年6月4日 ／ 更新 2026年9月18日</p>
+        <p class="feature-report-lead">Anthropic Instituteが、AI開発の仕事をAI自身がどこまで担っているかを、公開テストと社内データで示した記事です。速度は大きく上がった一方、何に取り組むかを決める力には、まだ人との差があるとしています。</p>
+      </header>
+      <section class="feature-takeaways"><h3>先に要点</h3><ul><li>2026年5月時点で、本番に入るコードの80%超をClaudeが書いた</li><li>技術者1人あたりのコード量は8倍。ただし生産性の伸びとしては過大とみられる</li><li>人に残る強みは、課題を選び、結果を見極める判断力</li><li>AIが後継を自力で作る段階には達しておらず、必ず来るとも限らない</li><li>検証できる形で各社がそろって減速できる仕組みが必要だと主張</li></ul></section>
+      <details class="feature-toc"><summary>このレポートの目次</summary><ol><li><a href="#recursive-self-improvement-overview">何が問題になっているのか</a></li><li><a href="#recursive-self-improvement-outside-evidence">社外の証拠：任せられる仕事が長くなっている</a></li><li><a href="#recursive-self-improvement-inside-code">社内の証拠①：コードの量と質</a></li><li><a href="#recursive-self-improvement-inside-research">社内の証拠②：実験と次の一手</a></li><li><a href="#recursive-self-improvement-future-work">社内の働き方はどう変わるか</a></li><li><a href="#recursive-self-improvement-if-wrong">見立てが間違っている場合</a></li><li><a href="#recursive-self-improvement-possible-futures">起こりうる3つの未来</a></li><li><a href="#recursive-self-improvement-what-to-do">何をすべきか：検証できる減速</a></li><li><a href="#recursive-self-improvement-update-and-notes">2026年9月18日の更新と、数字を読むときの注意</a></li></ol></details>
+<section class="feature-section" id="recursive-self-improvement-overview">
+<h3>何が問題になっているのか</h3>
+<aside class="feature-term"><strong>再帰的自己改善</strong><p>AIが自分の後継となるAIを、人の手を借りずに設計・開発することです。</p></aside>
+<p>Anthropicは、この段階にはまだ達しておらず、必ず訪れるとも限らないと断っています。そのうえで、多くの組織の備えが整う前に来る可能性があるとみています。科学や医療への恩恵が期待できる反面、人がAIを制御できなくなる危険も増しうるとしています。</p>
+<figure class="feature-table"><figcaption>Anthropic社内でのAIの使われ方</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="Anthropic社内でのAIの使われ方"><table><thead><tr><th scope="col">時期</th><th scope="col">AIの役割</th></tr></thead><tbody><tr><th scope="row">2021〜2023年</th><td>人がコードも文書も書く</td></tr><tr><th scope="row">2023〜2025年</th><td>チャットで短いコードを作らせ、人が貼り付ける</td></tr><tr><th scope="row">2025〜2026年</th><td>AIが自分でコードを書き、直す。ファイルを丸ごと書くこともある</td></tr><tr><th scope="row">記事公開時</th><td>書いたコードの実行までAIが行い、何時間もかかる作業はAIどうしで分担する</td></tr><tr><th scope="row">時期不明の将来</th><td>AIがAIを作り、訓練する可能性</td></tr></tbody></table></div></figure>
+</section>
+<section class="feature-section" id="recursive-self-improvement-outside-evidence">
+<h3>社外の証拠：任せられる仕事が長くなっている</h3>
+<p>最初の根拠は、評価機関METRなどの公開テストです。AIがこなせる作業の長さは、以前は約7か月で2倍になっていましたが、最近は約4か月で2倍に縮まったといいます。</p>
+<figure class="feature-table"><figcaption>AIがこなせるソフトウェア作業の長さ（人がかける時間で換算）</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="AIがこなせるソフトウェア作業の長さ（人がかける時間で換算）"><table><thead><tr><th scope="col">モデル</th><th scope="col">時期</th><th scope="col">作業の長さ</th></tr></thead><tbody><tr><th scope="row">Claude Opus 3</th><td>2024年3月</td><td>約4分</td></tr><tr><th scope="row">Claude Sonnet 3.7</th><td>その約1年後</td><td>約1時間半</td></tr><tr><th scope="row">Claude Opus 4.6</th><td>さらに約1年後</td><td>12時間</td></tr></tbody></table></div></figure>
+<aside class="feature-caution"><strong>注意</strong><p>この指標は、一連の課題を50%の確率で成功できる長さです。基準を80%にしても、伸び方は同様だといいます。</p></aside>
+<p>Claude Mythos Previewについて、METRは少なくとも16時間と評価し、今の課題で測れる上限に近いとしました。Anthropicは、傾向が続けば2026年中に数日分、2027年には数週間分の仕事が視野に入るとみています。</p>
+<p>実際の不具合を直すSWE-benchの正答率は、2年で1桁台前半から、ほぼ上限まで上がりました。論文の結果を再現するCORE-Benchも、2024年の約20%から15か月で上限近くに達しています。問題や解答に誤りがあり、満点より手前が実質的な上限になるテストも多いそうです。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-inside-code">
+<h3>社内の証拠①：コードの量と質</h3>
+<p>公開テストだけでは、AI開発そのものが速くなったかは分かりません。そこで記事は、仕組みを作る「開発」と、実験を選び結果を読む「研究」に分けて社内の記録を示します。</p>
+<dl class="feature-stats"><div><dt>本番に取り込まれたコードのうちClaudeが書いた割合（2026年5月）</dt><dd>80%超</dd></div><div><dt>技術者1人が1日に取り込むコード量（2026年4〜6月期、2024年比）</dt><dd>8倍</dd></div><div><dt>Mythos Preview利用時の仕事量の自己推定（AIなし比、2026年3月、研究部門130人の中央値）</dt><dd>約4倍</dd></div></dl>
+<p>Claudeが書く割合は、Claude Codeが試験公開された2025年2月より前は1桁台前半でした。経営陣が公に述べた90%以上という推定は、試作用のコードなども含みます。80%超は本番に入った行だけの割合です。Claudeが書いたと判別しきれない分があり、残りには人の手書きではない自動生成コードも混じるため、控えめな数字だとしています。</p>
+<aside class="feature-caution"><strong>注意</strong><p>コードの行数は質を表しません。Anthropic自身、8倍は実際の生産性の伸びをほぼ確実に上回るとしています。比較の基準は、冒頭では2021〜2025年、本文では2024年です。約4倍も自己申告で、実際はもう少し低いとの見方です。</p></aside>
+<p>後回しだった仕事も進みました。2026年4月にはClaudeが800件超を修正し、ある種類のAPIエラーを1000分の1に減らしました。担当者は、人なら4年かかると推定しています。</p>
+<figure class="feature-bars"><figcaption>答えの見えにくい難しい作業での成功率</figcaption><ul><li><span class="feature-bar-label">更新図の始点・2025年8月（約）</span><span class="feature-bar-value">26%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="26" height="4"/></svg></li><li><span class="feature-bar-label">2026年5月</span><span class="feature-bar-value">76%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="76" height="4"/></svg></li><li><span class="feature-bar-label">2026年9月（約）</span><span class="feature-bar-value">91%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="91" height="4"/></svg></li></ul><p class="feature-note">Claude Codeの作業が手直しなしで明らかに成功したかを、Claudeが判定。5月は本文、ほかは9月の更新図の説明による。仕事の内容が変わると短期的に上下する。</p></figure>
+<p>5月の76%は、半年で50ポイント上がった結果です。数万件の訓練作業が異常終了した障害では、通常2〜3日かかる原因の特定と修正の確認を、技術者から任されたClaudeが約2時間で終えたといいます。</p>
+<p>読みやすさや直しやすさでは、社内の意見は一致していません。2025年末は人より劣り、公開時点でほぼ同等という見方が多く、会社は年内に人を上回ると予想しています。</p>
+<p>変更の点検にもClaudeを使っています。過去の障害をさかのぼって調べたところ、claude.aiの障害の原因となった不具合の約3分の1は、全変更を自動点検していれば本番前に見つけられたといいます。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-inside-research">
+<h3>社内の証拠②：実験と次の一手</h3>
+<p>目標が決まった実験では、大きな伸びが出ています。小さなAIを訓練するコードを速くする課題で、2025年5月のClaude Opus 4は平均約3倍、2026年4月のMythos Previewは約52倍でした。熟練した研究者が4倍にするには4〜8時間かかるとされます。</p>
+<aside class="feature-caution"><strong>注意</strong><p>倍率は、元のコードにどれだけ改善の余地があるかで大きく変わります。実際のAI訓練が52倍速くなるという意味ではありません。</p></aside>
+<p>2026年4月には、弱いAIが強いAIを監督できるかという安全性の研究を、Claudeを使う複数のAIに任せた例も発表しました。実験はすべてAIが設計しました。</p>
+<figure class="feature-bars"><figcaption>弱い監督役だけの成績と理想の成績との差を、どこまで埋めたか</figcaption><ul><li><span class="feature-bar-label">人の研究者2人（約）</span><span class="feature-bar-value">23%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="23" height="4"/></svg></li><li><span class="feature-bar-label">AIのチーム</span><span class="feature-bar-value">97%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="97" height="4"/></svg></li></ul><p class="feature-note">人は約1週間。AIは合計800時間分動き、計算費用は約1万8000ドル。</p></figure>
+<aside class="feature-caution"><strong>注意</strong><p>この成果は、製品規模のモデルでは、そのまま同じようにはいきませんでした。また、課題と採点基準を決めたのは人です。</p></aside>
+<p>次に何をすべきかの判断も調べました。2026年1〜3月の研究作業から、人が遠回りをした129の場面を選び、その直前までの記録だけをモデルに見せます。結末を知る別のClaudeが、人とモデルのどちらの案がよいかを判定しました。</p>
+<figure class="feature-bars"><figcaption>モデルの次の一手が、人の選択より良いと判定された割合</figcaption><ul><li><span class="feature-bar-label">Opus 4.5（2025年11月）</span><span class="feature-bar-value">51%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="51" height="4"/></svg></li><li><span class="feature-bar-label">Mythos Preview（2026年4月）</span><span class="feature-bar-value">64%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="64" height="4"/></svg></li></ul><p class="feature-note">人の選択に改善の余地があった129場面だけが対象。</p></figure>
+<aside class="feature-caution"><strong>注意</strong><p>人に不利な場面を選んだため、対等な条件での比較ではありません。人の選択がもともと良かった別の127場面では、モデルの案が上とされたのは約20%でした。Anthropicはこの結果を、早い段階の兆しと位置づけています。</p></aside>
+</section>
+<section class="feature-section" id="recursive-self-improvement-future-work">
+<h3>社内の働き方はどう変わるか</h3>
+<p>Anthropicは、開発の各段階で人の役割が狭まっているとみています。コードの質が人と並べば、人は書くのをやめ、点検に回るという見通しです。ただし、点検がAIの速さに追いつかなければ、そこで全体が詰まります。</p>
+<p>実験も、行う手間より、どれを行う価値があるかが問題になります。課題を選ぶ、信じてよい結果を見分ける、行き止まりに気づくといった判断が、今のところ人の強みだとしています。</p>
+<p>社員の声には、頼みごとを通じた人のつながりが減った、自分の仕事に意味を感じにくい日がある、といった戸惑いもあります。2026年5月時点の個人の意見で、公式見解ではありません。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-if-wrong">
+<h3>見立てが間違っている場合</h3>
+<p>最も大事なのは課題を選ぶ力で、それがなければAIは有能な助手にとどまる、という反論があります。Anthropicも、今の訓練方法や仕組みでその力が身につくかは、本当に分からないと認めています。</p>
+<p>一方で、AIの進歩の多くは大発見ではなく、試しては直す積み重ねだと指摘します。これはClaudeが得意な作業です。判断力が十分に育たなくても、人が方向づけに集中し、残りをAIが担えば、加速は積み重なるという主張です。</p>
+<p>さらに踏み込んで、判断力もいずれ伸びるという見方も示します。ただし、今ある証拠の範囲は狭いと認めています。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-possible-futures">
+<h3>起こりうる3つの未来</h3>
+<figure class="feature-table"><figcaption>Anthropicが描く3つの道筋</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="Anthropicが描く3つの道筋"><table><thead><tr><th scope="col">道筋</th><th scope="col">内容</th><th scope="col">Anthropicの見方</th></tr></thead><tbody><tr><th scope="row">伸びが止まる</th><td>技術の限界や、半導体・電力の不足などで進歩が鈍る。今のAIは社会に広がる</td><td>可能性は低い。社会が備える時間は最も長い</td></tr><tr><th scope="row">効率化が積み重なる</th><td>開発の大部分が自動化され、人は方向を決めて結果を判断する</td><td>この道に向かっている可能性が高い</td></tr><tr><th scope="row">AIが後継を作る</th><td>進歩の速さは計算資源などで決まり、人は監督と検証に回る</td><td>ありうるが、社会の姿は予測しにくい</td></tr></tbody></table></div></figure>
+<p>伸びが止まっても、変化は大きいとしています。Project Glasswingという取り組みでは、Mythos Previewが最初の数週間で深刻度の高いソフトの弱点を1万件超見つけ、課題は発見から修正の速さへ移ったといいます。</p>
+<p>2つ目の道では、100人の会社が1万〜10万人分の仕事をする可能性を挙げます。同時に、国民の監視や、一人ひとりに合わせた世論操作に使われる恐れも指摘しています。</p>
+<aside class="feature-term"><strong>アムダールの法則</strong><p>一部だけを速くしても、全体の速さは遅いままの部分で決まるという考え方です。Anthropicでは、人によるコードの点検が新たな詰まりになっています。</p></aside>
+<p>3つ目の道でとくに見通しにくいことの一つは、AIを人の意図に沿わせられるかどうかです。AIが新しい解決策を見つける可能性も、今は小さなずれが世代ごとに積み重なり、制御を失う可能性もあります。どちらに進んでいるか見分けられない恐れもあるとしています。</p>
+<p>この場合も、暮らしがすぐに一変するとは限りません。薬を何十年も使った影響の確認や、選挙の日程、人間関係づくりは、知能が高まっても簡単には縮められないためです。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-what-to-do">
+<h3>何をすべきか：検証できる減速</h3>
+<p>Anthropicは、先端AIの開発を遅らせる、または一時止める選択肢を世界が持つほうがよいと主張します。ただし、慎重な会社だけが止まれば、慎重でない相手が追いつき、かえって危険になりかねないとも述べています。意味のある停止には、次の条件を挙げます。</p>
+<ul class="feature-list"><li>複数の国の有力な開発組織が、同じ条件で止まること</li><li>本当に止まったかを互いに確かめられること</li><li>始める条件、終える条件、判定する人を決めておくこと</li></ul>
+<p>AIの訓練はミサイル施設より隠しやすく、こっそり続けた側が得をするため、確認は難しいとされます。中距離核戦力全廃条約のような検証制度も、整うまでに数十年かかりました。1社だけの停止はすぐできますが、先頭が入れ替わるだけで効果は小さいとの見方です。</p>
+<p>同社は、検証の仕組みがあり、先端にいる他社も確かめられる形で応じるなら、自社も減速か一時停止をする見込みだとしています。今後は仕組みの研究を進め、社外の人も交えた議論の場を設けて、成果を公表する方針です。</p>
+</section>
+<section class="feature-section" id="recursive-self-improvement-update-and-notes">
+<h3>2026年9月18日の更新と、数字を読むときの注意</h3>
+<p>更新では、作業の成功率の図が2026年9月分まで延びました。難しさの違う4種類が、いずれも約88〜92%に近づいています。最も伸びたのは答えの見えにくい作業で、約26%から約91%になりました。とくに2026年3月、Mythos Previewの社内利用が始まった後に大きく上がっています。</p>
+<aside class="feature-caution"><strong>注意</strong><p>更新は図の追加だけで、成功の判定役は引き続きClaudeです。</p></aside>
+<p>脚注によると、コードの急増は社外でも起きています。GitHubに記録された変更は2025年の約10億件から、2026年半ばには週2億7500万件、年間約140億件のペースになりました。</p>
+</section>
+      <p class="feature-source"><a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener noreferrer">原文を読む（英語・Anthropic）</a></p>
+    </article>
+
+    <article class="feature-report" id="ai-changing-ai-research">
+      <header class="feature-report-head">
+        <p class="feature-report-no">REPORT 02</p>
+        <h2>AIはAI研究の現場をどう変えているか：Anthropicの社内データ</h2>
+        <p class="feature-report-en" lang="en">How AI is changing AI research</p>
+        <p class="feature-report-meta">Anthropic ／ 公開 2026年12月21日</p>
+        <p class="feature-report-lead">Anthropicが、自社のAI研究でAIにどこまで仕事を任せているかを公開しました。利用額、コード量、完了した仕事は大きく増えましたが、方針の決定や、成果を本番で使うかの判断は今も主に人が担い、完全に自動化された分野はないとしています。</p>
+      </header>
+      <section class="feature-takeaways"><h3>先に要点</h3><ul><li>中央値の研究者のAIエージェント利用額は、2026年1月から約100倍（定価換算）</li><li>研究開発の約半分で、AIが大半を進め人が監督する段階（AL4）に到達</li><li>1人あたりの完了した仕事は1〜10月で約9倍と推定。ただし誤差は大きい</li><li>目標が明確な仕事ほど自動化が進み、AL4以上は最も明確な組で78%、最も曖昧な組で14%</li><li>リスク対策は自動化が遅れぎみで、人の時間は約3倍に増えた</li></ul></section>
+      <details class="feature-toc"><summary>このレポートの目次</summary><ol><li><a href="#ai-changing-ai-research-overview">何を調べた報告か</a></li><li><a href="#ai-changing-ai-research-agent-spend">エージェントの利用額は約100倍、使う人ほど急増</a></li><li><a href="#ai-changing-ai-research-automation-levels">自動化レベルで見ると、約半分が「AIが進め、人が監督」</a></li><li><a href="#ai-changing-ai-research-task-types">分析や制作は任せ、決めるのは人</a></li><li><a href="#ai-changing-ai-research-research-volume">コードも実験も増えたが、先へ進むほど伸びは小さい</a></li><li><a href="#ai-changing-ai-research-six-ingredients">完全自動化に必要な6つの要素</a></li><li><a href="#ai-changing-ai-research-crisp-and-fuzzy">明確な仕事はAIへ、人は曖昧な仕事へ</a></li><li><a href="#ai-changing-ai-research-risk-mitigation">リスク対策は自動化が遅く、人を増やしている</a></li><li><a href="#ai-changing-ai-research-longer-tasks">付録：長い仕事も一人でこなす割合が上昇</a></li><li><a href="#ai-changing-ai-research-methods-and-limits">どう測り、どこに限界があるか</a></li><li><a href="#ai-changing-ai-research-conclusion">Anthropicの結論と今後</a></li></ol></details>
+<section class="feature-section" id="ai-changing-ai-research-overview">
+<h3>何を調べた報告か</h3>
+<p>この記事は、AIを作る会社の中で、AI自身がどれだけ研究を担うようになったかを数字で示したものです。Anthropicは、一般の人々と政策担当者が変化を知っておく必要があるとし、他社にも同じような公開を呼びかけています。</p>
+<aside class="feature-term"><strong>AIエージェント</strong><p>質問に答えるだけでなく、目的を渡すと自分で手順を組み、道具を使って作業を進めるAIのことです。</p></aside>
+<p>同社は、データ全体からAIが研究を速めていると見ています。一方で、AIの性能向上そのものがどれだけ速まったかは、はっきり分からないとも書いています。</p>
+<aside class="feature-caution"><strong>注意</strong><p>指標によって集計の終わりが違います。利用額などは11月下旬から12月初めまで、人の働き方の分析は多くが10月までです。その後に決めた、100人を超える職員を安全・セキュリティへ移す動きは十分に反映されていません。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-agent-spend">
+<h3>エージェントの利用額は約100倍、使う人ほど急増</h3>
+<p>研究・安全・推論（AIを動かす基盤）の3部門の研究者について、1日あたりの利用額を28日平均で調べています。金額は、外部の客がAPI（プログラムからAIを使う窓口）で払う定価に置き換えたもので、会社が実際に負担した費用ではありません。</p>
+<figure class="feature-table"><figcaption>研究者1人・1日あたりの利用額（定価換算、2026年）</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="研究者1人・1日あたりの利用額（定価換算、2026年）"><table><thead><tr><th scope="col">研究者の位置</th><th scope="col">1月</th><th scope="col">11月</th></tr></thead><tbody><tr><th scope="row">中央値（ちょうど真ん中の人）</th><td>197ドル</td><td>2万3,000ドル</td></tr><tr><th scope="row">90パーセンタイル（上位10%の境目の人）</th><td>839ドル</td><td>25万2,000ドル</td></tr></tbody></table></div></figure>
+<p>ヘビーユーザーとの差も開きました。上位10%の境目の人の利用額は、年の前半は中央値の4〜5倍でしたが、8月初めから広がり、11月下旬には11倍になりました。同じ時期、上位25%の境目は3.4倍、下位25%の境目は0.3倍です。</p>
+<aside class="feature-caution"><strong>注意</strong><p>定価のない社内モデルは、近い公開モデルの価格などで仮に計算しています。仮定を変えると伸びは約60倍から350倍まで動き、金額も2倍以上変わります。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-automation-levels">
+<h3>自動化レベルで見ると、約半分が「AIが進め、人が監督」</h3>
+<p>Anthropicは研究開発を542の業務に分け、調査機関Epoch AIの6段階の物差しで評価しています。同社は以前AL4を「AIが主導」と略していましたが、人が軌道修正や承認をする役割が伝わりにくいとして、説明を改めました。</p>
+<figure class="feature-table"><figcaption>自動化レベル（AL）の6段階</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="自動化レベル（AL）の6段階"><table><thead><tr><th scope="col">段階</th><th scope="col">AIと人の役割</th></tr></thead><tbody><tr><th scope="row">AL0</th><td>AIを使わない、または役に立っていない</td></tr><tr><th scope="row">AL1</th><td>調べものや文章の手直しで、たまに便利な程度。仕事の進め方は変わらない</td></tr><tr><th scope="row">AL2</th><td>作業の一部をAIが速くしたり良くしたりする。主役は人で、全体を人が点検する</td></tr><tr><th scope="row">AL3</th><td>人が細かく指示し、AIがまとまった量を受け持つ協働</td></tr><tr><th scope="row">AL4</th><td>人はおおまかに頼むだけで、仕事の大半はAIが進める。人は見守り、必要なら直し、最後に認める</td></tr><tr><th scope="row">AL5</th><td>最初から最後までAIが行い、人はほぼ関わらない</td></tr></tbody></table></div></figure>
+<aside class="feature-caution"><strong>注意</strong><p>元記事に説明があるのはAL0とAL3〜AL5です。AL1とAL2の内容と、AL0・AL3の一部の表現は、記事がもとにしたEpoch AIの記事「Toward an O*NET for AI R&amp;D」の評価表で補いました。</p></aside>
+<figure class="feature-bars"><figcaption>AL4以上の仕事の割合</figcaption><ul><li><span class="feature-bar-label">2026年8月</span><span class="feature-bar-value">26%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="26" height="4"/></svg></li><li><span class="feature-bar-label">2026年11月下旬</span><span class="feature-bar-value">51%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="51" height="4"/></svg></li></ul><p class="feature-note">542業務が対象の自動化指数。2月は1%未満。各時点とも直前30日間の推計で、2026年7月の人の作業時間で重みづけ。</p></figure>
+<p>分かりやすい例がコードです。5月の時点でも、社内の主要コードに取り込まれる分の80%超をClaudeが書いていましたが、人と一往復ずつ進める形が多かったといいます。今は人が複数のエージェントに同時に指示する形が増えています。主要コードに取り込まれた変更のうち、社内エージェントが書いたものは11月30日の1日分で96.4%でした。80%超はコードの割合、こちらは変更の割合で、数え方が違います。</p>
+<p>AL5と判定された業務はまだありません。エージェントに常設の仕事を持たせても、人が定期的に点検や目標の見直しをしていれば、完全自動とは数えないためです。業務の区切り方が大まかなことも、判定に影響します。</p>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-task-types">
+<h3>分析や制作は任せ、決めるのは人</h3>
+<p>次に同社は、社内のやりとりや文書に残る「仕事の跡」から、より広いデータを作りました。毎週約200人分を抜き出して5,597の業務に整理し、1月・4月・7月・10月の自動化レベルを評価しています。AI研究開発に当たるのは約2,200業務で、営業・政策・財務・法務などは対象外です。</p>
+<figure class="feature-bars"><figcaption>作業の種類別：AL4以上の割合（2026年10月）</figcaption><ul><li><span class="feature-bar-label">分析する（実験や利用者の声など）</span><span class="feature-bar-value">78%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="78" height="4"/></svg></li><li><span class="feature-bar-label">作る（コード、データ）</span><span class="feature-bar-value">74%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="74" height="4"/></svg></li><li><span class="feature-bar-label">伝える（結果や進み具合）</span><span class="feature-bar-value">70%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="70" height="4"/></svg></li><li><span class="feature-bar-label">動かす（学習や評価の実行・監視）</span><span class="feature-bar-value">64%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="64" height="4"/></svg></li><li><span class="feature-bar-label">設計する（研究案、仕様）</span><span class="feature-bar-value">32%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="32" height="4"/></svg></li><li><span class="feature-bar-label">決める（次に何をするか）</span><span class="feature-bar-value">14%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="14" height="4"/></svg></li></ul><p class="feature-note">Epoch AIの62作業・6分類による。社内に記録が残る作業だけが対象。見つかった仕事の約4分の1は分類に合わず除外。前の節の指数とは範囲が違い、直接は比べられない。</p></figure>
+<p>細かい作業ごとの差はさらに大きく、10月の時点で実行中の学習の監視は93%、チームの方向づけは5%です（個々の値は大まかな目安）。監視、よくある不具合の修正、進み具合の投稿といった決まった手順では、人が関わらないAL5の作業も見られます。</p>
+<p>完全に自動でなくても効果はあります。AI用の半導体で動く基礎プログラムでは、十分に磨かれていたものを社内モデルが1日足らずでさらに速くした例があります。また、Claudeが3週間かけて大量に作った強化学習（試行錯誤でAIを鍛える方法）の練習環境では、人の審査を経て本番の学習に選ばれたのは約2%でした。</p>
+<p>発想の面では、AIの役割はまだ小さめです。「中心となるアイデアを出す」作業でAL4以上は23%で、日常の小さな案も含みます。研究を大きく進めたひらめきの大多数は、今も人から出ているといいます。</p>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-research-volume">
+<h3>コードも実験も増えたが、先へ進むほど伸びは小さい</h3>
+<p>1月から10月の伸びは、利用額が約100倍、1人あたりのコード行数が平均で約30倍、完了した仕事が約9倍でした。一部の工程が速くなると、次の工程が詰まりやすくなるためだと説明しています。量が増えても、研究の進歩が同じだけ速まったとは限りません。</p>
+<dl class="feature-stats"><div><dt>1人あたりのコード変更行数（2026年11月、2021〜24年平均比）</dt><dd>約150倍</dd></div><div><dt>中核の学習チームの1人・週あたり学習実行数（平均、2025年平均比）</dt><dd>約6倍</dd></div><div><dt>1人あたりの完了した仕事（中央値の業務、2026年10月、1月比の推定）</dt><dd>約9倍</dd></div></dl>
+<p>学習の実行数は、中央値で8倍、上位10%の境目で28倍と、人による差があります。コード行数は追加と削除の合計で、テストやエージェントが書いた分も含みます。</p>
+<p>完了した仕事は、仕上がって実際に使われ、しかも人が頼んだ・作業した・承認したものだけを数えます。エージェントが始めたものの誰も使わなかった仕事を除くためです。中央値は4月に3倍、7月に5倍、10月に9倍でしたが、10月には業務の真ん中の半分だけでも約3〜25倍の幅がありました。</p>
+<figure class="feature-table"><figcaption>2つの測り方の比較（2026年1月から10月の伸び）</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="2つの測り方の比較（2026年1月から10月の伸び）"><table><thead><tr><th scope="col">対象</th><th scope="col">仕事の跡からの推定</th><th scope="col">システムの記録</th></tr></thead><tbody><tr><th scope="row">ソフトウェア</th><td>約11倍</td><td>約16倍（1人あたりの取り込まれた変更数）</td></tr><tr><th scope="row">モデルの実験</th><td>約8倍</td><td>約4倍（1人あたりの学習実行数）</td></tr></tbody></table></div></figure>
+<aside class="feature-caution"><strong>注意</strong><p>2つの測り方は数える物が違い、ぴったり一致はしません。1月より記録が残りやすくなった影響もあり得ます。同社は、正確な倍率は不確かでも数倍に増えたことは両方から言えるとしています。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-six-ingredients">
+<h3>完全自動化に必要な6つの要素</h3>
+<p>AIが仕事を一人で完結させるには何が要るのか。Anthropicは6つの要素に分け、業務ごとに約5件の仕事を追跡しました。5件中4件以上で人の手助けがなければ、その要素はAIに備わっていると数えます。</p>
+<figure class="feature-table"><figcaption>6要素が備わっている業務の割合（2026年10月、作業時間で重みづけ）</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="6要素が備わっている業務の割合（2026年10月、作業時間で重みづけ）"><table><thead><tr><th scope="col">要素</th><th scope="col">意味</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">任務</th><td>その仕事を任されているか</td><td>96%（1月は約10%）</td></tr><tr><th scope="row">アクセス</th><td>必要なシステムやデータに届くか</td><td>66%（1月はほぼ0%）</td></tr><tr><th scope="row">能力</th><td>正しくこなす知力と判断力があるか</td><td>42%</td></tr><tr><th scope="row">文脈</th><td>人の計画や好み、周りへの影響を知っているか</td><td>29%</td></tr><tr><th scope="row">自発性</th><td>必要に気づいて自分から始めたか</td><td>26%</td></tr><tr><th scope="row">権限</th><td>人の承認なしに進め、成果を本番に出せるか</td><td>19%</td></tr></tbody></table></div></figure>
+<p>仕事を任される範囲は大きく広がりましたが、始めることと、成果を本番に出すと決めることは、主に人の役割のままです。同社によると、能力は今も壁の一つです。一方、アクセスや権限の不足は、モデルの限界より会社の選択を映している場合が多いとしています。</p>
+<p>最初から最後まで人の介入がなかった仕事は、10月で約14%でした。多くは状況報告の投稿のような影響の小さいものです。本番システムや学習に影響するような重大なものは、そのうち約3%、全体の0.4%でした。同じ種類の仕事でも、場所によって任せ方に差があります。同社は、AL4とAL5の間をさらに細かく分けることも検討しています。</p>
+<aside class="feature-caution"><strong>注意</strong><p>人が自分でやった仕事は、自発性を除く5要素がすべてAIに欠けていると数えます。そのため年初の伸びの多くは、AIが仕事を任されるようになったこと自体を映しています。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-crisp-and-fuzzy">
+<h3>明確な仕事はAIへ、人は曖昧な仕事へ</h3>
+<aside class="feature-term"><strong>明確な仕事と曖昧な仕事</strong><p>明確な仕事は目標が決まっていて、達成方法だけが問題になるものです（プログラムを速くするなど）。曖昧な仕事は、何を目指すかから決めるものです（研究方針づくりなど）。難しさや重要さの違いではありません。</p></aside>
+<p>目標が曖昧な仕事では、作業する側が「何を大切にするか」の決定にも加わります。そのため、どちらが自動化されるかで意味が変わります。同社はClaudeに業務を少しずつ比べさせ、明確な順に並べて5等分しました。</p>
+<figure class="feature-bars"><figcaption>明確さ別：AL4以上の割合（2026年10月）</figcaption><ul><li><span class="feature-bar-label">最も明確</span><span class="feature-bar-value">78%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="78" height="4"/></svg></li><li><span class="feature-bar-label">やや明確</span><span class="feature-bar-value">72%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="72" height="4"/></svg></li><li><span class="feature-bar-label">中間</span><span class="feature-bar-value">63%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="63" height="4"/></svg></li><li><span class="feature-bar-label">やや曖昧</span><span class="feature-bar-value">45%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="45" height="4"/></svg></li><li><span class="feature-bar-label">最も曖昧</span><span class="feature-bar-value">14%</span><svg class="feature-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="feature-bar-track" width="100" height="4"/><rect class="feature-bar-fill" width="14" height="4"/></svg></li></ul><p class="feature-note">AI研究開発の約2,200業務を同数ずつ5組に分割。標本による誤差は最大で上下7ポイント。</p></figure>
+<p>人の作業時間に占める割合は、1〜2月から9〜10月にかけて、最も明確な組で24%から13%に減り、最も曖昧な組で19%から25%に増えました。後者の増加はすべて7月以降です。</p>
+<aside class="feature-caution"><strong>注意</strong><p>人が目標の決定権を保っている姿とも読めますが、単にAIがまだできないだけかもしれないと同社は認めています。曖昧な仕事でも自動化は進み始めています。並べ順にClaude自身の思い込みが入っている可能性もあります。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-risk-mitigation">
+<h3>リスク対策は自動化が遅く、人を増やしている</h3>
+<p>同社は所属部署ではなく、仕事の主な目的で人の時間を分けました。両方に役立つ仕事も多く、唯一の正しい分け方はないと断っています。たとえば、AIを正直にする訓練はリスク対策に、AIが採点をごまかせる抜け穴をふさぐ作業はモデル開発に入れています。</p>
+<figure class="feature-table"><figcaption>2つのグループと8分野</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="2つのグループと8分野"><table><thead><tr><th scope="col">グループ</th><th scope="col">含まれる分野</th></tr></thead><tbody><tr><th scope="row">モデル開発</th><td>中核の学習、エージェントの仕組みと研究用ツール、学習の基盤</td></tr><tr><th scope="row">リスク対策</th><td>モデルの安全性研究と評価、エージェントの監視と封じ込め、悪用の防止、セキュリティ、社会的な備え</td></tr></tbody></table></div></figure>
+<figure class="feature-table"><figcaption>モデル開発とリスク対策の比較（2026年）</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="モデル開発とリスク対策の比較（2026年）"><table><thead><tr><th scope="col">項目</th><th scope="col">モデル開発</th><th scope="col">リスク対策</th></tr></thead><tbody><tr><th scope="row">AL4以上の割合（10月）</th><td>58%</td><td>37%</td></tr><tr><th scope="row">人の時間の伸び（1〜2月から9〜10月）</th><td>37%増</td><td>191%増</td></tr><tr><th scope="row">最も曖昧な仕事が占める時間（9〜10月）</th><td>12%</td><td>26%</td></tr></tbody></table></div></figure>
+<p>自動化の差の多くは、リスク対策に曖昧な仕事が多いことで説明できます。同じ程度に曖昧な仕事どうしで比べると、差は21ポイントから約6ポイントに縮みます。安全の仕事の一部では、あえて人を関わらせているともいいます。</p>
+<p>人の時間は、セキュリティと、エージェントの監視・封じ込めでそれぞれ約4倍、モデルの安全性研究と評価で約2倍になりました。増加には配置換えと新規採用の両方が含まれます。曖昧さの程度をそろえてもリスク対策の伸びの方が大きく、仕事の性質だけでは説明できません。</p>
+<aside class="feature-caution"><strong>注意</strong><p>この節の8分野には、前の節までの「AI研究開発」に入らないセキュリティなど4分野も含まれます。「最も曖昧な仕事」の区切りも全社の業務で決めたもので、前の節の5組とは別です。また、数えたのは人の時間だけで、エージェントの働きは含みません。政策や法務の部門が行うリスク対策も対象外です。自動化の割合だけでは、どちらの仕事がどれだけ前進したかは分かりません。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-longer-tasks">
+<h3>付録：長い仕事も一人でこなす割合が上昇</h3>
+<p>AIなしで人がやれば何時間かかるかで仕事を分け、任された仕事をエージェントが自力で終えた割合も調べています。人が2〜4時間かかる仕事では、1月の約20%から10月には約50%になりました。どの長さでも上がっていますが、長い仕事ほど割合は低くなります。</p>
+<p>ここでの「自力」は、人がアクセス・文脈・判断を補わなかったという意味で、依頼や承認は人がしていてもかまいません。所要時間はAIによる推定で、仕事1件の中央値は人の約1日分です。OpenAIも同じ長さの作業で3月の23%から10月の46%への上昇を報告していますが、数え方が違うため直接は比べられません。</p>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-methods-and-limits">
+<h3>どう測り、どこに限界があるか</h3>
+<ul class="feature-list"><li>毎週、無作為に選んだ約200人の仕事を、AIが社内の公開チャンネルや共有文書から拾い出す</li><li>AIが仕事を業務ごとに整理する</li><li>証拠を集めるAIとは別のモデルが、自動化レベルを判定する</li><li>各業務から最大5件を無作為に選び、始まりから終わりまで追跡する</li></ul>
+<p>業務の重みは人が使った時間で決め、月が変わっても固定しています。AIの進歩への貢献度で測ったものではないため、少数の分野で起きた大きな成果は小さく見える可能性があります。</p>
+<aside class="feature-caution"><strong>注意</strong><p>このデータの判定は、人による評価とまだ照合されていません。図の誤差の幅も標本のばらつきだけで、判定の間違いは含みません。似た方法の自動化指数では、Claudeと職員の一致度は職員どうしと同じくらいでした。</p></aside>
+<aside class="feature-caution"><strong>注意</strong><p>非公開チャンネル、個別メッセージ、記録のない対面の仕事は見えていません。見えない制限付きチャンネルは、社内エージェントの処理量の最大約6%で、大きな2つを加えても結果の変化は約3ポイント以下と同社は見積もっています。</p></aside>
+</section>
+<section class="feature-section" id="ai-changing-ai-research-conclusion">
+<h3>Anthropicの結論と今後</h3>
+<p>同社は、研究の方向とAIに渡す権限は今後も人が決めるとしています。人が全コードを読まなくても監督できるように、人は短い仕様を確認し、AIがコードと「仕様どおりだという証明」を書いて機械で確かめる、形式検証という方法にも投資しています。</p>
+<p>次の大規模な事前学習（土台となる学習）は、主にモデル本体の盗難などを防ぐ対策と、AIを人の意図に沿わせる研究を進めるために遅らせます。新しい最先端モデルを能力研究に使う前に、試験期間を置くことも約束しました。ただし、小規模な研究開発や既存モデルの追加学習は止めていません。自主的な取り組みだけでは足りないとして、監査やAIの自己改良への速度制限などの規制も支持しています。</p>
+<aside class="feature-caution"><strong>注意</strong><p>AIが自分の後継を作れる日までの近さを示す単一の指標はない、と同社は述べています。今回の測り方は業界標準として勧めるものではなく、監督には共通の方法と独立した検証が必要だとしています。報告は同社の職員が自社のデータをまとめたものです。</p></aside>
+</section>
+      <p class="feature-source"><a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener noreferrer">原文を読む（英語・Anthropic）</a></p>
+    </article>
+
+    <article class="feature-report" id="acceleration-in-ai-capabilities">
+      <header class="feature-report-head">
+        <p class="feature-report-no">REPORT 03</p>
+        <h2>AIの進歩はさらに加速するのか：219通りの試算</h2>
+        <p class="feature-report-en" lang="en">Understanding the acceleration in AI capabilities</p>
+        <p class="feature-report-meta">Anthropic ／ 公開 2026年12月10日</p>
+        <p class="feature-report-lead">AIがAI研究を手伝うと、進歩はどこまで速くなるのか。Anthropicの経済チームが219通りの筋書きを試算しました。多くで2028年末までに能力が大きく伸びますが、前提しだいで結果は変わり、著者らは数字がどれも不確かだと断っています。</p>
+      </header>
+      <section class="feature-takeaways"><h3>先に要点</h3><ul><li>219通りすべてで、今後2年の能力向上は2026年より速い</li><li>過半数の筋書きで、能力指標AECIが2028年末までに300を超える</li><li>300に届く割合は、計算資源の重みの置き方で44%から94%まで変わる</li><li>開発の速度を抑える取り組みがない場合の試算で、指標にも限界がある</li></ul></section>
+      <details class="feature-toc"><summary>このレポートの目次</summary><ol><li><a href="#acceleration-in-ai-capabilities-question">何を調べたのか</a></li><li><a href="#acceleration-in-ai-capabilities-forces">加速させる力と、ブレーキになる力</a></li><li><a href="#acceleration-in-ai-capabilities-scenarios">3種類の試算と結果</a></li><li><a href="#acceleration-in-ai-capabilities-limits">読むときの注意点</a></li></ol></details>
+<section class="feature-section" id="acceleration-in-ai-capabilities-question">
+<h3>何を調べたのか</h3>
+<p>AIが自力で次のAIを作る状態は「再帰的自己改善」と呼ばれます。記事は、ClaudeがAI研究をますます速めており、最新の推計ではAnthropic全体の能力向上の速さを2倍にしている可能性があるとしています。この加速が続く条件を、AIと研究開発の経済モデルで調べました。</p>
+<aside class="feature-term"><strong>AECI</strong><p>AIの能力を表すAnthropic版の総合指標です。非営利の研究機関Epoch AIが開発した指数をもとに、複数の性能テストの結果を一つの数字にまとめています。</p></aside>
+<p>記事のもとになった論文は6人の著者によるもので、Anthropicの公式見解とは限らないと明記されています。</p>
+</section>
+<section class="feature-section" id="acceleration-in-ai-capabilities-forces">
+<h3>加速させる力と、ブレーキになる力</h3>
+<ul class="feature-list"><li>研究の材料：研究者と計算資源（AIを動かす計算機の量）。2倍にしても、進歩は2倍に届かないことがある</li><li>アイデアの枯渇：簡単な改良から先に済むため、次の発見ほど難しくなる</li><li>自動化：賢くなったAIが研究の仕事をさらに引き受ける。加速を生む中心的な力</li><li>弱い部分：最も改善しにくい仕事が全体の速さを決める。有望な案を見抜く判断力などが候補</li></ul>
+<aside class="feature-term"><strong>計算資源の弾力性</strong><p>計算資源を増やしたとき、研究の成果がどれだけ伸びるかを示す度合いです。たとえば食堂なら、計算資源はオーブン、研究者は料理人です。オーブンだけ増やしても料理は同じ割合では増えません。ただ、機械任せの工程が増えるほど、オーブンの台数が効いてきます。</p></aside>
+</section>
+<section class="feature-section" id="acceleration-in-ai-capabilities-scenarios">
+<h3>3種類の試算と結果</h3>
+<p>まだ正確に測れない部分は、ありえそうな値をいくつも入れて計算しました。どの筋書きも過去のデータとは矛盾しません。</p>
+<figure class="feature-table"><figcaption>2028年末までにAECIが300に届く筋書き</figcaption><div class="feature-table-scroll" tabindex="0" role="region" aria-label="2028年末までにAECIが300に届く筋書き"><table><thead><tr><th scope="col">試算の種類</th><th scope="col">300に届く割合</th><th scope="col">前提</th><th scope="col">筋書きの数</th></tr></thead><tbody><tr><th scope="row">弾力性が一定</th><td>44%</td><td>研究費に占める計算資源の割合が変わらない</td><td>108</td></tr><tr><th scope="row">弾力性が上昇</th><td>94%</td><td>計算資源の重要さが時間とともに増す</td><td>108</td></tr><tr><th scope="row">進歩にむら</th><td>3例中1例</td><td>最も改善しにくい仕事が足を引っ張る</td><td>3</td></tr></tbody></table></div></figure>
+<p>300は現在の最先端より110ポイント以上高く、そこまでの伸びは過去2年の2倍の速さにあたります。著者らは、現在の最先端とGPT-2（2019年）の差と、少なくとも同じだけ離れた水準だと説明します。</p>
+<p>別の目安は、AIが50%の確率でやり遂げるソフトウェア作業の長さです。過去には5ポイント上がるごとに約2倍になりました。この関係を延ばすと、人間の作業で約1週間分から10万年分超になりますが、著者らも数字自体はほとんど意味を持たないほど大きいと認めています。</p>
+</section>
+<section class="feature-section" id="acceleration-in-ai-capabilities-limits">
+<h3>読むときの注意点</h3>
+<aside class="feature-caution"><strong>注意</strong><p>割合は、試した筋書きのうち何件が届いたかを示すもので、実現する確率ではありません。開発の速度を抑える取り組みがない場合の計算でもあります。Anthropicは、次の最先端モデルの事前学習（大量のデータを学ばせる最初の工程）を遅らせたと発表しています。</p></aside>
+<ul class="feature-list"><li>テストのまとめ方しだいで、AECIが全体の能力を正しく表さないおそれがある</li><li>プログラミングや数学での進歩が、ほかの分野にも当てはまるとは限らない</li><li>AIが賢くなっても、経済の生産性や寿命がすぐ同じ速さで伸びるとは限らない。新薬には実験や承認が要る</li></ul>
+<p>そのうえで著者らは、主観的な見立てとして、追加の抑制策がなければ、2028年末までにAIがほとんどの知的作業で最も優れた人間を大きく上回る可能性は五分五分より高いとしています。科学や教育への恩恵と同時に、サイバー攻撃や生物兵器などへの悪用も心配しており、ほかの研究者に前提の検証を呼びかけています。</p>
+</section>
+      <p class="feature-source"><a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener noreferrer">原文を読む（英語・Anthropic）</a></p>
+    </article>
+    <p class="feature-back"><a href="index.html">トップへ戻る</a></p>
+  </main>
+</body>
+</html>

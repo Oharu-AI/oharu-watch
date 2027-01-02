@@ -1,6 +1,28 @@
 # OHARU WATCH 作業引き継ぎ
 
-最終更新: 2026-08-26（Codex）
+最終更新: 2027-01-02（Claude）
+
+## 2027-01-02 特集ページ「AIがAIを作る」を追加（Claude）
+
+- 目的: 動画 https://youtu.be/7GJdL44AOfE で紹介されたAnthropicのレポート3本を、別ページで日本語で読めるようにする。
+- ページ: `anthropic-rsi.html`（生成物）。トップの「今日の注目」の上に特集への入口を追加。
+- 本文: `features/anthropic-rsi/*.json`。表示: `feature_page.py`。見た目: `feature.css`（Geminiのデザイン案をもとに、見出しの折り返しとリンクの見た目だけ追記）。直すときはこの3つを変えて `python3 generate_html.py`。
+- 守ること: **全文翻訳にはしない。** 原文はAnthropicの著作物で、全文訳の公開には許可が要るため、自分の言葉の解説・数字・原文リンクにしている。原文の図の画像も使わない。
+- 守ること: `update.yml` の `_site` へのコピーに `anthropic-rsi.html` と `feature.css` が必要。外すと特集だけ404になる。
+- 確認済み: 原稿を書いていない別のAIがレポート2本の数字約180件を照合（誤り0件、表現の指摘15件は反映済み）。残り1本も原文と照合。自動テスト、スマホ375px・PC1280pxの表示。
+- 未確認: 原文の図の画像そのもの（数字は図の説明文から取得）、リンク先の論文本体。
+- 公開状況: pushするまで公開サイトには出ない。`git log origin/main..main` で未公開の保存を確認できる。
+
+## 2026-10-22 PHP脆弱性の影響確認
+
+- 目的: PHP脆弱性への懸念を受け、このサイトの利用技術と既存の安全対策を確認。
+- PHPファイルはなく、公開はGitHub Pagesの静的配信。PHP実行環境を使う構成ではない。個別の脆弱性番号・報道URLは提示されていないため、特定CVEとの照合は行っていない。
+- 既存コミット `d48139c` にURL検証、記事JSONのHTML脱出防止、CSP、更新処理へのGeminiキー引き渡し停止が入っていることを確認。今回の確認範囲で追加のコード修正が必要な問題は見つからず、コード・生成物は変更していない。
+- 検証: `python3 -m unittest discover -v` は20件すべて成功。Python 3ファイルの構文検査も成功。
+- 公開トップページをHTTPSで取得し、CSPの存在と実行スクリプト1本のSHA-256許可ハッシュ一致を確認。GitHub Actionsは直近3回とも成功（最新 run `39695449113`）。記事詳細のブラウザ操作検証・全体の侵入テストは実施していない。
+- 作業開始時から存在する未追跡 `research/reddit-dedicated-page/` は変更していない。
+- 次の作業: 本件に必須の追加作業なし。具体的なPHP脆弱性の報道が提示された場合は追加照合する。
+- 再確認コマンド: `python3 -m unittest discover -v`、`PYTHONPYCACHEPREFIX=/private/tmp/oharu-watch-pycache python3 -m py_compile fetch_news.py summarizer.py generate_html.py`、`gh run list --limit 3`。
 
 ## 2026-08-26 国外記事のタイトル・要約翻訳を強化
 

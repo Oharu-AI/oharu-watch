@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from feature_page import FEATURE_PATH, load_reports, render_feature_page
 
 ARTICLES_PATH = Path("articles.json")
 INDEX_PATH = Path("index.html")
@@ -42,7 +43,8 @@ def main() -> int:
     # CSPのハッシュは最終的な出力文字列から計算するため、整形(clean_output)の後に付ける。
     INDEX_PATH.write_text(add_security_meta(clean_output(render_index(articles))), encoding="utf-8")
     ARTICLE_PATH.write_text(add_security_meta(clean_output(render_article_page(articles))), encoding="utf-8")
-    print(f"Generated {INDEX_PATH} and {ARTICLE_PATH} with {len(articles)} articles.")
+    FEATURE_PATH.write_text(add_security_meta(clean_output(render_feature_page(load_reports()))), encoding="utf-8")
+    print(f"Generated {INDEX_PATH}, {ARTICLE_PATH} and {FEATURE_PATH} with {len(articles)} articles.")
     return 0
 
 
@@ -187,7 +189,7 @@ def render_index(articles: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OHARU WATCH</title>
   <meta name="description" content="興味のあるニュースだけを自動収集する個人用ニュースダッシュボード">
-  <link rel="stylesheet" href="style.css?v=20260823-signal">
+  <link rel="stylesheet" href="style.css?v=20270102-feature">
 </head>
 <body>
   <header class="site-header">
@@ -212,6 +214,11 @@ def render_index(articles: list[dict[str, Any]]) -> str:
         <span>● LIVE / CURATED INTELLIGENCE</span>
         <time datetime="{datetime.now(timezone.utc).isoformat()}">更新 {escape(updated_at)}</time>
       </div>
+      <a class="feature-banner" href="{FEATURE_PATH}">
+        <span class="feature-banner-label">特集</span>
+        <strong>AIがAIを作る</strong>
+        <span class="feature-banner-text">Anthropicの3本のレポートをやさしく解説</span>
+      </a>
       {main_content}
     </div>
     <aside class="side-column" aria-label="サイドバー">
@@ -411,7 +418,7 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>記事詳細 - OHARU WATCH</title>
   <meta name="description" content="OHARU WATCHの記事詳細">
-  <link rel="stylesheet" href="style.css?v=20260823-signal">
+  <link rel="stylesheet" href="style.css?v=20270102-feature">
 </head>
 <body>
   <header class="site-header">

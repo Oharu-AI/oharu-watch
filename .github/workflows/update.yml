@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles.json index.html article.html style.css assets
+          git add articles.json index.html article.html anthropic-rsi.html style.css assets
           git diff --cached --quiet || git commit -m "Update OHARU WATCH articles"
           git push
 
@@ -61,7 +61,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/assets _site/design-proposals
-          cp index.html article.html style.css articles.json .nojekyll _site/
+          cp index.html article.html anthropic-rsi.html style.css feature.css articles.json .nojekyll _site/
           cp -R assets/. _site/assets/
           cp -R design-proposals/. _site/design-proposals/
 

@@ -1,0 +1,1110 @@
+/* ==========================================================================
+   OHARU WATCH — Feature Editorial Stylesheet (feature.css)
+   Load after site-style.css. All selectors are scoped under .feature-page.
+   ========================================================================== */
+
+.feature-page {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #e6edf6;
+  font-feature-settings: "palt" 0;
+  text-size-adjust: 100%;
+}
+
+.feature-page .feature-shell {
+  width: min(904px, calc(100% - 36px));
+  margin: 22px auto 84px;
+  min-width: 0;
+}
+
+.feature-page .feature-shell a:focus-visible,
+.feature-page .feature-shell summary:focus-visible,
+.feature-page .feature-table-scroll:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero (Newspaper Feature Masthead + Recursive Nested Frame Mark)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-hero {
+  position: relative;
+  min-width: 0;
+  padding: 20px 0 28px;
+  border-top: 3px solid var(--text);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Visual motif for "AI building AI" (self-similar 3-level nested frame) */
+.feature-page .feature-hero::before {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(var(--acid), var(--acid)) right 16px bottom 13px / 8px 5px no-repeat,
+    linear-gradient(var(--bg), var(--bg)) right 13px bottom 11px / 22px 12px no-repeat,
+    linear-gradient(var(--acid), var(--acid)) right 12px bottom 10px / 24px 14px no-repeat,
+    linear-gradient(var(--bg), var(--bg)) right 7px bottom 6px / 44px 26px no-repeat,
+    linear-gradient(rgba(85, 220, 255, 0.78), rgba(85, 220, 255, 0.78)) right 6px bottom 5px / 46px 28px no-repeat,
+    var(--bg);
+}
+
+.feature-page .feature-kicker {
+  margin: 0 0 10px;
+  color: var(--acid);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.feature-page .feature-hero h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(28px, 6.4vw, 46px);
+  font-weight: 900;
+  letter-spacing: -0.028em;
+  line-height: 1.24;
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-lead {
+  max-width: 38em;
+  margin: 18px 0 0;
+  color: #dbe4ef;
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-meta {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Notice
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-notice {
+  margin: 20px 0 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-page .feature-notice p {
+  max-width: 38em;
+  margin: 0;
+  color: #c7d2e0;
+  font-size: 16px;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-notice p + p {
+  margin-top: 0.8em;
+}
+
+/* --------------------------------------------------------------------------
+   3-Report Index Map (Ruled Editorial Strip, not Cards)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-map {
+  margin: 28px 0 0;
+  border-top: 2px solid var(--text);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.feature-page .feature-map ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.feature-page .feature-map li {
+  min-width: 0;
+}
+
+.feature-page .feature-map li + li {
+  border-top: 1px solid var(--line);
+}
+
+.feature-page .feature-map a {
+  min-height: 44px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 16px 6px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.feature-page .feature-map a:hover {
+  background: rgba(217, 255, 67, 0.05);
+  color: var(--text);
+}
+
+.feature-page .feature-map-no {
+  color: var(--acid);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-page .feature-map strong {
+  display: block;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  font-feature-settings: "palt" 1;
+  overflow-wrap: anywhere;
+  transition: color 0.16s ease;
+}
+
+.feature-page .feature-map a:hover strong {
+  color: var(--acid);
+}
+
+.feature-page .feature-map-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Report Article & Report Opener
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-report {
+  min-width: 0;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 4px solid var(--text);
+  scroll-margin-top: 184px;
+}
+
+.feature-page .feature-report:first-of-type {
+  margin-top: 48px;
+}
+
+.feature-page .feature-report-head {
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+.feature-page .feature-report-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--acid);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recursive nesting deepens across Report 01 -> 02 -> 03 */
+.feature-page .feature-report-no::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 16px;
+  border: 1px solid var(--acid);
+  background: var(--bg);
+}
+
+.feature-page .feature-report:nth-of-type(2) .feature-report-no::before {
+  border-color: var(--cyan);
+  background:
+    linear-gradient(var(--bg), var(--bg)) right 4px bottom 3px / 12px 6px no-repeat,
+    linear-gradient(var(--acid), var(--acid)) right 3px bottom 2px / 14px 8px no-repeat,
+    var(--bg);
+}
+
+.feature-page .feature-report:nth-of-type(3) .feature-report-no::before {
+  border-color: var(--line-strong);
+  background:
+    linear-gradient(var(--acid), var(--acid)) right 5px bottom 4px / 8px 5px no-repeat,
+    linear-gradient(var(--bg), var(--bg)) right 3px bottom 3px / 15px 8px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) right 2px bottom 2px / 17px 10px no-repeat,
+    var(--bg);
+}
+
+.feature-page .feature-report-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(24px, 5.4vw, 35px);
+  font-weight: 900;
+  letter-spacing: -0.022em;
+  line-height: 1.3;
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 184px;
+}
+
+.feature-page .feature-report-en {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-report-meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feature-page .feature-report-lead {
+  max-width: 38em;
+  margin: 18px 0 0;
+  color: #dbe4ef;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Takeaways (Top-Ruled Executive Summary)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-takeaways {
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 20px 0 22px;
+  border-top: 2px solid var(--acid);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.feature-page .feature-takeaways h3 {
+  margin: 0 0 14px;
+  color: var(--acid);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.feature-page .feature-takeaways ul {
+  max-width: 38em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.feature-page .feature-takeaways li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-takeaways li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  background: var(--acid);
+}
+
+/* --------------------------------------------------------------------------
+   Per-Report Collapsible TOC
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-toc {
+  min-width: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-page .feature-toc summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px;
+  color: #dbe4ef;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  list-style: none;
+  transition: color 0.16s ease;
+}
+
+.feature-page .feature-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.feature-page .feature-toc summary::after {
+  content: "+";
+  flex: none;
+  color: var(--acid);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.feature-page .feature-toc[open] summary::after {
+  content: "−";
+}
+
+.feature-page .feature-toc summary:hover {
+  color: var(--acid);
+}
+
+.feature-page .feature-toc ol {
+  margin: 0;
+  padding: 2px 0 16px;
+  list-style: none;
+  counter-reset: feature-toc;
+}
+
+.feature-page .feature-toc li {
+  counter-increment: feature-toc;
+  border-top: 1px solid rgba(42, 51, 68, 0.75);
+}
+
+.feature-page .feature-toc a {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 4px;
+  color: #dbe4ef;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.feature-page .feature-toc a::before {
+  content: counter(feature-toc, decimal-leading-zero);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-page .feature-toc a:hover {
+  background: rgba(217, 255, 67, 0.04);
+  color: var(--acid);
+}
+
+.feature-page .feature-toc a:hover::before {
+  color: var(--acid);
+}
+
+/* --------------------------------------------------------------------------
+   Sections & Long-Form Body Typography
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-section {
+  min-width: 0;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 184px;
+}
+
+.feature-page .feature-toc + .feature-section {
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.feature-page .feature-section > h3 {
+  max-width: 34em;
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(20px, 4.4vw, 25px);
+  font-weight: 900;
+  letter-spacing: -0.018em;
+  line-height: 1.38;
+  font-feature-settings: "palt" 1;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 184px;
+}
+
+.feature-page .feature-section > h3::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 12px;
+  background: var(--acid);
+}
+
+.feature-page .feature-section > p {
+  max-width: 38em;
+  margin: 0;
+  color: #e6edf6;
+  font-size: 16px;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-section > p + p {
+  margin-top: 1.35em;
+}
+
+.feature-page .feature-section > :not(h3) + p {
+  margin-top: 24px;
+}
+
+.feature-page .feature-section p strong,
+.feature-page .feature-list strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.feature-page .feature-section a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.16s ease;
+}
+
+.feature-page .feature-section a:hover {
+  color: var(--acid);
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Body List
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-list {
+  max-width: 38em;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.feature-page .feature-list li {
+  position: relative;
+  padding-left: 20px;
+  color: #e6edf6;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.85em;
+  width: 8px;
+  height: 2px;
+  background: var(--cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Key Stats (Hairline Grid — handles 2-4 items and long dd values)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-stats {
+  margin: 28px 0;
+  padding: 0;
+  border-top: 2px solid var(--text);
+  border-bottom: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+}
+
+.feature-page .feature-stats > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 18px 14px;
+  background: var(--bg);
+}
+
+.feature-page .feature-stats dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-stats dd {
+  margin: 0;
+  color: var(--acid);
+  font-size: clamp(24px, 6vw, 31px);
+  font-weight: 900;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal SVG Bar Chart
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-bars {
+  max-width: 38em;
+  margin: 28px 0;
+  padding: 18px 0 16px;
+  border-top: 2px solid var(--text);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.feature-page .feature-bars figcaption {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-bars ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.feature-page .feature-bars li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.feature-page .feature-bar-label {
+  grid-column: 1;
+  min-width: 0;
+  color: #dbe4ef;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-bar-value {
+  grid-column: 2;
+  color: var(--acid);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.feature-page .feature-bar {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: 8px;
+}
+
+.feature-page .feature-bar-track {
+  fill: var(--line);
+}
+
+.feature-page .feature-bar-fill {
+  fill: var(--cyan);
+}
+
+.feature-page .feature-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Data Table (Scrollable strictly inside .feature-table-scroll)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-table {
+  min-width: 0;
+  max-width: 100%;
+  margin: 28px 0;
+}
+
+.feature-page .feature-table figcaption {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 2px solid var(--text);
+  border-bottom: 1px solid var(--line-strong);
+  background:
+    linear-gradient(90deg, var(--bg) 30%, rgba(9, 13, 22, 0)) left center / 24px 100% no-repeat local,
+    linear-gradient(270deg, var(--bg) 30%, rgba(9, 13, 22, 0)) right center / 24px 100% no-repeat local,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)) left center / 14px 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)) right center / 14px 100% no-repeat scroll;
+}
+
+.feature-page .feature-table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #dbe4ef;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.feature-page .feature-table th,
+.feature-page .feature-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.feature-page .feature-table thead th {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.feature-page .feature-table tbody th {
+  color: var(--text);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.feature-page .feature-table tbody td {
+  min-width: 8.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-page .feature-table tbody tr:last-child th,
+.feature-page .feature-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Term & Caution Asides (Horizontal Ruled Notes — No Left-Border Rounded Box)
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-term,
+.feature-page .feature-caution {
+  max-width: 38em;
+  margin: 26px 0;
+  min-width: 0;
+}
+
+.feature-page .feature-term {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-page .feature-term strong {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  border: 1px solid rgba(85, 220, 255, 0.55);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+}
+
+.feature-page .feature-term p {
+  margin: 0;
+  color: #dbe4ef;
+  font-size: 16px;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-caution {
+  padding: 18px 18px 20px;
+  background: var(--paper);
+  border-top: 2px solid var(--acid);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.feature-page .feature-caution strong {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 9px;
+  background: var(--acid);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.feature-page .feature-caution p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.feature-page .feature-term p + p,
+.feature-page .feature-caution p + p {
+  margin-top: 0.9em;
+}
+
+/* --------------------------------------------------------------------------
+   Report Source Link & Back to Top Link
+   -------------------------------------------------------------------------- */
+
+.feature-page .feature-source {
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.feature-page .feature-source a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.feature-page .feature-source a::after {
+  content: "↗";
+  color: var(--acid);
+  font-size: 15px;
+  line-height: 1;
+  transition: color 0.16s ease;
+}
+
+.feature-page .feature-source a:hover {
+  border-color: var(--acid);
+  background: var(--acid);
+  color: var(--black);
+}
+
+.feature-page .feature-source a:hover::after {
+  color: var(--black);
+}
+
+.feature-page .feature-back {
+  margin: 72px 0 0;
+  padding-top: 22px;
+  border-top: 2px solid var(--text);
+}
+
+.feature-page .feature-back a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--acid);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transition: color 0.16s ease;
+}
+
+.feature-page .feature-back a::before {
+  content: "←";
+}
+
+.feature-page .feature-back a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* --------------------------------------------------------------------------
+   Medium Screens (560px+): 2-Column Stats Hairline Grid
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 560px) {
+  .feature-page .feature-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-page .feature-stats > div {
+    padding: 20px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Header Offset Adjustment Above Mobile Header Collapse (901px+)
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 901px) {
+  .feature-page .feature-report,
+  .feature-page .feature-report-head h2,
+  .feature-page .feature-section,
+  .feature-page .feature-section > h3 {
+    scroll-margin-top: 136px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop Editorial Grid (960px+): 220px Index Rail + 640px Reading Measure
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 960px) {
+  .feature-page {
+    font-size: 17px;
+  }
+
+  .feature-page .feature-shell {
+    width: min(904px, calc(100% - 48px));
+    margin: 40px auto 112px;
+  }
+
+  .feature-page .feature-hero {
+    padding: 28px 0 38px;
+  }
+
+  .feature-page .feature-hero::before {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    width: 108px;
+    height: 66px;
+    margin: 0;
+    background:
+      linear-gradient(var(--acid), var(--acid)) right 26px bottom 20px / 12px 7px no-repeat,
+      linear-gradient(var(--bg), var(--bg)) right 20px bottom 16px / 36px 20px no-repeat,
+      linear-gradient(var(--acid), var(--acid)) right 19px bottom 15px / 38px 22px no-repeat,
+      linear-gradient(var(--bg), var(--bg)) right 11px bottom 9px / 68px 40px no-repeat,
+      linear-gradient(rgba(85, 220, 255, 0.78), rgba(85, 220, 255, 0.78)) right 10px bottom 8px / 70px 42px no-repeat,
+      var(--bg);
+  }
+
+  .feature-page .feature-kicker,
+  .feature-page .feature-hero h1,
+  .feature-page .feature-lead {
+    max-width: 740px;
+  }
+
+  .feature-page .feature-notice {
+    padding-left: 264px;
+  }
+
+  .feature-page .feature-map ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-page .feature-map li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .feature-page .feature-map a {
+    height: 100%;
+    padding: 20px 22px;
+  }
+
+  .feature-page .feature-map li:first-child a {
+    padding-left: 4px;
+  }
+
+  .feature-page .feature-map li:last-child a {
+    padding-right: 4px;
+  }
+
+  .feature-page .feature-report {
+    margin-top: 104px;
+    padding-top: 34px;
+  }
+
+  .feature-page .feature-report:first-of-type {
+    margin-top: 64px;
+  }
+
+  .feature-page .feature-report-head {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 640px);
+    gap: 10px 44px;
+    align-items: start;
+    padding-bottom: 32px;
+  }
+
+  .feature-page .feature-report-no {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 6px 0 0;
+  }
+
+  .feature-page .feature-report-head h2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .feature-page .feature-report-en {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 2px;
+  }
+
+  .feature-page .feature-report-meta {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    margin-top: 2px;
+  }
+
+  .feature-page .feature-report-lead {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 14px;
+  }
+
+  .feature-page .feature-takeaways {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 640px);
+    gap: 12px 44px;
+    align-items: start;
+    padding: 26px 0 28px;
+  }
+
+  .feature-page .feature-takeaways h3 {
+    grid-column: 1;
+    margin: 5px 0 0;
+  }
+
+  .feature-page .feature-takeaways ul {
+    grid-column: 2;
+  }
+
+  .feature-page .feature-toc,
+  .feature-page .feature-source {
+    margin-left: 264px;
+  }
+
+  .feature-page .feature-section {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 640px);
+    column-gap: 44px;
+    margin-top: 56px;
+    padding-top: 28px;
+  }
+
+  .feature-page .feature-section > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .feature-page .feature-section > p,
+  .feature-page .feature-list li {
+    font-size: 17px;
+  }
+
+  .feature-page .feature-section > .feature-stats,
+  .feature-page .feature-section > .feature-table {
+    grid-column: 1 / -1;
+  }
+
+  .feature-page .feature-stats {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+
+  .feature-page .feature-stats dd {
+    font-size: clamp(24px, 2.6vw, 32px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Override Guard (keep body >= 16px against site-style.css 15px rule)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 680px) {
+  .feature-page {
+    font-size: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-page,
+  .feature-page *,
+  .feature-page *::before,
+  .feature-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 実画面の確認後に追加：見出しを文節で折り返す／表紙のリンクを見分けやすくする */
+.feature-page .feature-report-head h2,
+.feature-page .feature-section > h3,
+.feature-page .feature-map strong {
+  word-break: auto-phrase;
+}
+
+.feature-page .feature-meta a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
