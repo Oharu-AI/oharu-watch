@@ -4,7 +4,15 @@ import re
 import unittest
 
 from feature_page import load_reports, render_block, render_feature_page, source_url
-from generate_html import add_security_meta, article_image, render_article_page, safe_image_url
+from generate_html import (
+    add_security_meta,
+    article_image,
+    render_article_page,
+    render_index,
+    render_recommendations,
+    safe_image_url,
+    useful_summary,
+)
 
 
 class SecurityMetaTest(unittest.TestCase):
@@ -52,6 +60,35 @@ class ImageUrlTest(unittest.TestCase):
     def test_unsafe_thumbnail_falls_back_to_category_default(self):
         article = {"category": "AI最新情報（国内）", "thumbnail_url": "javascript:alert(1)"}
         self.assertEqual(article_image(article), "assets/default-ai.png")
+
+
+class NewspaperLayoutTest(unittest.TestCase):
+    def article(self, number, **changes):
+        base = {
+            "id": f"a{number}",
+            "title": f"記事の見出し{number}",
+            "source": "Example",
+            "category": "AI最新情報（国内）",
+            "summary": "見出しとは違う内容が十分な長さで書かれている要約の文章です。",
+            "published_at": "2027-01-02T00:00:00+00:00",
+        }
+        return {**base, **changes}
+
+    def test_default_images_and_inline_styles_are_not_used(self):
+        for page in (render_index([self.article(n) for n in range(40)]), render_article_page([self.article(1)])):
+            self.assertNotIn("assets/default-", page.split('id="articles-data"')[0])
+            self.assertNotIn("style=", page.split('id="articles-data"')[0])
+            self.assertNotIn("onclick", page)
+
+    def test_front_page_keeps_five_stories_and_real_photo(self):
+        page = render_recommendations([self.article(n, thumbnail_url="https://example.com/a.jpg") for n in range(5)])
+        self.assertEqual(page.count("data-read-id"), 5)
+        self.assertEqual(page.count("<img"), 1)
+
+    def test_summary_that_only_repeats_the_title_is_hidden(self):
+        self.assertEqual(useful_summary(self.article(1, summary="記事の見出し1 Example")), "")
+        self.assertEqual(useful_summary(self.article(1, summary="「別の題名」に関するニュースです。続きは元記事で確認できます。")), "")
+        self.assertNotEqual(useful_summary(self.article(1)), "")
 
 
 class FeaturePageTest(unittest.TestCase):

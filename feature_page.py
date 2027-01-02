@@ -47,7 +47,7 @@ def render_feature_page(reports: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>特集：AIがAIを作る - OHARU WATCH</title>
   <meta name="description" content="Anthropicの「再帰的自己改善」に関する3本のレポートを、日本語でやさしく解説">
-  <link rel="stylesheet" href="style.css?v=20270102-feature">
+  <link rel="stylesheet" href="feature-base.css?v=20270102">
   <link rel="stylesheet" href="feature.css?v=20270102">
 </head>
 <body class="feature-page">

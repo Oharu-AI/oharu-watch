@@ -43,18 +43,23 @@ case "$mode" in
       echo "注意: 記事の更新を確認できませんでした。今ある記事で続けます"
     fi
     git clone -q --depth 1 "https://github.com/$REPO.git" "$work"
-    echo "準備できました: $work"
+    # 失敗しても「今朝の10本」は出せるので、止めずに続ける
+    (cd "$work" && python3 digest.py translate) || echo "注意: 残りの翻訳はできませんでした"
+    echo "準備できました: $work（articles.json の変更は自動翻訳によるもの。そのままでよい）"
     ;;
   publish)
     cd "$work"
     python3 digest.py check
     python3 -m unittest -q
+    # 準備の後にGitHub側で記事が更新されていたら、翻訳済みの一覧は捨てて新しいほうを使う
+    git fetch -q origin main
+    git diff --quiet HEAD FETCH_HEAD -- articles.json || git checkout -q -- articles.json
     git add digest.json
     if git diff --cached --quiet; then echo "digest.json が変わっていません"; exit 1; fi
-    # 生成ページは公開時にGitHub側で作り直されるので、digest.json だけを保存する（衝突を防ぐ）
+    # 生成ページは公開時にGitHub側で作り直されるので、digest.json と翻訳済みの articles.json だけを保存する
     git -c user.name="Oharu-AI" \
         -c user.email="287705237+Oharu-AI@users.noreply.github.com" \
-        commit -q -m "Update morning digest" -- digest.json
+        commit -q -m "Update morning digest" -- digest.json articles.json
     git pull -q --rebase origin main
     git push -q origin HEAD:main
     sha=$(git rev-parse HEAD)

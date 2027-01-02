@@ -18,6 +18,7 @@ def sample():
         "audience": "Claudeを使う人",
         "impact": "設定画面を一度確認してください。",
         "source": "Example",
+        "published": "2027-01-02",
     }
     return {
         "generated_at": NOW.isoformat(),
@@ -36,6 +37,7 @@ class DigestCheckTest(unittest.TestCase):
             "summary": "短い",
             "url": "https://news.google.com/rss/articles/x",
             "impact": "クロードの設定を確認してください。",
+            "published": "2027-02-01",
         }
         for key, value in changes.items():
             data = sample()
@@ -69,7 +71,8 @@ class DigestPageTest(unittest.TestCase):
         data["items"][0]["title"] = "<script>alert(1)</script>の話です"
         page = render_digest(data)
         self.assertNotIn("<script>", page)
-        self.assertEqual(page.count('class="digest-item"'), 5)
+        self.assertEqual(page.count("digest-item"), 5)
+        self.assertEqual(page.count("1月2日（土）のニュース"), 5)
 
 
 if __name__ == "__main__":

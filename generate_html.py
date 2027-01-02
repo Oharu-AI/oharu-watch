@@ -27,6 +27,7 @@ CATEGORIES = [
     "Apple（最新公式）",
     "Apple（リーク情報）",
 ]
+STYLE_HREF = "style.css?v=20270102-editorial"
 EXCLUDED_KEYWORDS = ["deepmind"]
 INITIAL_CATEGORY_ARTICLES = 30
 LOAD_MORE_STEP = 20
@@ -141,13 +142,51 @@ def contains_excluded_keyword(article: dict[str, Any]) -> bool:
     return any(keyword in haystack for keyword in EXCLUDED_KEYWORDS)
 
 
-def render_index(articles: list[dict[str, Any]]) -> str:
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for article in articles:
-        grouped[article.get("category", "その他")].append(article)
+def render_header(counts: dict[str, int], edition: str, home: str = "") -> str:
+    """新聞の題字。home は一覧以外のページから一覧へ戻るときの接頭辞（index.html）。"""
+    labels = {
+        "AI最新情報（国内）": "AI（国内）",
+        "AI最新情報（国外）": "AI（国外）",
+        "Apple（最新公式）": "Apple（公式）",
+        "Apple（リーク情報）": "Apple（リーク）",
+    }
+    links = "\n".join(
+        f'        <a href="{home}#{category_anchor(category)}">{escape(labels[category])}<span class="nav-count">{counts.get(category, 0)}</span></a>'
+        for category in CATEGORIES
+    )
+    return f"""<header class="site-header">
+    <div class="edition-bar">
+      <p><span>{escape(edition)}</span><span>個人朝刊版</span></p>
+      <div class="font-size" role="group" aria-label="文字の大きさ">
+        <button type="button" data-size="sm" aria-pressed="false">小</button>
+        <button type="button" data-size="md" aria-pressed="true">中</button>
+        <button type="button" data-size="lg" aria-pressed="false">大</button>
+      </div>
+    </div>
+    <div class="masthead">
+      <div class="brand">
+        <a class="site-title" href="index.html">OHARU WATCH</a>
+        <span class="brand-badge">AI &amp; APPLE</span>
+      </div>
+      <nav class="category-nav" aria-label="カテゴリ">
+{links}
+      </nav>
+    </div>
+  </header>"""
 
-    updated_at = datetime.now(JST).strftime("%Y.%m.%d %H:%M")
-    total_count = len(articles)
+
+def count_by_category(articles: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = defaultdict(int)
+    for article in articles:
+        counts[article.get("category", "その他")] += 1
+    return counts
+
+
+def edition_label(now: datetime) -> str:
+    return f"{now.year}年{now.month}月{now.day}日（{'月火水木金土日'[now.weekday()]}） 更新 {now:%H:%M}"
+
+
+def render_index(articles: list[dict[str, Any]]) -> str:
     # 「今朝の10本」がある日は「今日の注目」の代わりに出す。無い日・古い日は従来どおり。
     digest = load_digest()
     recommended_articles = [] if digest else select_recommended_articles(articles)
@@ -162,33 +201,15 @@ def render_index(articles: list[dict[str, Any]]) -> str:
 
     if not articles:
         main_content = """
-        <section class="empty-state">
-          <h2>記事はまだありません</h2>
-          <p>GitHub Actionsの初回更新が完了すると、ここにOHARU WATCHの記事が並びます。</p>
-        </section>
-        """
+    <section class="empty-state">
+      <h2>記事はまだありません</h2>
+      <p>GitHub Actionsの初回更新が完了すると、ここにOHARU WATCHの記事が並びます。</p>
+    </section>"""
     else:
-        if digest:
-            top_section = render_digest(digest)
-        else:
-            top_section = f"""
-        <section class="lead-section">
-          <div class="section-heading">
-            <h2>今日の注目</h2>
-            <span>TOP {len(recommended_articles)}</span>
-          </div>
-          {render_recommendations(recommended_articles)}
-        </section>"""
+        top_section = render_digest(digest) if digest else render_recommendations(recommended_articles)
         main_content = f"""
-        {top_section}
-        <section class="latest-section">
-          <div class="section-heading">
-            <h2>カテゴリ別ニュース</h2>
-            <span>{total_count - len(recommended_articles)}件</span>
-          </div>
-        </section>
-        {category_sections}
-        """
+    {top_section}
+    {category_sections}"""
 
     return f"""<!doctype html>
 <html lang="ja">
@@ -197,74 +218,23 @@ def render_index(articles: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OHARU WATCH</title>
   <meta name="description" content="興味のあるニュースだけを自動収集する個人用ニュースダッシュボード">
-  <link rel="stylesheet" href="style.css?v=20270102-feature">
-  <link rel="stylesheet" href="digest.css?v=20270102">
+  <link rel="stylesheet" href="{STYLE_HREF}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="signal-strip"><span>OHARU WATCH / DAILY INTELLIGENCE</span><span>AI &amp; APPLE NEWS</span></div>
-    <div class="header-inner">
-      <div class="brand-block">
-        <a class="site-title" href="index.html">OHARU<i>/</i>WATCH</a>
-        <span class="site-tagline">AIとAppleの重要ニュースを日本語で</span>
-      </div>
-      <nav class="category-nav" aria-label="カテゴリ">
-        <a href="#ai-japan">AI（国内）</a>
-        <a href="#ai-global">AI（国外）</a>
-        <a href="#apple-official">Apple（公式）</a>
-        <a href="#apple-rumors">Apple（リーク）</a>
-      </nav>
-    </div>
-  </header>
+  {render_header(count_by_category(articles), edition_label(datetime.now(JST)))}
 
   <main class="page-shell">
-    <div class="content-column">
-      <div class="page-kicker">
-        <span>● LIVE / CURATED INTELLIGENCE</span>
-        <time datetime="{datetime.now(timezone.utc).isoformat()}">更新 {escape(updated_at)}</time>
-      </div>
-      <a class="feature-banner" href="{FEATURE_PATH}">
-        <span class="feature-banner-label">特集</span>
-        <strong>AIがAIを作る</strong>
-        <span class="feature-banner-text">Anthropicの3本のレポートをやさしく解説</span>
-      </a>
-      {main_content}
-    </div>
-    <aside class="side-column" aria-label="サイドバー">
-      <section class="side-panel">
-        <h2>カテゴリ</h2>
-        {render_category_counts(grouped)}
-      </section>
-    </aside>
+    <a class="feature-banner" href="{FEATURE_PATH}">
+      <span class="feature-banner-label">特集</span>
+      <strong>AIがAIを作る</strong>
+      <span class="feature-banner-text">Anthropicの3本のレポートをやさしく解説</span>
+    </a>
+    {main_content}
   </main>
-  {render_load_more_script()}
+  {render_index_script()}
 </body>
 </html>
 """
-
-
-def render_lead_article(article: dict[str, Any] | None) -> str:
-    if article is None:
-        return ""
-    return f"""
-    <article class="lead-card">
-      <a class="lead-image-link" href="article.html?id={escape(article.get('id', ''))}">
-        <img src="{escape(article_image(article))}" data-fallback="{escape(category_default_image(article))}" alt="" decoding="async" fetchpriority="high">
-      </a>
-      <div class="lead-body">
-        <div class="meta-row">
-          <span class="category-label" data-category="{escape(article.get('category', ''))}">{escape(article.get('category', ''))}</span>
-          <span class="source-name">{escape(article.get('source', ''))}</span>
-          <time>{escape(format_date(article.get('published_at', '')))}</time>
-        </div>
-        <h1><a href="article.html?id={escape(article.get('id', ''))}">{escape(article.get('title', ''))}</a></h1>
-        <p>{escape(display_summary(article))}</p>
-        <div class="card-footer">
-          <a class="read-more" href="article.html?id={escape(article.get('id', ''))}">続きを読む</a>
-        </div>
-      </div>
-    </article>
-    """
 
 
 def select_recommended_articles(articles: list[dict[str, Any]], limit: int = 5) -> list[dict[str, Any]]:
@@ -281,43 +251,60 @@ def select_recommended_articles(articles: list[dict[str, Any]], limit: int = 5) 
 
 def render_recommendations(articles: list[dict[str, Any]]) -> str:
     if not articles:
-        return '<p class="muted">おすすめの記事はまだありません。</p>'
-    lead = render_lead_article(articles[0])
-    rest = "\n".join(render_list_item(article) for article in articles[1:])
+        return ""
+    lead = articles[0]
+    link = f"article.html?id={escape(lead.get('id', ''))}"
+    # 既定画像のくり返しを避けるため、元記事の画像があるときだけ載せる。
+    photo = article_image(lead)
+    image = "" if photo == category_default_image(lead) else f'<img class="lead-image" src="{escape(photo)}" alt="" decoding="async">'
+    summary = useful_summary(lead)
+    columns = "\n".join(
+        f'<div class="front-col">{"".join(render_list_item(article) for article in column)}</div>'
+        for column in (articles[1:3], articles[3:5])
+        if column
+    )
     return f"""
-    {lead}
-    <div class="article-list compact-list">
-      {rest}
-    </div>
-    """
+    <section class="front" aria-labelledby="front-title">
+      <div class="section-heading"><h2 id="front-title">今日の注目</h2><span>TOP {len(articles)}</span></div>
+      <div class="front-grid">
+        <div class="front-col front-lead">
+          <article class="story" data-read-id="{escape(lead.get('id', ''))}">
+            <p class="kicker">■ 一面トップ ・ {escape(lead.get('category', ''))}</p>
+            <h3><a href="{link}">{escape(lead.get('title', ''))}</a></h3>
+            {image}
+            {f'<p class="story-summary">{escape(summary)}</p>' if summary else ''}
+            <p class="story-meta"><span>{escape(lead.get('source', ''))}</span><time>{escape(format_date(lead.get('published_at', '')))}</time><a href="{link}">記事を読む →</a></p>
+          </article>
+        </div>
+        {columns}
+      </div>
+    </section>"""
 
 
 def render_list_item(article: dict[str, Any], hidden: bool = False) -> str:
-    hidden_attribute = " hidden" if hidden else ""
-    image_attribute = (
-        f'data-src="{escape(article_image(article))}"'
-        if hidden
-        else f'src="{escape(article_image(article))}"'
-    )
+    summary = useful_summary(article)
     return f"""
-    <article class="article-card"{hidden_attribute}>
-      <a class="thumb-link" href="article.html?id={escape(article.get('id', ''))}">
-        <img {image_attribute} data-fallback="{escape(category_default_image(article))}" alt="" loading="lazy" decoding="async">
-      </a>
-      <div class="article-body">
-        <div class="meta-row">
-          <span class="category-label" data-category="{escape(article.get('category', ''))}">{escape(article.get('category', ''))}</span>
-          <span class="source-name">{escape(article.get('source', ''))}</span>
-          <time>{escape(format_date(article.get('published_at', '')))}</time>
-        </div>
-        <h3><a href="article.html?id={escape(article.get('id', ''))}">{escape(article.get('title', ''))}</a></h3>
-        <p>{escape(display_summary(article))}</p>
-        <div class="card-footer">
-          <a class="read-more" href="article.html?id={escape(article.get('id', ''))}">続きを読む</a>
-        </div>
-      </div>
-    </article>
-    """
+        <article class="article-card" data-read-id="{escape(article.get('id', ''))}"{' hidden' if hidden else ''}>
+          <h3><a href="article.html?id={escape(article.get('id', ''))}">{escape(article.get('title', ''))}</a></h3>
+          {f'<p class="story-summary">{escape(summary)}</p>' if summary else ''}
+          <p class="story-meta"><span>{escape(article.get('source', ''))}</span><time>{escape(format_date(article.get('published_at', '')))}</time></p>
+        </article>"""
+
+
+def useful_summary(article: dict[str, Any]) -> str:
+    """題名と媒体名をくり返しただけの要約や、本文が無いときの定型文は出さない。"""
+    summary = display_summary(article)
+    if re.search(r"に関する(?:国外)?ニュースです。続きは元記事", summary):
+        return ""
+
+    def letters(text: Any) -> str:
+        return re.sub(r"[\W_]+", "", str(text or "")).lower()
+
+    rest = letters(summary)
+    for known in (article.get("title"), article.get("original_title"), article.get("source")):
+        if letters(known):
+            rest = rest.replace(letters(known), "")
+    return summary if len(rest) >= 15 else ""
 
 
 def render_category_section(category: str, articles: list[dict[str, Any]]) -> str:
@@ -336,26 +323,16 @@ def render_category_section(category: str, articles: list[dict[str, Any]]) -> st
     hidden_count = max(0, len(displayed_articles) - INITIAL_CATEGORY_ARTICLES)
     load_more = ""
     if hidden_count:
-        next_count = min(LOAD_MORE_STEP, hidden_count)
         load_more = f"""
-        <div class="load-more-wrap">
-          <button class="load-more" type="button" data-target="{anchor}-list" data-step="{LOAD_MORE_STEP}" aria-controls="{anchor}-list">
-            さらに{next_count}件表示
-          </button>
-        </div>
-        """
+      <div class="load-more-wrap">
+        <button class="load-more" type="button" data-target="{anchor}-list" data-step="{LOAD_MORE_STEP}" aria-controls="{anchor}-list">さらに{min(LOAD_MORE_STEP, hidden_count)}件表示</button>
+      </div>"""
     return f"""
     <section class="category-section" id="{anchor}">
-      <div class="section-heading">
-        <h2>{escape(category)}</h2>
-        <span>{escape(count_label)}</span>
-      </div>
-      <div class="article-list compact-list" id="{anchor}-list">
-        {items}
-      </div>
-      {load_more}
-    </section>
-    """
+      <div class="section-heading"><h2>{escape(category)}</h2><span>{escape(count_label)}</span></div>
+      <div class="article-list" id="{anchor}-list">{items}
+      </div>{load_more}
+    </section>"""
 
 
 def article_image(article: dict[str, Any]) -> str:
@@ -373,29 +350,61 @@ def display_summary(article: dict[str, Any]) -> str:
     return summary
 
 
-def render_load_more_script() -> str:
-    return """
-  <script>
-    document.querySelectorAll("img[data-fallback]").forEach((image) => {
-      image.addEventListener("error", () => {
-        const fallback = image.dataset.fallback;
-        if (fallback && !image.src.endsWith(fallback)) image.src = fallback;
-      });
-    });
+# 一覧と記事詳細で共通。保存が使えない環境（プライベート閲覧など）でも表示は止めない。
+READER_SCRIPT = """
+    const store = {
+      get(key) { try { return localStorage.getItem(key); } catch (error) { return null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* 保存できなくても読める */ } }
+    };
+
+    const sizeButtons = document.querySelectorAll(".font-size button");
+    function applySize(size) {
+      document.documentElement.dataset.fontSize = size;
+      sizeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.size === size)));
+    }
+    const savedSize = store.get("oharu-font-size");
+    applySize(["sm", "md", "lg"].includes(savedSize) ? savedSize : "md");
+    sizeButtons.forEach((button) => button.addEventListener("click", () => {
+      applySize(button.dataset.size);
+      store.set("oharu-font-size", button.dataset.size);
+    }));
+
+    function readIds() {
+      try {
+        const ids = JSON.parse(store.get("oharu-read-ids") || "[]");
+        return Array.isArray(ids) ? ids : [];
+      } catch (error) {
+        return [];
+      }
+    }
+    function markRead(id) {
+      if (id) store.set("oharu-read-ids", JSON.stringify([id, ...readIds().filter((item) => item !== id)].slice(0, 500)));
+    }
+"""
+
+
+def render_index_script() -> str:
+    return """<script>""" + READER_SCRIPT + """
+    function showRead() {
+      const ids = new Set(readIds());
+      document.querySelectorAll("[data-read-id]").forEach((story) => story.classList.toggle("is-read", ids.has(story.dataset.readId)));
+    }
+    showRead();
+    // 記事詳細から「戻る」で戻ったときは再読み込みされないことがあるため、表示のたびに付け直す。
+    window.addEventListener("pageshow", showRead);
+    document.querySelectorAll("[data-read-id] a").forEach((link) => link.addEventListener("click", () => {
+      markRead(link.closest("[data-read-id]").dataset.readId);
+      showRead();
+    }));
+
+    document.querySelectorAll(".lead-image").forEach((image) => image.addEventListener("error", () => image.remove()));
 
     document.querySelectorAll(".load-more").forEach((button) => {
       button.addEventListener("click", () => {
         const list = document.getElementById(button.dataset.target);
         if (!list) return;
         const step = Number(button.dataset.step) || 20;
-        const hiddenCards = Array.from(list.querySelectorAll(".article-card[hidden]"));
-        hiddenCards.slice(0, step).forEach((card) => {
-          card.querySelectorAll("img[data-src]").forEach((image) => {
-            image.src = image.dataset.src;
-            image.removeAttribute("data-src");
-          });
-          card.hidden = false;
-        });
+        Array.from(list.querySelectorAll(".article-card[hidden]")).slice(0, step).forEach((card) => { card.hidden = false; });
         const remaining = list.querySelectorAll(".article-card[hidden]").length;
         if (!remaining) {
           button.closest(".load-more-wrap").remove();
@@ -404,17 +413,7 @@ def render_load_more_script() -> str:
         button.textContent = `さらに${Math.min(step, remaining)}件表示`;
       });
     });
-  </script>
-    """
-
-
-def render_category_counts(grouped: dict[str, list[dict[str, Any]]]) -> str:
-    links = []
-    for category in CATEGORIES:
-        links.append(
-            f'<a class="side-link" href="#{category_anchor(category)}"><span>{escape(category)}</span><strong>{len(grouped.get(category, []))}</strong></a>'
-        )
-    return "\n".join(links)
+  </script>"""
 
 
 def render_article_page(articles: list[dict[str, Any]]) -> str:
@@ -427,24 +426,10 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>記事詳細 - OHARU WATCH</title>
   <meta name="description" content="OHARU WATCHの記事詳細">
-  <link rel="stylesheet" href="style.css?v=20270102-feature">
+  <link rel="stylesheet" href="__STYLE__">
 </head>
 <body>
-  <header class="site-header">
-    <div class="signal-strip"><span>OHARU WATCH / DAILY INTELLIGENCE</span><span>AI &amp; APPLE NEWS</span></div>
-    <div class="header-inner">
-      <div class="brand-block">
-        <a class="site-title" href="index.html">OHARU<i>/</i>WATCH</a>
-        <span class="site-tagline">AIとAppleの重要ニュースを日本語で</span>
-      </div>
-      <nav class="category-nav" aria-label="カテゴリ">
-        <a href="index.html#ai-japan">AI（国内）</a>
-        <a href="index.html#ai-global">AI（国外）</a>
-        <a href="index.html#apple-official">Apple（公式）</a>
-        <a href="index.html#apple-rumors">Apple（リーク）</a>
-      </nav>
-    </div>
-  </header>
+  __HEADER__
 
   <main class="detail-shell">
     <article class="detail-article" id="article-root">
@@ -454,13 +439,7 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
 
   <script id="articles-data" type="application/json">__ARTICLES_JSON__</script>
   <script>
-    const defaultImages = {
-      "AI最新情報（国内）": "assets/default-ai.png",
-      "AI最新情報（国外）": "assets/default-ai.png",
-      "Apple（最新公式）": "assets/default-apple.png",
-      "Apple（リーク情報）": "assets/default-apple.png"
-    };
-
+__READER_SCRIPT__
     const params = new URLSearchParams(window.location.search);
     const articleId = params.get("id");
     const root = document.getElementById("article-root");
@@ -469,6 +448,7 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
     const article = articles.find((item) => item.id === articleId);
     if (article) {
       renderArticle(article);
+      markRead(article.id);
     } else {
       renderMissing();
     }
@@ -477,12 +457,11 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
       document.title = `${article.title} - OHARU WATCH`;
       root.replaceChildren();
 
-      const back = createLink("index.html", "一覧に戻る", "back-link");
+      const back = createLink("index.html", "← 一覧に戻る", "back-link");
       root.appendChild(back);
 
       const meta = el("div", "meta-row");
       const category = el("span", "category-label", article.category || "");
-      category.dataset.category = article.category || "";
       meta.appendChild(category);
       meta.appendChild(el("span", "source-name", article.source || ""));
       meta.appendChild(el("time", "", formatDate(article.published_at)));
@@ -490,15 +469,16 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
 
       root.appendChild(el("h1", "detail-title", article.title || ""));
 
-      const image = document.createElement("img");
-      image.className = "detail-image";
-      image.src = safeHttpUrl(article.thumbnail_url, true) || defaultImages[article.category] || "";
-      image.onerror = () => {
-        image.onerror = null;
-        image.src = defaultImages[article.category] || "";
-      };
-      image.alt = "";
-      root.appendChild(image);
+      // 既定画像（assets/…）は出さず、元記事の画像があるときだけ載せる。
+      const photo = safeHttpUrl(article.thumbnail_url, false);
+      if (photo) {
+        const image = document.createElement("img");
+        image.className = "detail-image";
+        image.addEventListener("error", () => image.remove());
+        image.src = photo;
+        image.alt = "";
+        root.appendChild(image);
+      }
 
       const bodyBlock = el("section", "detail-block");
       bodyBlock.appendChild(el("h2", "", "本文（抜粋）"));
@@ -535,7 +515,7 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
 
     function renderMissing() {
       root.replaceChildren();
-      root.appendChild(createLink("index.html", "一覧に戻る", "back-link"));
+      root.appendChild(createLink("index.html", "← 一覧に戻る", "back-link"));
       root.appendChild(el("h1", "detail-title", "記事が見つかりません"));
       root.appendChild(el("p", "muted", "一覧ページからもう一度記事を選んでください。"));
     }
@@ -568,19 +548,16 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
       return link;
     }
 
-    function stars(value) {
-      const count = Math.max(1, Math.min(5, Number(value) || 1));
-      return "★".repeat(count) + "☆".repeat(5 - count);
-    }
-
     function formatDate(value) {
       if (!value) return "";
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return "";
       return new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo",
         year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
+        month: "long",
+        day: "numeric",
+        weekday: "short",
         hour: "2-digit",
         minute: "2-digit"
       }).format(date);
@@ -588,16 +565,9 @@ def render_article_page(articles: list[dict[str, Any]]) -> str:
   </script>
 </body>
 </html>
-""".replace("__ARTICLES_JSON__", embedded_articles)
-
-
-def stars(value: Any) -> str:
-    try:
-        count = int(value)
-    except (TypeError, ValueError):
-        count = 1
-    count = max(1, min(5, count))
-    return "★" * count + "☆" * (5 - count)
+""".replace("__STYLE__", STYLE_HREF).replace(
+        "__HEADER__", render_header(count_by_category(articles), edition_label(datetime.now(JST)), home="index.html")
+    ).replace("__READER_SCRIPT__", READER_SCRIPT).replace("__ARTICLES_JSON__", embedded_articles)
 
 
 def category_anchor(category: str) -> str:
@@ -611,7 +581,7 @@ def category_anchor(category: str) -> str:
 
 def format_date(value: str) -> str:
     date = parse_datetime(value).astimezone(JST)
-    return date.strftime("%Y.%m.%d %H:%M")
+    return f"{date.month}月{date.day}日（{'月火水木金土日'[date.weekday()]}）{date:%H:%M}"
 
 
 def parse_datetime(value: str) -> datetime:

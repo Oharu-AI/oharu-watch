@@ -4,6 +4,7 @@
 どのAI（Claude / Gemini など）が書いても同じ手順になるよう、判断以外の処理をここに集める。
   python3 digest.py candidates   候補記事の一覧を出す
   python3 digest.py body <URL>   元記事の本文を出す
+  python3 digest.py translate    英語のまま残った一覧の記事を無料翻訳する
   python3 digest.py check        digest.json を検査する
 書き方の決まりは digest_rules.md。
 """
@@ -16,7 +17,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -44,6 +45,17 @@ def parse_time(value: Any) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
+def parse_day(value: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return None
+
+
+def day_label(day: date) -> str:
+    return f"{day.month}月{day.day}日（{'月火水木金土日'[day.weekday()]}）"
+
+
 def safe_link(url: Any) -> str:
     parsed = urllib.parse.urlsplit(str(url or "").strip())
     return parsed.geturl() if parsed.scheme == "https" and parsed.hostname else ""
@@ -56,6 +68,7 @@ def find_problems(data: Any) -> list[str]:
     problems = []
     if parse_time(data.get("generated_at")) is None:
         problems.append("generated_at が日時ではありません")
+    made = parse_time(data.get("generated_at"))
     items = data.get("items")
     if not isinstance(items, list) or not MIN_ITEMS <= len(items) <= MAX_ITEMS:
         return problems + [f"items は{MIN_ITEMS}〜{MAX_ITEMS}件にしてください"]
@@ -71,6 +84,11 @@ def find_problems(data: Any) -> list[str]:
             if not isinstance(text, str) or not low <= len(text.strip()) <= high:
                 size = len(text.strip()) if isinstance(text, str) else 0
                 problems.append(f"{number}番: {key} は{low}〜{high}字です（今は{size}字）")
+        day = parse_day(item.get("published"))
+        if day is None:
+            problems.append(f"{number}番: published は元記事の掲載日です（例 2027-01-02）")
+        elif made and not timedelta(0) <= made.astimezone(JST).date() - day <= timedelta(days=31):
+            problems.append(f"{number}番: published が未来か、31日より前です")
         written = " ".join(str(item.get(key, "")) for key in ("title", "summary", "impact"))
         if not re.search(r"[ぁ-ん]", str(item.get("summary", ""))) or not re.search(r"[ぁ-んァ-ヶ一-龯]", str(item.get("title", ""))):
             problems.append(f"{number}番: 日本語になっていません")
@@ -99,28 +117,34 @@ def load_digest(now: datetime | None = None, path: Path = DIGEST_PATH) -> dict[s
     return data if timedelta(hours=-1) <= age <= timedelta(hours=MAX_AGE_HOURS) else None
 
 
-def render_digest(data: dict[str, Any]) -> str:
-    made = parse_time(data["generated_at"]).astimezone(JST)
-    cards = "\n".join(
-        f"""
-          <li class="digest-item">
-            <div class="digest-meta"><strong class="digest-level digest-level-{LEVELS[item['level']]}">{escape(item['level'])}</strong><span>{escape(item['source'])}</span></div>
-            <h3><a href="{escape(safe_link(item['url']))}" target="_blank" rel="noopener noreferrer">{escape(item['title'])}</a></h3>
-            <p>{escape(item['summary'])}</p>
-            <div class="digest-impact"><strong>影響：{escape(item['audience'])}</strong><p>{escape(item['impact'])}</p></div>
-          </li>"""
-        for item in data["items"]
-    )
+def render_digest_item(item: dict[str, Any], number: int) -> str:
+    url = escape(safe_link(item["url"]))
     return f"""
-        <section class="digest" aria-labelledby="digest-title">
-          <div class="section-heading">
-            <h2 id="digest-title">今朝の{len(data['items'])}本</h2>
-            <span>{made.month}月{made.day}日 {made:%H:%M} AIが要約</span>
-          </div>
-          <ol class="digest-list">{cards}
-          </ol>
-          <p class="digest-note">AIが元記事を読んで書いた要約です。大事な判断の前に、見出しから元記事を確認してください。</p>
-        </section>"""
+          <article class="story digest-item" data-read-id="{url}">
+            <p class="story-top"><span class="level level-{LEVELS[item['level']]}">{escape(item['level'])}</span><time datetime="{escape(item['published'])}">{day_label(parse_day(item['published']))}のニュース</time><span class="story-number">{number}</span></p>
+            <h3><a href="{url}" target="_blank" rel="noopener noreferrer">{escape(item['title'])}</a></h3>
+            <p class="story-summary">{escape(item['summary'])}</p>
+            <div class="impact"><strong>影響：{escape(item['audience'])}</strong><p>{escape(item['impact'])}</p></div>
+            <p class="story-meta"><span>{escape(item['source'])}</span></p>
+          </article>"""
+
+
+def render_digest(data: dict[str, Any]) -> str:
+    """一面。左の大きい列に1〜2番、中央に3〜4番、右に5〜6番、残りは下の段に並べる。"""
+    made = parse_time(data["generated_at"]).astimezone(JST)
+    stories = [render_digest_item(item, number) for number, item in enumerate(data["items"], start=1)]
+    columns = "".join(
+        f'<div class="front-col{" front-lead" if start == 0 else ""}">{"".join(stories[start:start + 2])}</div>'
+        for start in range(0, min(6, len(stories)), 2)
+    )
+    more = f'<div class="front-more">{"".join(stories[6:])}</div>' if stories[6:] else ""
+    return f"""
+    <section class="front" aria-labelledby="front-title">
+      <div class="section-heading"><h2 id="front-title">今朝の{len(stories)}本</h2><span>{made.month}月{made.day}日 {made:%H:%M} AIが要約</span></div>
+      <div class="front-grid">{columns}</div>
+      {more}
+      <p class="front-note">AIが元記事を読んで書いた要約です。大事な判断の前に、見出しから元記事を確認してください。</p>
+    </section>"""
 
 
 def print_candidates(hours: int = 36) -> int:
@@ -142,6 +166,14 @@ def print_candidates(hours: int = 36) -> int:
         via_google = "news.google.com" in article.get("url", "")
         print(f"- {published.astimezone(JST):%m/%d %H:%M} | {article.get('source')} | {title}")
         print("  GN" if via_google else f"  {article.get('url')}\n  {description[:220]}")
+    return 0
+
+
+def translate_leftovers() -> int:
+    """英語のまま残った記事を無料翻訳で日本語にする。GitHub側の翻訳は回数制限にかかりやすいためMacで補う。"""
+    import fetch_news
+
+    fetch_news.save_articles(fetch_news.refresh_local_translations(fetch_news.load_articles()))
     return 0
 
 
@@ -178,6 +210,8 @@ def print_body(url: str) -> int:
 def main(argv: list[str]) -> int:
     if argv[:1] == ["candidates"]:
         return print_candidates()
+    if argv[:1] == ["translate"]:
+        return translate_leftovers()
     if argv[:1] == ["body"] and len(argv) == 2:
         return print_body(argv[1])
     if argv[:1] == ["check"]:

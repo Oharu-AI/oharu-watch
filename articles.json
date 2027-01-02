@@ -1,7 +1,7 @@
 [
   {
     "id": "169d1d40b4a84470",
-    "title": "Gmail Is Losing Two Features This Month: Here's What to Do",
+    "title": "今月、Gmail で 2 つの機能が失われます: 対処法は次のとおりです",
     "original_title": "",
     "category": "Apple（リーク情報）",
     "source": "MacRumors",
@@ -55,7 +55,7 @@
   },
   {
     "id": "7c881c169a215def",
-    "title": "China's proposed AI law would protect open-source developers from liability",
+    "title": "中国が提案しているAI法は、オープンソース開発者を法的責任から保護するものだ",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -63,17 +63,21 @@
     "published_at": "2027-01-02T11:21:22+00:00",
     "url": "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「China's proposed AI law would protect open-source developers from liability」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「China's proposed AI law would protect open-source developers from liability」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「中国が提案しているAI法は、オープンソース開発者を法的責任から保護するものだ」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「中国が提案しているAI法は、オープンソース開発者を法的責任から保護するものだ」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "China's sweeping AI bill aims to bolster the country's AI industry, shield open-source developers from some liability, and give authorities the power to shut down AI systems in an emergency. It leaves key questions about copyright and AI training unanswered. The article China's proposed AI law would protect open-source developers from liability appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "ceb064d4c43c574b",
-    "title": "Will saying please and thank you to ChatGPT save you from an AI robot uprising?",
+    "title": "ChatGPT に「お願いします」「ありがとう」と言えば、AI ロボットの反乱から救われるでしょうか?",
     "original_title": "Will saying please and thank you to ChatGPT save you from an AI robot uprising? - Cleveland.com",
     "category": "AI最新情報（国外）",
     "source": "Cleveland.com",
@@ -81,10 +85,14 @@
     "published_at": "2027-01-02T11:00:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPblZaMTVSN0JJTlVHbmRvemwwS0lWeDB2ckwzTWNLVnpodWV6UzhaX2JWWjQ3SGU1dEZ4aU1iYUthWW5IS2VxcnJyeEhlTXFHZjQwVWQ2TktSU0lxczdYc2V0SzdiUnY3SzVaVlI1QjBvTzJOa3QyUVpIeWdaZmMzbEpNeVVGcFVIMFB1azIzZDAxSTJMbjJDLXIzdnI4dW5iMmxmaFUyT3BGQzlmcjhlR2QzYWhaZERZc2xXMm1ZVdIB0wFBVV95cUxQSDBoZ0xWSk5WZFNsY1VBUnZzeGt6dWJLMXFKQlJiWWIxWmJfc19iUVNRWmx2S1FUdXQxSUdkZWkxejhSOXhvSTJjWE9mX0hhaXhoalYxTy0zU0xabzFmNGtsc094TzRJdUVlV2ZselhTUWN1dnNadFlETTNIeFhVd1pMR19kVExmMWxNMDFOc2J0VFNZWEJEcThRVWl4THFBSnNzYkhUdjQta3lSWVBDTEZWR3RQSXhqYkljQkZIRWw4Wnk1VmxXT01Jc0NhNVlIX0RJ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Will saying please and thank you to ChatGPT save you from an AI robot uprising? - Cleveland.com」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Will saying please and thank you to ChatGPT save you from an AI robot uprising? - Cleveland.com」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「ChatGPT に「お願いします」「ありがとう」と言えば、AI ロボットの反乱から救われるでしょうか?」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「ChatGPT に「お願いします」「ありがとう」と言えば、AI ロボットの反乱から救われるでしょうか?」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Will saying please and thank you to ChatGPT save you from an AI robot uprising? Cleveland.com",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -181,7 +189,7 @@
   },
   {
     "id": "db9043d378170a6a",
-    "title": "Copilot, ChatGPT and Rival AI Tools Share Data Center Sources, Study Finds",
+    "title": "Copilot、ChatGPT、Rival AI ツールがデータセンターのソースを共有、調査結果",
     "original_title": "Copilot, ChatGPT and Rival AI Tools Share Data Center Sources, Study Finds - Windows Forum",
     "category": "AI最新情報（国外）",
     "source": "Windows Forum",
@@ -189,10 +197,14 @@
     "published_at": "2027-01-02T06:52:28+00:00",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTXZLUHdTWkVtNnlvYWQ4alpPdmRDdUlNRHZOSEYyV0ZFRlNINm1LTm9RV1FNelB2N1NJQ09Oc1JFaEs0aVFNd0RSdWZmSnlLeW1Ia2swRFBzV2JOeUFNWUdCT09KaENEZnI2Q3VEVHUteXFlV1VvNDZHY05jdGNHOHNNVHZpZ0RpMGhJVGk0MERHQ2JvaEZDWVFHeWJIUm0xSnF3dVVQV25fekJRZG1j?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Copilot, ChatGPT and Rival AI Tools Share Data Center Sources, Study Finds - Windows Forum」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Copilot, ChatGPT and Rival AI Tools Share Data Center Sources, Study Finds - Windows Forum」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Copilot、ChatGPT、Rival AI ツールがデータセンターのソースを共有、調査結果」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Copilot、ChatGPT、Rival AI ツールがデータセンターのソースを共有、調査結果」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Copilot, ChatGPT and Rival AI Tools Share Data Center Sources, Study Finds Windows Forum",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -217,7 +229,7 @@
   },
   {
     "id": "98a6e8e314ed0986",
-    "title": "China’s robotics industry eyes its ‘ChatGPT moment’ as AI advances accelerate",
+    "title": "AIの進歩が加速する中、中国のロボット産業は「ChatGPTの瞬間」に注目",
     "original_title": "China’s robotics industry eyes its ‘ChatGPT moment’ as AI advances accelerate - South China Morning Post",
     "category": "AI最新情報（国外）",
     "source": "South China Morning Post",
@@ -225,10 +237,14 @@
     "published_at": "2027-01-02T06:00:16+00:00",
     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPVjJoNWJWNXZlOW9PTkx5NUVnRXhYclpSdktJLUhPb1NWR0o2bXJGRnhOMUFwMDE3YnVyenJPNHNYcFVVeDRLenR0TnlQeWs2cU9WbW44QzZTSzF6emxlUlZfZ2RrNGpTc3pkQ29LZEc2OUJLZ3AwYlZhUzJSWWQ5eThfUHFPSVVMTEY4TlN0TFBMYWtmeG9sZ1hUSlBNSVJRdERpT3p0b0pUS2J5dmJZNnJLckJEWThOWU5mSjROSFNLcmVnTlNVRVFZZ2psVVc00gHQAUFVX3lxTFBoT1h0T2t5a2hVVkVwZkliRFhORkF4QkhzMmc2b1pnbVlmdGtqSXp3aWJwalpMeVRpTk80RTctTU10OGMtODY1MElpeGd4MmhKT0NJVjA4NWdjb1c3Y243U1BjYlUtSkdrYVhPdjd6Q25ZQUk2UFRwN0o0RkpXN3c0d2ZPdTh0RUZDUkplRTdRNDVYWTQyTWJvZFo0MjYybk5kOTV1NHFOY1dnVkxKNUFNR2c4U0FtUkxlRGJLdTYwRnI2YUVUbkUxNTVmYTVudHM?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「China’s robotics industry eyes its ‘ChatGPT moment’ as AI advances accelerate - South China Morning Post」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「China’s robotics industry eyes its ‘ChatGPT moment’ as AI advances accelerate - South China Morning Post」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「AIの進歩が加速する中、中国のロボット産業は「ChatGPTの瞬間」に注目」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「AIの進歩が加速する中、中国のロボット産業は「ChatGPTの瞬間」に注目」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "China’s robotics industry eyes its ‘ChatGPT moment’ as AI advances accelerate South China Morning Post",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -541,7 +557,7 @@
   },
   {
     "id": "1ffa01b9157f1773",
-    "title": "Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google Removes Gemini AI Features",
+    "title": "Android 回路: Galaxy S27 Ultra のリーク、Firefox ブラウザの成功、Google が Gemini AI 機能を削除",
     "original_title": "Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google Removes Gemini AI Features - Forbes",
     "category": "AI最新情報（国外）",
     "source": "Forbes",
@@ -549,10 +565,14 @@
     "published_at": "2027-01-01T23:15:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxON09Dai1NTFhwLXpCX0FDVTAtMm9lRVhlSF9jSEY5TkxDNzExSGhtMzhVU3licnpwSE1BQnQ1U0oxZzd2SFhqX2VYcDQ4YjVpX0NXc3hpZjdOc0JHY2w4TWM2SEgwWTFWVDY0NzNBU09UZ0tHT1g3b1k2Y1RxYmFsZW0xYVI0bVVQeU5zaC1ZUXJESEFGOE1oTkJWYnp4SU9yY1NGd2ZJYjRQU3BCNVlEYVR0ZWZxaV9waTZRaklHZVVaa1VxbUhNYlg0VU85VnVQcEZRZGV6ODJRQQ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google Removes Gemini AI Features - Forbes」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google Removes Gemini AI Features - Forbes」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Android 回路: Galaxy S27 Ultra のリーク、Firefox ブラウザの成功、Google が Gemini AI 機能を削除」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Android 回路: Galaxy S27 Ultra のリーク、Firefox ブラウザの成功、Google が Gemini AI 機能を削除」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google Removes Gemini AI Features Forbes",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -595,7 +615,7 @@
   },
   {
     "id": "7dee924d0c966157",
-    "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+    "title": "ホチョル氏は、OpenAI、Google、マスク氏のSpaceXに対し、AI災害を報告するために72時間の猶予を与えているが、法律の引き金となるほとんどの場合、まず被害が発生することが必要である",
     "original_title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first - Fortune",
     "category": "AI最新情報（国外）",
     "source": "Fortune",
@@ -603,10 +623,14 @@
     "published_at": "2027-01-01T22:37:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONnpTZXl0cjdEUEhBajlLSXJ5SWxSS1NCQ0FmWEZzQU0yZUpabld1QjFsckdMM2hzWkFIS0p0cjFMUmJzNXlDMm9yRlNtMTU4WEF0aUxNWUdCbzRnRU9xYkNhdHI4N3ozSElxekJSc19KZV9RN0lLTWdVQ2t3MzJSVWx0Ui1tSExQZUpJZ1Rn?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first - Fortune」に関するニュースです。続きは元記事で確認できます…",
-    "article_body": "「Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first - Fortune」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「ホチョル氏は、OpenAI、Google、マスク氏のSpaceXに対し、AI災害を報告するために72時間の猶予を与えているが、法律の引き金となるほとんどの場合、まず被害が発生することが必要である」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「ホチョル氏は、OpenAI、Google、マスク氏のSpaceXに対し、AI災害を報告するために72時間の猶予を与えているが、法律の引き金となるほとんどの場合、まず被害が発生することが必要である」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first Fortune",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -685,7 +709,7 @@
   },
   {
     "id": "866a936d2cbc0478",
-    "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+    "title": "プラウド氏は、ハッカーがあなたのプライベートな録音や会話にアクセスした可能性があると述べています",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Verge AI",
@@ -693,10 +717,14 @@
     "published_at": "2027-01-01T21:08:31+00:00",
     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Plaud says a hacker may have accessed your private recordings and conversations」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Plaud says a hacker may have accessed your private recordings and conversations」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「プラウド氏は、ハッカーがあなたのプライベートな録音や会話にアクセスした可能性があると述べています」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「プラウド氏は、ハッカーがあなたのプライベートな録音や会話にアクセスした可能性があると述べています」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone […]",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -793,7 +821,7 @@
   },
   {
     "id": "ab2c18cb3db2a7db",
-    "title": "How to regain control of your feed if you’re sticking with social media",
+    "title": "ソーシャルメディアを使い続けている場合にフィードのコントロールを取り戻す方法",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "TechCrunch AI",
@@ -801,17 +829,21 @@
     "published_at": "2027-01-01T18:00:00+00:00",
     "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「How to regain control of your feed if you’re sticking with social media」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「How to regain control of your feed if you’re sticking with social media」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「ソーシャルメディアを使い続けている場合にフィードのコントロールを取り戻す方法」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「ソーシャルメディアを使い続けている場合にフィードのコントロールを取り戻す方法」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "d7cf78a88bf88962",
-    "title": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+    "title": "AI によりサイバー攻撃が安価かつ自動化されやすくなったため、ハッカーはホリデー シーズンで多忙を極めました。",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -819,17 +851,21 @@
     "published_at": "2027-01-01T17:12:50+00:00",
     "url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「AI によりサイバー攻撃が安価かつ自動化されやすくなったため、ハッカーはホリデー シーズンで多忙を極めました。」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「AI によりサイバー攻撃が安価かつ自動化されやすくなったため、ハッカーはホリデー シーズンで多忙を極めました。」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Dozens of cyberattacks hit businesses and government agencies over the holidays, forcing French authorities to shut down public services and prompting emergency declarations in several US states. Microsoft's research shows how a single attacker can put AI agents to work for days for as little as $30. In most cases, known security flaws are all they need. The article Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "afed000bd5172d33",
-    "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "title": "Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表",
     "original_title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party - The Verge",
     "category": "AI最新情報（国外）",
     "source": "The Verge",
@@ -837,17 +873,21 @@
     "published_at": "2027-01-01T16:56:47+00:00",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOekxraXduQVB3WGJ4LUZ5LXg5dUhYbG9aWEotUTBIZ0pKODQyMUtJWk1SSUc2NTJ0a3VYcW1xaTVYSGwzRXdHemFUd1BxTnJMV24yc1o2SlBPY0tlTnRwUlQtZ0t1cU9LZkNadUV2QzRJUkJLRVZpSTZPYWwwMXMtZUJsSVNnQnJ6bjM2TEVGd1V1a3dGZjEtc2hJS0VmMjRxV2c?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Anthropic says it ‘unintentionally’ sent chat and location data to a third party - The Verge」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Anthropic says it ‘unintentionally’ sent chat and location data to a third party - The Verge」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party The Verge",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "84992e71ae9fb144",
-    "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "title": "Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Verge AI",
@@ -855,17 +895,21 @@
     "published_at": "2027-01-01T16:56:47+00:00",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Anthropic says it ‘unintentionally’ sent chat and location data to a third party」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Anthropic says it ‘unintentionally’ sent chat and location data to a third party」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Anthropic、チャットと位置データを「意図せず」第三者に送信したと発表」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider. Sift's website says it […]",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "41f893c5943b54b3",
-    "title": "Anthropic's ongoing privacy firestorm tests the case for locally run AI — 2027 sets the stage for a fierce battle between open weights and cloud models",
+    "title": "Anthropic が現在進行中のプライバシーに関する大炎上により、ローカルで実行される AI のケースが検証されます — 2027 年は、オープン ウェイトとクラウド モデルの間の熾烈な戦いの舞台が設定されます",
     "original_title": "Anthropic's ongoing privacy firestorm tests the case for locally run AI — 2027 sets the stage for a fierce battle between open weights and cloud models - Tom's Hardware",
     "category": "AI最新情報（国外）",
     "source": "Tom's Hardware",
@@ -873,17 +917,21 @@
     "published_at": "2027-01-01T16:20:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOMXI5cXNLbHJid3pEbUM4Q09OUllOeVJyR2JJUUNpLW9wWEZWa21yR3ZNeWtiVUZteEgzb3JkVVR3WXYwNVhxT2tpZlI5bUR6akUtek5uZENrQk1xeFFjR3laclpPc0xCSER0MWNoUmp5dWg3NkN1RE5ESjJKVy0zUjhCVzRQX2dkSVFfVU1WV3doTTliWWxXVmgxMHRFczNqSGxHNGtLY0tLZVBLXzg5NW5WaWxaOVRJb3NxRWFJNkxvUS16YkxOckdwTDlHTzBZVDJXMzIxYVdmUlhhdTZTM1VBeTZOMmlEQXA5NWcySDFNNlQzR3FkRS03TXJyMTJzTnRRNnFDQXFFbGdIRi1UMHBjT19VYzMyM3poUWNVcEJhNkdJM3hJY0hjSU5neWxiMWlFYld3aEFUWjQ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Anthropic's ongoing privacy firestorm tests the case for locally run AI — 2027 sets the stage for a fierce battle between open weights and cloud models - Tom's Hardware」に関するニュースです…",
-    "article_body": "「Anthropic's ongoing privacy firestorm tests the case for locally run AI — 2027 sets the stage for a fierce battle between open weights and cloud models - Tom's Hardware」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Anthropic が現在進行中のプライバシーに関する大炎上により、ローカルで実行される AI のケースが検証されます — 2027 年は、オープン ウェイトとクラウド モデルの間の熾烈な戦いの舞台が設定されます」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Anthropic が現在進行中のプライバシーに関する大炎上により、ローカルで実行される AI のケースが検証されます — 2027 年は、オープン ウェイトとクラウド モデルの間の熾烈な戦いの舞台が設定されます」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Anthropic's ongoing privacy firestorm tests the case for locally run AI — 2027 sets the stage for a fierce battle between open weights and cloud models Tom's Hardware",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "4cfb5893e5c75a3d",
-    "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+    "title": "SpaceXSI が Grok 5 をベータ版でリリース、OpenAI や Anthropic との差を縮める",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -891,10 +939,14 @@
     "published_at": "2027-01-01T16:01:51+00:00",
     "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「SpaceXSI が Grok 5 をベータ版でリリース、OpenAI や Anthropic との差を縮める」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「SpaceXSI が Grok 5 をベータ版でリリース、OpenAI や Anthropic との差を縮める」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI and Anthropic are still ahead. The article SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -919,7 +971,7 @@
   },
   {
     "id": "79943101c1290f27",
-    "title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
+    "title": "4 人、数週間、ハードウェアは 800 万ドル未満: River-1 は、より効率的な AI トレーニングを目指す River AI の最初の取り組みです",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -927,10 +979,14 @@
     "published_at": "2027-01-01T14:58:32+00:00",
     "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「4 人、数週間、ハードウェアは 800 万ドル未満: River-1 は、より効率的な AI トレーニングを目指す River AI の最初の取り組みです」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「4 人、数週間、ハードウェアは 800 万ドル未満: River-1 は、より効率的な AI トレーニングを目指す River AI の最初の取り組みです」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "The US startup says its 2.66-trillion-parameter model beat every open model it tested. CEO Igor Babuschkin, who co-founded xAI, sees faster, cheaper training as the key to competing with AI labs that keep their models closed. The article Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -955,7 +1011,7 @@
   },
   {
     "id": "21feaae169bfa800",
-    "title": "Sabi Unveils Nimbus-1, a Non-Contact EEG Chip With 0.5 pF Input",
+    "title": "Sabi が 0.5 pF 入力の非接触 EEG チップ Nimbus-1 を発表",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "MarkTechPost",
@@ -963,17 +1019,21 @@
     "published_at": "2027-01-01T13:30:39+00:00",
     "url": "https://www.marktechpost.com/2027/01/01/sabi-nimbus-1-non-contact-eeg-chip/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Sabi Unveils Nimbus-1, a Non-Contact EEG Chip With 0.5 pF Input」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Sabi Unveils Nimbus-1, a Non-Contact EEG Chip With 0.5 pF Input」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Sabi が 0.5 pF 入力の非接触 EEG チップ Nimbus-1 を発表」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Sabi が 0.5 pF 入力の非接触 EEG チップ Nimbus-1 を発表」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Sabi has detailed Nimbus-1, a non-contact EEG chip that reads brain signals through hair without gel. Its 0.5 pF input capacitance is 40x lower than TI's ADS1299, but the company has not published human recordings. The post Sabi Unveils Nimbus-1, a Non-Contact EEG Chip With 0.5 pF Input appeared first on MarkTechPost .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "dcbd24a072c22fa1",
-    "title": "Video: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More",
+    "title": "ビデオ: 新年版: SEO、AI コンテンツ削除、LinkedIn Hit、SEO、PPC、Google、ChatGPT などのツール",
     "original_title": "Video: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More - Search Engine Roundtable",
     "category": "AI最新情報（国外）",
     "source": "Search Engine Roundtable",
@@ -981,17 +1041,21 @@
     "published_at": "2027-01-01T13:01:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FOE1VRmxmcERIWk1BVm82VkdNeHdLMUpkZ19NN05ZVHlORVF5ODBKeTl2WW9ZdjRDZDhTVGNUSVlVUV9IbDVqVV81bVhHWlhPWlk3WXZIX3pTOTVvckkxanI1Z2o3WXM?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Video: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More - Search Engine Roundtable」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Video: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More - Search Engine Roundtable」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「ビデオ: 新年版: SEO、AI コンテンツ削除、LinkedIn Hit、SEO、PPC、Google、ChatGPT などのツール」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「ビデオ: 新年版: SEO、AI コンテンツ削除、LinkedIn Hit、SEO、PPC、Google、ChatGPT などのツール」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Video: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More Search Engine Roundtable",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "739a2bee42024203",
-    "title": "Meet the new tech laws of 2027",
+    "title": "2027 年の新しい技術法に対応する",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Verge AI",
@@ -999,17 +1063,21 @@
     "published_at": "2027-01-01T13:00:00+00:00",
     "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Meet the new tech laws of 2027」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Meet the new tech laws of 2027」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「2027 年の新しい技術法に対応する」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「2027 年の新しい技術法に対応する」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI […]",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "8dcfc16c52f04051",
-    "title": "What Is a Distillation Attack? How It Works and Defenses",
+    "title": "蒸留攻撃とは何ですか?仕組みと防御策",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "MarkTechPost",
@@ -1017,17 +1085,21 @@
     "published_at": "2027-01-01T12:28:34+00:00",
     "url": "https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「What Is a Distillation Attack? How It Works and Defenses」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「What Is a Distillation Attack? How It Works and Defenses」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「蒸留攻撃とは何ですか?仕組みと防御策」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「蒸留攻撃とは何ですか?仕組みと防御策」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "A distillation attack copies an AI model's abilities without permission. Someone sends the model huge numbers of prompts, saves the answers and trains a rival model on them. This guide explains how it works, how big the reported campaigns are and where defenses fail. The post What Is a Distillation Attack? How It Works and Defenses appeared first on MarkTechPost .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "7955edb6d1b9560e",
-    "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+    "title": "OpenAI、Anthropic、Google、Meta、その他の AI 企業は、1 月 1 日に発効するニューヨーク州の RAISE 法に基づいて規制されることになります。",
     "original_title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1 - CNBC",
     "category": "AI最新情報（国外）",
     "source": "CNBC",
@@ -1035,17 +1107,21 @@
     "published_at": "2027-01-01T11:00:01+00:00",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSmdYUl9iaXhuS2U0R2ppVy1rZkNPbGRaWS1sUXVLRS16MkQwQTVBUW1FdFRZR1lxTDRvRjh5VGhqOWx1X1FNWnkxOGhFV2hrc3RwVGNGNDdWUWJZR0tEQ0t3X0FzeGhzdkJka0ZfX0JHTjVCNkpKTHBEaFE3c2FFaUxPa2d1NlQ5YTRtMdIBkgFBVV95cUxPNHhfTWEwdjhEZFdmOXJxQ0V0QmlsNVVyaDJrVGNjOGZ3WlpCbERIQlBGLUczWEZmaXBtWmJUcmpqQjVRQVpJYmEwOXAwLXkyUXZHVlJUZm9oYTJZMTgxT01qc1Zla2tZT0lLWVlXN2FWTlFnNF9YWkRTdzhqOXJxUEUxVnNwM0cxeHNMeS1GOHE2dw?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1 - CNBC」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1 - CNBC」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「OpenAI、Anthropic、Google、Meta、その他の AI 企業は、1 月 1 日に発効するニューヨーク州の RAISE 法に基づいて規制されることになります。」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「OpenAI、Anthropic、Google、Meta、その他の AI 企業は、1 月 1 日に発効するニューヨーク州の RAISE 法に基づいて規制されることになります。」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1 CNBC",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "78ac9345d98e6c91",
-    "title": "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027.",
+    "title": "OpenAI、Anthropic、Meta は音声 AI に全力を尽くしました。 2027 年の SoundHound AI が何を意味するかは次のとおりです。",
     "original_title": "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Yahoo Finance",
     "category": "AI最新情報（国外）",
     "source": "Yahoo Finance",
@@ -1053,17 +1129,21 @@
     "published_at": "2027-01-01T10:34:01+00:00",
     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdVVHLTBGQzd0enphekswdzNINS1EdDh2UTZ2V0I0SFRVM0hCRHFhNG01bG1wc2dveUVSc1ZfYk9ZbW92TE1WLUFqal9XQ1lFeGZmd0dodk9QbEdEOW1WV2dRbFQ1M3c0by1GQlZOenJwTjkybTRYWWk4aEpNSWJ1YmpXWjc4SVVqRW9mLTZIS1phTlozSWtRYVI5TQ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Yahoo Finance」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Yahoo Finance」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「OpenAI、Anthropic、Meta は音声 AI に全力を尽くしました。 2027 年の SoundHound AI が何を意味するかは次のとおりです。」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「OpenAI、Anthropic、Meta は音声 AI に全力を尽くしました。 2027 年の SoundHound AI が何を意味するかは次のとおりです。」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. Yahoo Finance",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "f496946944a8f02a",
-    "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+    "title": "OpenAI のデスクトップ アプリは、プライバシー オプトアウトにもかかわらずローカル コードをサーバーに送信し続けました",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -1071,10 +1151,14 @@
     "published_at": "2027-01-01T09:01:47+00:00",
     "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「OpenAI のデスクトップ アプリは、プライバシー オプトアウトにもかかわらずローカル コードをサーバーに送信し続けました」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「OpenAI のデスクトップ アプリは、プライバシー オプトアウトにもかかわらずローカル コードをサーバーに送信し続けました」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "OpenAI's desktop app for ChatGPT and Codex sent local code changes and project files to an analytics server even when users explicitly turned off analytics. Each chat turn triggered an upload of roughly a megabyte of unredacted content in plain text. OpenAI has since disabled the feature, but after mocking Anthropic, the company now looks just as bad. The article OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -1099,7 +1183,7 @@
   },
   {
     "id": "30a0cffb7d833dd1",
-    "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+    "title": "Anthropic が、不正検出ベンダー Sift が関与した 2 回目のクロード データ漏洩を明らかに",
     "original_title": "",
     "category": "AI最新情報（国外）",
     "source": "The Decoder",
@@ -1107,10 +1191,14 @@
     "published_at": "2027-01-01T08:01:11+00:00",
     "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Anthropic discloses a second Claude data leak involving fraud detection vendor Sift」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Anthropic discloses a second Claude data leak involving fraud detection vendor Sift」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Anthropic が、不正検出ベンダー Sift が関与した 2 回目のクロード データ漏洩を明らかに」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Anthropic が、不正検出ベンダー Sift が関与した 2 回目のクロード データ漏洩を明らかに」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "The leak, the second Anthropic has disclosed for Claude, dates back to summer 2024 and involved page URLs and the titles of chats, projects, and artifacts. Entire prompts or search terms may have been among the data Anthropic accidentally shared with Sift. The article Anthropic discloses a second Claude data leak involving fraud detection vendor Sift appeared first on The Decoder .",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -1506,7 +1594,11 @@
     "summary": "Grok 5 が AA Intelligence Index で 60 を達成、OpenAI、Anthropic AI Weekly に次ぐ",
     "article_body": "Grok 5 が AA Intelligence Index で 60 を達成、OpenAI、Anthropic AI Weekly に次ぐ",
     "description": "Grok 5 hits 60 on AA Intelligence Index, behind OpenAI, Anthropic AI Weekly",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -1783,7 +1875,7 @@
   },
   {
     "id": "c9bede3c496d1b43",
-    "title": "AI encryption fears grow as Google investigates Gemini code theft",
+    "title": "GoogleがGeminiのコード盗難を調査中、AI暗号化への懸念が高まる",
     "original_title": "AI encryption fears grow as Google investigates Gemini code theft - Los Angeles Times",
     "category": "AI最新情報（国外）",
     "source": "Los Angeles Times",
@@ -1791,10 +1883,14 @@
     "published_at": "2026-12-31T14:53:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTlJXzd0OWRZRHEtcGE5V0w0ajdfOTVGRjVucW1iQ2hBdDFocE5CVFJuNnBuVi1tWWsyRVRSM1N6cEUwX2d4SnduNW5adFdWQlFHQ3FNYllETTJ3S0ZGeTdSakNYbkxBbkg0YW9lTDNIZGZmRGQxbXVXM3RsTldXejdqdWp6NU9iNExMaXJfUDNTX1RlVlpZeEdKS0ZMbmlXVTdFVmt4QVdzWEZMUFhnZTg0Mk5xQQ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「AI encryption fears grow as Google investigates Gemini code theft - Los Angeles Times」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「AI encryption fears grow as Google investigates Gemini code theft - Los Angeles Times」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「GoogleがGeminiのコード盗難を調査中、AI暗号化への懸念が高まる」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「GoogleがGeminiのコード盗難を調査中、AI暗号化への懸念が高まる」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "AI encryption fears grow as Google investigates Gemini code theft Los Angeles Times",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -1884,9 +1980,13 @@
     "summary": "NotionをMCPでClaudeとClaude Codeに接続する方法 Pasquale Pillitteri",
     "article_body": "NotionをMCPでClaudeとClaude Codeに接続する方法 Pasquale Pillitteri",
     "description": "NotionをMCPでClaudeとClaude Codeに接続する方法 Pasquale Pillitteri",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
-    "summary_source": "fallback",
+    "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
@@ -1902,9 +2002,13 @@
     "summary": "SupabaseをClaude Codeに読み取り専用で接続する方法 Pasquale Pillitteri",
     "article_body": "SupabaseをClaude Codeに読み取り専用で接続する方法 Pasquale Pillitteri",
     "description": "SupabaseをClaude Codeに読み取り専用で接続する方法 Pasquale Pillitteri",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
-    "summary_source": "fallback",
+    "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
@@ -2035,7 +2139,7 @@
   },
   {
     "id": "dc0bbca26915547e",
-    "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+    "title": "Anthropic も Google の Gemini 4 コード盗難につながったサイバー攻撃と同様のサイバー攻撃に直面",
     "original_title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft - The Hacker News",
     "category": "AI最新情報（国外）",
     "source": "The Hacker News",
@@ -2043,10 +2147,14 @@
     "published_at": "2026-12-31T08:51:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMDhIZ3g5SW9RdmFCSHBWTFFPZ1k5dTlSUHBGVFR2VWc4bXhHRUpISUg3TDZjc2VWeWllNVlPeVA5b3RaaDRKOWRIV29pdXlyVlJRcWNzaVNmQXhYckhEVWFVY0h5YlNKYkJrVDZzNFpRVTBxUGdXRXBFRQ?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft - The Hacker News」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft - The Hacker News」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Anthropic も Google の Gemini 4 コード盗難につながったサイバー攻撃と同様のサイバー攻撃に直面」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Anthropic も Google の Gemini 4 コード盗難につながったサイバー攻撃と同様のサイバー攻撃に直面」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft The Hacker News",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -2647,7 +2755,7 @@
   },
   {
     "id": "02c51a1a2e4cf6b6",
-    "title": "I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best",
+    "title": "Gemini、ChatGPT、Claude に 2027 年の目標を尋ねました。ある AI が私のことを一番よく知っていた",
     "original_title": "I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best - Android Police",
     "category": "AI最新情報（国外）",
     "source": "Android Police",
@@ -2655,17 +2763,21 @@
     "published_at": "2026-12-30T18:45:17+00:00",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRTNDQ3NsTXkwWTJ5a3lxNjc3UkEtT0lpMi1uMkZEdnU2bjdDTmVmMW1SZW9xemZvRTVLTm5lN2twZlBBa190V0xMOF9OZDhjeTFFYWFheE52SFRjNGpHaUtJUzNyX3BxT2VRRFlySTIydnMzTGkwOS1hUUFCVWo1NHBwNDVRcW91YkEyZw?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best - Android Police」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best - Android Police」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Gemini、ChatGPT、Claude に 2027 年の目標を尋ねました。ある AI が私のことを一番よく知っていた」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Gemini、ChatGPT、Claude に 2027 年の目標を尋ねました。ある AI が私のことを一番よく知っていた」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best Android Police",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
   },
   {
     "id": "c1969c13d95bb997",
-    "title": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says",
+    "title": "独占：Anthropic では Google AI 侵害とほぼ同時期にハッキングの試みが失敗に終わったと関係者が語る",
     "original_title": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says - Reuters",
     "category": "AI最新情報（国外）",
     "source": "Reuters",
@@ -2673,10 +2785,14 @@
     "published_at": "2026-12-30T18:34:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says - Reuters」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says - Reuters」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「独占：Anthropic では Google AI 侵害とほぼ同時期にハッキングの試みが失敗に終わったと関係者が語る」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「独占：Anthropic では Google AI 侵害とほぼ同時期にハッキングの試みが失敗に終わったと関係者が語る」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says Reuters",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -2809,7 +2925,7 @@
   },
   {
     "id": "158bc43226ac17e1",
-    "title": "‘Code’ for powerful Google Gemini AI models stolen in Christmas cyberattack",
+    "title": "強力な Google Gemini AI モデルの「コード」がクリスマスのサイバー攻撃で盗まれた",
     "original_title": "‘Code’ for powerful Google Gemini AI models stolen in Christmas cyberattack - Fortune",
     "category": "AI最新情報（国外）",
     "source": "Fortune",
@@ -2817,10 +2933,14 @@
     "published_at": "2026-12-30T15:47:00+00:00",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQb1A5dG05bzVCRDZ5VFdwT0IwRnQxX0w4MFRBWUxmLW1JZk5Tb19Jbm80R183UWRjQW1VTFEwbE54UEZlMnNJYzRFSzdqTXc4Yi0yVXd6T0d5OE1qN2dsZDNQT3ZaajhFN0VOSXpldlpxTFJvQTRBZUllM2pIZTREbEhrWWJWc0EyWk1WLXI1c2x1QzJzenF3SE01TnllOW9KRDc4TDdyZ2s?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「‘Code’ for powerful Google Gemini AI models stolen in Christmas cyberattack - Fortune」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「‘Code’ for powerful Google Gemini AI models stolen in Christmas cyberattack - Fortune」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「強力な Google Gemini AI モデルの「コード」がクリスマスのサイバー攻撃で盗まれた」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「強力な Google Gemini AI モデルの「コード」がクリスマスのサイバー攻撃で盗まれた」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "‘Code’ for powerful Google Gemini AI models stolen in Christmas cyberattack Fortune",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -2845,7 +2965,7 @@
   },
   {
     "id": "0c6dd99abf38fb7f",
-    "title": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+    "title": "イーロン・マスクはどのようにしてAnthropicのA.I.をコピーしたかそして捕まった",
     "original_title": "How Elon Musk Copied Anthropic’s A.I. and Got Caught - The New York Times",
     "category": "AI最新情報（国外）",
     "source": "The New York Times",
@@ -2853,10 +2973,14 @@
     "published_at": "2026-12-30T15:27:25+00:00",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTHo3ZEZ5dGFTVEI4Vy04RlozYVltcTlqUW9Da0p1TnBpVUw3TldYb3VhTzc0bEdQaWYzNy1CZmNGZHJoczJNclNkbGk5OExScXJTZ0J6LXZlYmVRdGR3SFplOHZaWXZRSy12NTVLdDBTWl8xbU4zb2t0YVh5ajctS3NwejRoSDhFa3RPT1Q2blM?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「How Elon Musk Copied Anthropic’s A.I. and Got Caught - The New York Times」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「How Elon Musk Copied Anthropic’s A.I. and Got Caught - The New York Times」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「イーロン・マスクはどのようにしてAnthropicのA.I.をコピーしたかそして捕まった」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「イーロン・マスクはどのようにしてAnthropicのA.I.をコピーしたかそして捕まった」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "How Elon Musk Copied Anthropic’s A.I. and Got Caught The New York Times",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -2939,7 +3063,7 @@
   },
   {
     "id": "e332a42a4a2fca48",
-    "title": "Google says hacker stole Gemini 4 AI code in Christmas intrusion",
+    "title": "Google、ハッカーがクリスマスの侵入でGemini 4のAIコードを盗んだと発表",
     "original_title": "Google says hacker stole Gemini 4 AI code in Christmas intrusion - PBS",
     "category": "AI最新情報（国外）",
     "source": "PBS",
@@ -2947,10 +3071,14 @@
     "published_at": "2026-12-30T14:00:35+00:00",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdmRUOXVYV2QzaldiYk9feC1LcHFUVTFXTElfYk5PV3pBVzhvb2NWOFVhX2dXZWQxUjFsREprUnVyemJpX1BtM0xIbVMzV2dzOE95eWwtdnRESGNkY2NRTk55dVpnQkZRbjdVeHpYQmpIVG1PVjJ0Nkkwb3Y3bjZ5QjREZlIyTVZUUzA4SEtWMHc4Vklrdnp4NDJZWC1Ib2N4YWc?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Google says hacker stole Gemini 4 AI code in Christmas intrusion - PBS」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Google says hacker stole Gemini 4 AI code in Christmas intrusion - PBS」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Google、ハッカーがクリスマスの侵入でGemini 4のAIコードを盗んだと発表」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Google、ハッカーがクリスマスの侵入でGemini 4のAIコードを盗んだと発表」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Google says hacker stole Gemini 4 AI code in Christmas intrusion PBS",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -3101,7 +3229,7 @@
   },
   {
     "id": "3a9aff10968ee885",
-    "title": "Google's Gemini AI code stolen by unknown hacker on Christmas",
+    "title": "GoogleのGemini AIコードがクリスマスに正体不明のハッカーによって盗まれる",
     "original_title": "Google's Gemini AI code stolen by unknown hacker on Christmas - DW.com",
     "category": "AI最新情報（国外）",
     "source": "DW.com",
@@ -3109,10 +3237,14 @@
     "published_at": "2026-12-30T10:10:22+00:00",
     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPc2JLM09uQm5SVlQ2ekthTWsxeFl3U2sydlY2TlRGMXQ1VnRSUzNnRmdDRjhsVURrN0JQcHRaYWJZUUxnU0tocDZRSFJaMW5ESGduZVpwRnRISFFfSVZYcWR0NmFUelBSbkdqQlpEdG9vUnh2SEpkZS1XZjBiYXJhVm1jZmJBS3M?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Google's Gemini AI code stolen by unknown hacker on Christmas - DW.com」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Google's Gemini AI code stolen by unknown hacker on Christmas - DW.com」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「GoogleのGemini AIコードがクリスマスに正体不明のハッカーによって盗まれる」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「GoogleのGemini AIコードがクリスマスに正体不明のハッカーによって盗まれる」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Google's Gemini AI code stolen by unknown hacker on Christmas DW.com",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
@@ -3213,7 +3345,7 @@
   },
   {
     "id": "d98b7e4dd14772b5",
-    "title": "Google says hackers stole code from Gemini AI models",
+    "title": "Google、ハッカーがGemini AIモデルからコードを盗んだと発表",
     "original_title": "Google says hackers stole code from Gemini AI models - Al Jazeera",
     "category": "AI最新情報（国外）",
     "source": "Al Jazeera",
@@ -3221,10 +3353,14 @@
     "published_at": "2026-12-30T06:07:25+00:00",
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3?oc=5",
     "thumbnail_url": "assets/default-ai.png",
-    "summary": "「Google says hackers stole code from Gemini AI models - Al Jazeera」に関するニュースです。続きは元記事で確認できます。",
-    "article_body": "「Google says hackers stole code from Gemini AI models - Al Jazeera」に関するニュースです。続きは元記事で確認できます。",
+    "summary": "「Google、ハッカーがGemini AIモデルからコードを盗んだと発表」に関する国外ニュースです。続きは元記事で確認できます。",
+    "article_body": "「Google、ハッカーがGemini AIモデルからコードを盗んだと発表」に関する国外ニュースです。続きは元記事で確認できます。",
     "description": "Google says hackers stole code from Gemini AI models Al Jazeera",
-    "key_points": [],
+    "key_points": [
+      "英語記事の概要を日本語に翻訳して表示しています。",
+      "詳細は元記事リンクから確認できます。",
+      "機械翻訳のため、固有名詞や専門用語は元記事も確認してください。"
+    ],
     "importance": 3,
     "summary_source": "translated_fallback",
     "impact_for_me": ""
