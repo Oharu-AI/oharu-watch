@@ -23,6 +23,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from headlines import find_product
+
 DIGEST_PATH = Path("digest.json")
 ARTICLES_PATH = Path("articles.json")
 JST = ZoneInfo("Asia/Tokyo")
@@ -117,10 +119,15 @@ def load_digest(now: datetime | None = None, path: Path = DIGEST_PATH) -> dict[s
     return data if timedelta(hours=-1) <= age <= timedelta(hours=MAX_AGE_HOURS) else None
 
 
+def is_big(item: dict[str, Any]) -> bool:
+    """読む人が使っている製品の、行動や確認が要る知らせは見出しを大きくする。"""
+    return item["level"] in {"要対応", "要確認"} and bool(find_product(f"{item['title']} {item['audience']}"))
+
+
 def render_digest_item(item: dict[str, Any], number: int) -> str:
     url = escape(safe_link(item["url"]))
     return f"""
-          <article class="story digest-item" data-read-id="{url}">
+          <article class="story digest-item{" is-big" if is_big(item) else ""}" data-read-id="{url}">
             <p class="story-top"><span class="level level-{LEVELS[item['level']]}">{escape(item['level'])}</span><time datetime="{escape(item['published'])}">{day_label(parse_day(item['published']))}のニュース</time><span class="story-number">{number}</span></p>
             <h3><a href="{url}" target="_blank" rel="noopener noreferrer">{escape(item['title'])}</a></h3>
             <p class="story-summary">{escape(item['summary'])}</p>

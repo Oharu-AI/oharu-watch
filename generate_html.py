@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from digest import load_digest, render_digest
 from feature_page import FEATURE_PATH, format_day, load_reports, render_feature_page
+from headlines import pick_featured
 from updates_page import load_updates, render_update_page, render_update_panel, render_update_section, update_path
 
 ARTICLES_PATH = Path("articles.json")
@@ -28,7 +29,7 @@ CATEGORIES = [
     "Apple（最新公式）",
     "Apple（リーク情報）",
 ]
-STYLE_HREF = "style.css?v=20270103-updates"
+STYLE_HREF = "style.css?v=20270103-headlines"
 EXCLUDED_KEYWORDS = ["deepmind"]
 # 「良い／不要」の送り先。実際のURLと合言葉は公開ページに書かず、本人の専用リンクからスマホに保存する。
 VOTE_HOSTS = "https://*.workers.dev"
@@ -120,6 +121,9 @@ def load_articles() -> list[dict[str, Any]]:
     for article in data:
         normalized_article = dict(article)
         normalized_article["category"] = normalize_category(normalized_article)
+        # 自動翻訳が録音機のPlaudを人名にしてしまうので、元記事のURLで確かめて直す。
+        if "plaud" in str(normalized_article.get("url", "")).lower():
+            normalized_article["title"] = re.sub(r"プラウド氏?", "Plaud", str(normalized_article.get("title", "")))
         if normalized_article.get("category") in CATEGORIES and not contains_excluded_keyword(normalized_article):
             filtered_articles.append(normalized_article)
     return sorted(filtered_articles, key=lambda article: parse_datetime(article.get("published_at", "")), reverse=True)
@@ -158,15 +162,14 @@ def render_header(counts: dict[str, int], edition: str, home: str = "") -> str:
         "Apple（最新公式）": "Apple（公式）",
         "Apple（リーク情報）": "Apple（リーク）",
     }
-    links = "\n".join(
-        f'        <a href="{home}#{category_anchor(category)}">{escape(labels[category])}<span class="nav-count">{counts.get(category, 0)}</span></a>'
-        for category in CATEGORIES
-    )
+    # 並びは本人の指定：国内 → 国外 → AI3社 → Apple公式 → リーク（render_index と同じ）。
+    items = [(category_anchor(category), labels[category], counts.get(category, 0)) for category in CATEGORIES]
     # 公式情報の解説。Anthropicはレポート解説とClaude Codeの最新更新を合わせた数。
     guides = [("anthropic", "Anthropic", len(load_reports()) + 1), ("openai", "OpenAI", 1), ("gemini", "Gemini", 1)]
-    links = "".join(
-        f'        <a href="{home}#{anchor}">{label}<span class="nav-count">{count}</span></a>\n' for anchor, label, count in guides
-    ) + links
+    links = "\n".join(
+        f'        <a href="{home}#{anchor}">{escape(label)}<span class="nav-count">{count}</span></a>'
+        for anchor, label, count in items[:2] + guides + items[2:]
+    )
     return f"""<header class="site-header">
     <div class="edition-bar">
       <p><span>{escape(edition)}</span><span>個人朝刊版</span></p>
@@ -208,9 +211,7 @@ def render_index(articles: list[dict[str, Any]]) -> str:
     for article in articles:
         if article.get("id") not in recommended_ids:
             regular_grouped[article.get("category", "その他")].append(article)
-    category_sections = "\n".join(
-        render_category_section(category, regular_grouped.get(category, [])) for category in CATEGORIES
-    )
+    sections = [render_category_section(category, regular_grouped.get(category, [])) for category in CATEGORIES]
 
     if not articles:
         main_content = """
@@ -223,10 +224,11 @@ def render_index(articles: list[dict[str, Any]]) -> str:
         top_section = render_digest(digest) if digest else render_recommendations(recommended_articles)
         main_content = f"""
     {top_section}
+    {"".join(sections[:2])}
     {render_anthropic_section(load_reports(), updates["claude-code"])}
     {render_update_section(updates["openai"])}
     {render_update_section(updates["gemini"])}
-    {category_sections}"""
+    {"".join(sections[2:])}"""
 
     return f"""<!doctype html>
 <html lang="ja">
@@ -324,19 +326,35 @@ def useful_summary(article: dict[str, Any]) -> str:
     return summary if len(rest) >= 15 else ""
 
 
+def render_big_story(article: dict[str, Any], label: str) -> str:
+    summary = useful_summary(article)
+    return f"""
+        <article class="story is-big" data-read-id="{escape(article.get('id', ''))}">
+          <p class="kicker">■ {escape(label)}</p>
+          <h3><a href="article.html?id={escape(article.get('id', ''))}">{escape(article.get('title', ''))}</a></h3>
+          {f'<p class="story-summary">{escape(summary)}</p>' if summary else ''}
+          <p class="story-meta"><span>{escape(article.get('source', ''))}</span><time>{escape(format_date(article.get('published_at', '')))}</time></p>
+        </article>"""
+
+
 def render_category_section(category: str, articles: list[dict[str, Any]]) -> str:
     anchor = category_anchor(category)
-    displayed_articles = articles[:MAX_CATEGORY_ARTICLES]
+    # 読む人に関係のある記事を、見出しを大きくしてタブの先頭に置く。残りは今までどおり新しい順。
+    featured = pick_featured(articles)
+    featured_ids = {id(article) for article, _ in featured}
+    big = "".join(render_big_story(article, label) for article, label in featured)
+    headlines = f'<div class="tab-headlines">{big}\n      </div>' if big else ""
+    displayed_articles = [a for a in articles if id(a) not in featured_ids][: MAX_CATEGORY_ARTICLES - len(featured)]
     items = "\n".join(
         render_list_item(article, hidden=index >= INITIAL_CATEGORY_ARTICLES)
         for index, article in enumerate(displayed_articles)
     )
-    if not items:
+    if not items and not featured:
         items = '<p class="muted">このカテゴリの記事はまだありません。</p>'
     if len(articles) > MAX_CATEGORY_ARTICLES:
         count_label = f"{MAX_CATEGORY_ARTICLES}件表示（全{len(articles)}件）"
     else:
-        count_label = f"{len(displayed_articles)}件"
+        count_label = f"{len(articles)}件"
     hidden_count = max(0, len(displayed_articles) - INITIAL_CATEGORY_ARTICLES)
     load_more = ""
     if hidden_count:
@@ -347,6 +365,7 @@ def render_category_section(category: str, articles: list[dict[str, Any]]) -> st
     return f"""
     <section class="category-section" id="{anchor}">
       <div class="section-heading"><h2>{escape(category)}</h2><span>{escape(count_label)}</span></div>
+      {headlines}
       <div class="article-list" id="{anchor}-list">{items}
       </div>{load_more}
     </section>"""

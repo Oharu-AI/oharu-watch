@@ -59,11 +59,11 @@ def render_feature_page(reports: list[dict[str, Any]]) -> str:
         <span class="site-tagline">AIとAppleの重要ニュースを日本語で</span>
       </div>
       <nav class="category-nav" aria-label="カテゴリ">
+        <a href="index.html#ai-japan">AI（国内）</a>
+        <a href="index.html#ai-global">AI（国外）</a>
         <a href="index.html#anthropic">Anthropic</a>
         <a href="index.html#openai">OpenAI</a>
         <a href="index.html#gemini">Gemini</a>
-        <a href="index.html#ai-japan">AI（国内）</a>
-        <a href="index.html#ai-global">AI（国外）</a>
         <a href="index.html#apple-official">Apple（公式）</a>
         <a href="index.html#apple-rumors">Apple（リーク）</a>
       </nav>
