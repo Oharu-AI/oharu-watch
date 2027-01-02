@@ -4,12 +4,15 @@ import re
 import unittest
 
 from feature_page import load_reports, render_block, render_feature_page, source_url
+from headlines import pick_featured
 from updates_page import PRODUCTS, load_updates, official_url, render_update_page, update_path
 from generate_html import (
+    CATEGORIES,
     READER_SCRIPT,
     add_security_meta,
     article_image,
     render_article_page,
+    render_category_section,
     render_index,
     render_recommendations,
     safe_image_url,
@@ -91,6 +94,46 @@ class NewspaperLayoutTest(unittest.TestCase):
         self.assertEqual(useful_summary(self.article(1, summary="記事の見出し1 Example")), "")
         self.assertEqual(useful_summary(self.article(1, summary="「別の題名」に関するニュースです。続きは元記事で確認できます。")), "")
         self.assertNotEqual(useful_summary(self.article(1)), "")
+
+
+class TabOrderAndHeadlineTest(unittest.TestCase):
+    ORDER = ["ai-japan", "ai-global", "anthropic", "openai", "gemini", "apple-official", "apple-rumors"]
+
+    def article(self, name, title, category="AI最新情報（国内）", day=2):
+        return {"id": name, "title": title, "category": category, "source": "Example", "published_at": f"2027-01-0{day}T00:00:00+00:00"}
+
+    def test_tabs_and_sections_follow_the_requested_order(self):
+        page = render_index([self.article("a", "見出し")])
+        nav = page.split('class="category-nav"')[1].split("</nav>")[0]
+        self.assertEqual(re.findall(r'href="#([^"]+)"', nav), self.ORDER)
+        self.assertEqual(re.findall(r'<section class="category-section" id="([^"]+)"', page), self.ORDER)
+        feature_nav = render_feature_page(load_reports()).split('class="category-nav"')[1].split("</nav>")[0]
+        self.assertEqual(re.findall(r'href="index.html#([^"]+)"', feature_nav), self.ORDER)
+
+    def test_relevant_stories_are_big_and_not_repeated(self):
+        articles = [
+            self.article("new", "ある企業の株価が上昇"),
+            self.article("leak", "Claudeの会話が外部に流出", day=1),
+            self.article("same", "Claudeの情報流出、別の媒体の記事", day=1),
+            self.article("tips", "ChatGPTの使い方を解説", day=1),
+        ]
+        self.assertEqual([a["id"] for a, _ in pick_featured(articles)], ["leak", "tips"])
+        section = render_category_section("AI最新情報（国内）", articles)
+        self.assertEqual(section.count("is-big"), 2)
+        self.assertEqual(sorted(re.findall(r'data-read-id="([^"]+)"', section)), ["leak", "new", "same", "tips"])
+
+    def test_every_tab_with_news_has_a_big_headline(self):
+        for category in CATEGORIES:
+            self.assertEqual(render_category_section(category, [self.article("a", "関係のない話", category)]).count("is-big"), 1)
+            self.assertNotIn("is-big", render_category_section(category, []))
+
+    def test_sales_stock_and_old_news_are_not_featured(self):
+        articles = [
+            self.article("sale", "iPhoneケースが期間限定で値下げ", day=9),
+            self.article("old", "Claudeの情報流出", day=1),
+            self.article("use", "iPhoneの便利機能4選", day=8),
+        ]
+        self.assertEqual([a["id"] for a, _ in pick_featured(articles)], ["use"])
 
 
 class AnthropicTagTest(unittest.TestCase):
