@@ -227,9 +227,6 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; }
   .front .article-card:nth-child(n) { padding-inline: 0; border-left: 0; }
 }
 
-@media (max-width: 389px) { html[data-font-size="lg"] .brand-badge { display: none; } }
-@media (max-width: 339px) { .brand-badge { display: none; } }
-
 @media (max-width: 599px) {
   .edition-bar, .brand, .page-shell, .detail-shell { width: calc(100% - 32px); }
   .category-nav { padding: 0 16px; }

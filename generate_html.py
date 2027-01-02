@@ -28,7 +28,7 @@ CATEGORIES = [
     "Apple（最新公式）",
     "Apple（リーク情報）",
 ]
-STYLE_HREF = "style.css?v=20270103-updates2"
+STYLE_HREF = "style.css?v=20270103-updates"
 EXCLUDED_KEYWORDS = ["deepmind"]
 # 「良い／不要」の送り先。実際のURLと合言葉は公開ページに書かず、本人の専用リンクからスマホに保存する。
 VOTE_HOSTS = "https://*.workers.dev"
