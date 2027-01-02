@@ -56,6 +56,47 @@ def published_version(slug: str) -> dict[str, Any] | None:
     return json.loads(result.stdout) if result.returncode == 0 else None
 
 
+def version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(number) for number in re.findall(r"\d+", version))
+
+
+def body_length(data: dict[str, Any]) -> int:
+    return len(json.dumps(data["sections"], ensure_ascii=False))
+
+
+def find_block_problems(sections: list[dict[str, Any]]) -> list[str]:
+    problems = []
+    for section in sections:
+        if not section["blocks"]:
+            problems.append(f"節 {section['id']} の中身が空です")
+        for block in section["blocks"]:
+            if block["type"] == "table" and any(len(row) != len(block["columns"]) for row in block["rows"]):
+                problems.append(f"表「{block['title']}」の列の数がそろっていません")
+    return problems
+
+
+def find_version_problems(data: dict[str, Any], slug: str, now: date, previous: dict[str, Any] | None) -> list[str]:
+    """版・公開日・期限の食い違い。直し忘れと、古い写しによる逆戻りを見つける。"""
+    problems = []
+    text = json.dumps(data["sections"], ensure_ascii=False)
+    for package, version in data["packages"].items():
+        if version not in text:
+            problems.append(f"packages の {package} {version} が本文にありません。本文の版も直してください")
+        known = previous.get("packages", {}).get(package) if previous else None
+        if known and version_key(version) < version_key(known):
+            problems.append(f"packages の {package} が前回（{known}）より古い版です")
+    if slug == "claude-code" and data["version"] != "v" + str(data["packages"].get("@anthropic-ai/claude-code")):
+        problems.append("version が packages の @anthropic-ai/claude-code と違います")
+    if data["checked"] == now.isoformat() and any(parse_day(day) < now for day in data["review_on"]):
+        problems.append("過ぎた期限が review_on に残っています。本文のその日付の記述を直してから消してください")
+    if previous:
+        if data["published"] != previous["published"] and data["version"] == previous["version"]:
+            problems.append("version が同じなのに published が変わっています。published は version の公開日です")
+        if body_length(data) < body_length(previous) * 0.6:
+            problems.append("本文が前回より大きく減っています。消しすぎていないか確かめてください")
+    return problems
+
+
 def find_problems(data: Any, slug: str, now: date, previous: dict[str, Any] | None = None) -> list[str]:
     """問題点を日本語で返す。空なら合格。"""
     if not isinstance(data, dict):
@@ -76,8 +117,13 @@ def find_problems(data: Any, slug: str, now: date, previous: dict[str, Any] | No
         problems.append("published と checked は日付です（例 2027-01-02）")
     elif not published <= checked <= now:
         problems.append("published・checked が未来か、前後が逆です")
-    if any(parse_day(day) is None for day in data["review_on"]):
-        problems.append("review_on は日付の一覧です")
+    if not re.search(r"[ぁ-ん]", str(data["lead"])) or not re.search(r"[ぁ-んァ-ヶ一-龯]", str(data["title_ja"])):
+        problems.append("日本語になっていません")
+    if not isinstance(data["review_on"], list) or any(parse_day(day) is None for day in data["review_on"]):
+        return problems + ["review_on は日付の一覧です"]
+    packages = data["packages"]
+    if not isinstance(packages, dict) or not packages or not all(isinstance(value, str) for value in packages.values()):
+        return problems + ["packages は「名前: 版」の組です"]
     if previous and published and checked:
         if published < parse_day(previous["published"]):
             problems.append("published が前回より古い日付です。古い写しを見ていないか確かめてください")
@@ -94,6 +140,8 @@ def find_problems(data: Any, slug: str, now: date, previous: dict[str, Any] | No
             problems.append("節の id が重なっています")
         if not ids or any(not section["sources"] for section in data["sections"]):
             problems.append("出典のない節があります")
+        problems += find_block_problems(data["sections"])
+        problems += find_version_problems(data, slug, now, previous)
         render_update_panel(data)
         render_update_page(data, "", "style.css", "")
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
@@ -107,11 +155,14 @@ def npm(package: str, suffix: str = "") -> dict[str, Any]:
 
 
 def package_line(package: str, known: str) -> str:
+    # 「名前@stable」のように書くと、その種類の配布版を見る。@ がなければ latest。
+    name, _, tag = package[1:].partition("@")
+    name = package[0] + name
     try:
-        latest = npm(package, "/latest")["version"]
+        latest = npm(name, f"/{tag or 'latest'}")["version"]
         if latest == known:
             return f"変わりなし  {package} {known}"
-        released = datetime.fromisoformat(npm(package)["time"][latest].replace("Z", "+00:00")).astimezone(JST)
+        released = datetime.fromisoformat(npm(name)["time"][latest].replace("Z", "+00:00")).astimezone(JST)
         return f"★新しい版  {package} {known} → {latest}（{released:%Y-%m-%d} 日本時間）"
     except (OSError, ValueError, KeyError) as exc:
         return f"確認できず  {package}（{exc}）。公式ページで確かめる"
