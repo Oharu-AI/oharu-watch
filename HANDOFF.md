@@ -2,6 +2,16 @@
 
 最終更新: 2027-01-02（Claude）
 
+## 2027-01-02 上のタグに「Anthropic」を追加（Claude）
+
+- 目的: Anthropic公式記事の解説を、上のタグ（カテゴリの帯）から開けるようにする（本人依頼）。
+- 動き: 「Anthropic」を押すと、トップの「Anthropic（公式記事の解説）」へ移る。3本を新しい順に並べ、題名を押すと特集ページ `anthropic-rsi.html` の該当レポートが開く。記事詳細と特集ページの帯にも付けた。
+- 変更: `generate_html.py`（`render_anthropic_section`）、`feature_page.py`、`test_generate_html.py`。中身は `features/anthropic-rsi/*.json` から作るので、二重に書かない。
+- ニュースではないため「良い／不要」と既読は付けない。Anthropicに関する一般ニュースは、今までどおりAI（国内・国外）に出る。
+- 確認済み: 自動テスト39件成功（`python3 -m unittest discover`）、幅375・1024・1280pxで横はみ出しなし、タグ→一覧→レポートの移動。
+- 公開状況: ブランチ `claude/project-thread-ccmuxv`。mainに入ると自動で公開される。生成ページ（`index.html` など）は自動更新と衝突するため含めていない。公開時に作り直される。
+- 未対応: 新しい公式記事の自動追加はない。解説を足すときは `features/anthropic-rsi/` と `feature_page.py` の `REPORT_SLUGS` に追加する。
+
 ## 2027-01-02 「良い／不要」ボタンと好みの反映を追加（Claude）
 
 - 目的: 本人の好みを記録し、選ぶ記事を変えていく。押さない記事は今までどおり。「不要」は無くさず減らす（本人指定）。

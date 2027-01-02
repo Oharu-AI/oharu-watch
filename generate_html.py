@@ -15,7 +15,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from digest import load_digest, render_digest
-from feature_page import FEATURE_PATH, load_reports, render_feature_page
+from feature_page import FEATURE_PATH, format_day, load_reports, render_feature_page
 
 ARTICLES_PATH = Path("articles.json")
 INDEX_PATH = Path("index.html")
@@ -157,6 +157,7 @@ def render_header(counts: dict[str, int], edition: str, home: str = "") -> str:
         f'        <a href="{home}#{category_anchor(category)}">{escape(labels[category])}<span class="nav-count">{counts.get(category, 0)}</span></a>'
         for category in CATEGORIES
     )
+    links = f'        <a href="{home}#anthropic">Anthropic<span class="nav-count">{len(load_reports())}</span></a>\n' + links
     return f"""<header class="site-header">
     <div class="edition-bar">
       <p><span>{escape(edition)}</span><span>個人朝刊版</span></p>
@@ -212,6 +213,7 @@ def render_index(articles: list[dict[str, Any]]) -> str:
         top_section = render_digest(digest) if digest else render_recommendations(recommended_articles)
         main_content = f"""
     {top_section}
+    {render_anthropic_section(load_reports())}
     {category_sections}"""
 
     return f"""<!doctype html>
@@ -335,6 +337,25 @@ def render_category_section(category: str, articles: list[dict[str, Any]]) -> st
       <div class="section-heading"><h2>{escape(category)}</h2><span>{escape(count_label)}</span></div>
       <div class="article-list" id="{anchor}-list">{items}
       </div>{load_more}
+    </section>"""
+
+
+def render_anthropic_section(reports: list[dict[str, Any]]) -> str:
+    """Anthropic公式記事の日本語解説。ニュースではないため「良い／不要」と既読（data-read-id）は付けない。"""
+    items = "".join(
+        f"""
+        <article class="article-card">
+          <h3><a href="{FEATURE_PATH}#{escape(report['slug'])}">{escape(report['title_ja'])}</a></h3>
+          <p class="story-summary">{escape(report['lead'])}</p>
+          <p class="story-meta"><span>Anthropic公式記事の解説</span><time>{escape(format_day(report['published']))}</time></p>
+        </article>"""
+        for report in sorted(reports, key=lambda report: report["published"], reverse=True)
+    )
+    return f"""
+    <section class="category-section" id="anthropic">
+      <div class="section-heading"><h2>Anthropic（公式記事の解説）</h2><span>{len(reports)}件</span></div>
+      <div class="article-list">{items}
+      </div>
     </section>"""
 
 
