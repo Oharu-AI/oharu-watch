@@ -13,7 +13,7 @@ Claudeで作業を再開するときは、まず以下をそのまま渡す。
 最初に CLAUDE_HANDOFF.md、README.md、AI Inbox/HANDOFF/Instructions/oharu-watch-mvp-development-instructions.md を読んで、現在の仕様・構成・未完了点を把握してください。
 
 作業では次の方針を守ってください。
-- GitHub Pagesだけで公開する静的サイトとして維持する
+- サイト本体はGitHub Pagesだけで公開する静的サイトとして維持する（例外は「良い／不要」の受け取り係 `votes-worker/` だけ。2027-01-02 本人承認）
 - Python、JSON、HTML、Vanilla JavaScript、CSSだけで進める
 - Reactなどの大型フレームワークは追加しない
 - Gemini API呼び出しは summarizer.py に分離したままにする

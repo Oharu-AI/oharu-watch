@@ -157,6 +157,9 @@ def print_candidates(hours: int = 36) -> int:
     print("\n".join(f"- {title}" for title in used) or "- なし")
     print("\n## 候補（GN＝本文なし。選ぶなら元記事を探す）")
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    import preferences
+
+    table = preferences.current_table()
     for article in sorted(articles, key=lambda a: a.get("published_at", ""), reverse=True):
         published = parse_time(article.get("published_at"))
         title = article.get("original_title") or article.get("title", "")
@@ -164,7 +167,8 @@ def print_candidates(hours: int = 36) -> int:
             continue
         description = re.sub(r"\s+", " ", article.get("description") or "")
         via_google = "news.google.com" in article.get("url", "")
-        print(f"- {published.astimezone(JST):%m/%d %H:%M} | {article.get('source')} | {title}")
+        mark = preferences.judge(f"{article.get('title', '')} {title}", str(article.get("source", "")), table)
+        print(f"- {published.astimezone(JST):%m/%d %H:%M} | {article.get('source')} | {title}{' | ' + mark if mark else ''}")
         print("  GN" if via_google else f"  {article.get('url')}\n  {description[:220]}")
     return 0
 

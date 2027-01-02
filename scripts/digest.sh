@@ -45,7 +45,9 @@ case "$mode" in
     git clone -q --depth 1 "https://github.com/$REPO.git" "$work"
     # 失敗しても「今朝の10本」は出せるので、止めずに続ける
     (cd "$work" && python3 digest.py translate) || echo "注意: 残りの翻訳はできませんでした"
-    echo "準備できました: $work（articles.json の変更は自動翻訳によるもの。そのままでよい）"
+    (cd "$work" && python3 preferences.py sync) || echo "注意: 好みの記録を受け取れませんでした。前回までの記録で続けます"
+    (cd "$work" && python3 preferences.py trim) || echo "注意: 一覧の調整はできませんでした"
+    echo "準備できました: $work（articles.json の変更は自動翻訳と好みの調整によるもの。そのままでよい）"
     ;;
   publish)
     cd "$work"

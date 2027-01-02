@@ -1,0 +1,18 @@
+// 「良い／不要」の記録を受け取るだけの小さな受け取り係（Cloudflare Workers + D1）。サイト本体は GitHub Pages のまま。
+// 合言葉は2つとも `wrangler secret put` で登録し、このリポジトリ（公開）には書かない。
+//   PHONE_KEY … スマホから記録を送る用（読み出しはできない）
+//   READ_KEY  … Macが記録を受け取る用
+{
+  "name": "oharu-watch-votes",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "ALLOWED_ORIGIN": "https://oharu-ai.github.io" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "oharu-watch-votes",
+    "database_id": "6036eccf-5a4d-4c7e-a938-0d64f8b36efe",
+    "migrations_dir": "migrations"
+  }]
+}

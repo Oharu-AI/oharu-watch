@@ -27,8 +27,11 @@ CATEGORIES = [
     "Apple（最新公式）",
     "Apple（リーク情報）",
 ]
-STYLE_HREF = "style.css?v=20270102-editorial"
+STYLE_HREF = "style.css?v=20270103-votes"
 EXCLUDED_KEYWORDS = ["deepmind"]
+# 「良い／不要」の送り先。実際のURLと合言葉は公開ページに書かず、本人の専用リンクからスマホに保存する。
+VOTE_HOSTS = "https://*.workers.dev"
+VOTE_API_PATTERN = r"^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/votes$"
 INITIAL_CATEGORY_ARTICLES = 30
 LOAD_MORE_STEP = 20
 MAX_CATEGORY_ARTICLES = 100
@@ -77,7 +80,7 @@ def add_security_meta(markup: str) -> str:
             "script-src " + (" ".join(hashes) or "'none'"),
             "style-src 'self'",
             "img-src 'self' https: data:",
-            "connect-src 'self'",
+            f"connect-src 'self' {VOTE_HOSTS}",
             "base-uri 'none'",
             "form-action 'none'",
             "object-src 'none'",
@@ -383,8 +386,136 @@ READER_SCRIPT = """
 """
 
 
+# 「良い／不要」ボタン。専用リンクを開いた端末にだけ出す。押した内容は端末に残し、電波が戻ったら送り直す。
+VOTE_SCRIPT = """
+    const VOTE_API = /__VOTE_API__/;
+    const VOTE_REASONS = { topic: "話題に興味がない", known: "もう知っている", quality: "記事の質が悪い" };
+    const voteViews = [];
+    const voteAccess = readVoteAccess();
+    let sendingVotes = false;
+
+    function readVoteAccess() {
+      const valid = (item) => Boolean(item) && VOTE_API.test(item.api) && /^[A-Za-z0-9_-]{32,64}$/.test(item.key);
+      const given = new URLSearchParams(window.location.hash.slice(1));
+      if (given.has("key")) {
+        // 合言葉をアドレス欄に残さない。
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        const access = { api: given.get("api") || "", key: given.get("key") };
+        if (valid(access)) store.set("oharu-vote-access", JSON.stringify(access));
+      }
+      try {
+        const saved = JSON.parse(store.get("oharu-vote-access") || "null");
+        return valid(saved) ? saved : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function loadVotes() {
+      try {
+        const votes = JSON.parse(store.get("oharu-votes") || "{}");
+        return votes && typeof votes === "object" && !Array.isArray(votes) ? votes : {};
+      } catch (error) {
+        return {};
+      }
+    }
+    function saveVotes(votes) {
+      const entries = Object.entries(votes).sort((a, b) => b[1].at - a[1].at);
+      store.set("oharu-votes", JSON.stringify(Object.fromEntries(entries.filter((entry, index) => index < 500 || !entry[1].sent))));
+    }
+
+    function addVoteButtons(parent, info) {
+      if (!voteAccess || !info.key || !info.title) return;
+      const make = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        if (text) node.textContent = text;
+        if (tag === "button") node.type = "button";
+        return node;
+      };
+      const box = make("div", "vote");
+      const reasons = make("div", "vote-reasons");
+      const status = make("span", "vote-status");
+      status.setAttribute("role", "status");
+      const good = make("button", "vote-button", "良い");
+      const bad = make("button", "vote-button", "不要");
+      const reasonButtons = Object.entries(VOTE_REASONS).map(([name, label]) => {
+        const button = make("button", "vote-button vote-reason", label);
+        button.addEventListener("click", () => press("bad", current().reason === name ? "" : name));
+        reasons.appendChild(button);
+        return [name, button];
+      });
+      const current = () => loadVotes()[info.key] || { vote: "none", reason: "", sent: true };
+      function press(vote, reason) {
+        const votes = loadVotes();
+        votes[info.key] = { ...info, vote, reason, at: Date.now(), sent: false };
+        saveVotes(votes);
+        show();
+        sendVotes();
+      }
+      function show() {
+        const now = current();
+        good.setAttribute("aria-pressed", String(now.vote === "good"));
+        bad.setAttribute("aria-pressed", String(now.vote === "bad"));
+        reasons.hidden = now.vote !== "bad";
+        reasonButtons.forEach(([name, button]) => button.setAttribute("aria-pressed", String(now.reason === name)));
+        status.textContent = !now.sent ? (now.error || "送信待ち") : now.vote === "none" ? "" : "記録しました";
+      }
+      good.addEventListener("click", () => press(current().vote === "good" ? "none" : "good", ""));
+      bad.addEventListener("click", () => press(current().vote === "bad" ? "none" : "bad", ""));
+      box.append(good, bad, status, reasons);
+      parent.appendChild(box);
+      voteViews.push(show);
+      show();
+    }
+
+    async function sendVotes() {
+      if (!voteAccess || sendingVotes) return;
+      sendingVotes = true;
+      try {
+        for (;;) {
+          const next = Object.values(loadVotes()).find((item) => !item.sent);
+          if (!next) break;
+          const { key, vote, reason, title, source, category } = next;
+          const response = await fetch(voteAccess.api, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Authorization": `Bearer ${voteAccess.key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ key, vote, reason, title, source, category })
+          });
+          const votes = loadVotes();
+          // 送っている間に押し直されていたら、新しいほうをもう一度送る。
+          if (!votes[key] || votes[key].at !== next.at) continue;
+          if (!response.ok) {
+            votes[key].error = response.status === 401 ? "専用リンクを開き直してください" : "送れませんでした";
+            saveVotes(votes);
+            break;
+          }
+          if (vote === "none") delete votes[key];
+          else { votes[key].sent = true; delete votes[key].error; }
+          saveVotes(votes);
+        }
+      } catch (error) {
+        // 電波がないとき。端末に残っているので、次に開いたときや電波が戻ったときに送る。
+      } finally {
+        sendingVotes = false;
+        voteViews.forEach((show) => show());
+      }
+    }
+    window.addEventListener("online", sendVotes);
+    window.addEventListener("pageshow", () => { voteViews.forEach((show) => show()); sendVotes(); });
+""".replace("__VOTE_API__", VOTE_API_PATTERN)
+
+
 def render_index_script() -> str:
-    return """<script>""" + READER_SCRIPT + """
+    return """<script>""" + READER_SCRIPT + VOTE_SCRIPT + """
+    document.querySelectorAll("[data-read-id]").forEach((story) => addVoteButtons(story, {
+      key: story.dataset.readId,
+      title: story.querySelector("h3").textContent.trim(),
+      source: (story.querySelector(".story-meta span") || { textContent: "" }).textContent.trim(),
+      category: story.closest("section").querySelector("h2").textContent.trim()
+    }));
+
     function showRead() {
       const ids = new Set(readIds());
       document.querySelectorAll("[data-read-id]").forEach((story) => story.classList.toggle("is-read", ids.has(story.dataset.readId)));
@@ -511,6 +642,7 @@ __READER_SCRIPT__
         pointsBlock.appendChild(list);
         root.appendChild(pointsBlock);
       }
+      addVoteButtons(root, { key: article.id, title: article.title, source: article.source || "", category: article.category || "" });
     }
 
     function renderMissing() {
@@ -567,7 +699,7 @@ __READER_SCRIPT__
 </html>
 """.replace("__STYLE__", STYLE_HREF).replace(
         "__HEADER__", render_header(count_by_category(articles), edition_label(datetime.now(JST)), home="index.html")
-    ).replace("__READER_SCRIPT__", READER_SCRIPT).replace("__ARTICLES_JSON__", embedded_articles)
+    ).replace("__READER_SCRIPT__", READER_SCRIPT + VOTE_SCRIPT).replace("__ARTICLES_JSON__", embedded_articles)
 
 
 def category_anchor(category: str) -> str:

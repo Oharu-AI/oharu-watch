@@ -12,7 +12,8 @@
 
 ## 絶対に守ること（要約）
 
-- GitHub Pagesだけで公開する静的サイト。React等の大型フレームワークは追加しない
+- サイト本体はGitHub Pagesだけで公開する静的サイト。React等の大型フレームワークは追加しない
+  - 例外は1つだけ：「良い／不要」ボタンの受け取り係 `votes-worker/`（Cloudflare Workers + D1、2027-01-02 本人承認）。ほかの外部サーバーを足すときは本人に確認する
 - Python / JSON / HTML / Vanilla JavaScript / CSS のみで進める
 - Gemini API呼び出しは `summarizer.py` に分離したまま。`fetch_news.py` にAI API処理を直書きしない
   - ただし現在Gemini要約は**既定で停止**（`USE_GEMINI_SUMMARY=0`）。通常運用は無料の本文抜粋＋翻訳方式

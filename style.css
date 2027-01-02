@@ -116,6 +116,15 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; }
 .front-more .story:last-child { padding-right: 0; }
 .front-note { padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-muted); font-size: 0.8rem; }
 
+/* ---- 良い／不要（専用リンクを開いた端末にだけ出る） ---- */
+.vote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.vote-button { min-width: 64px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); background: none; color: var(--ink-secondary); font-size: 0.875rem; }
+.vote-button:hover { border-color: var(--ink); }
+.vote-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper-bg); font-weight: 700; }
+.vote-reasons { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 8px; }
+.vote-reason { border-style: dashed; }
+.vote-status { color: var(--ink-muted); font-size: 0.8rem; }
+
 /* ---- カテゴリ別 ---- */
 .category-section { margin-top: 40px; }
 .article-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
