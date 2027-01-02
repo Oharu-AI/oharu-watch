@@ -1,13 +1,14 @@
 #!/bin/bash
-# 「今朝の10本」の準備と公開。使い方は digest_rules.md。
+# 「今朝の10本」と、3つのタブ（Claude Code・OpenAI・Gemini）の準備と公開。使い方は digest_rules.md と updates_rules.md。
 #   bash scripts/digest.sh prepare <作業フォルダ>
 #   bash scripts/digest.sh publish <作業フォルダ>
+#   bash scripts/digest.sh publish-updates <作業フォルダ>   （publish の後）
 # 手元のプロジェクトフォルダには触らず、毎回新しいコピーで作業する（ほかの作業とぶつからないため）。
 set -euo pipefail
 REPO="Oharu-AI/oharu-watch"
 SITE="https://oharu-ai.github.io/oharu-watch/"
 mode="${1:-}"; work="${2:-}"
-[ -n "$work" ] || { echo "使い方: digest.sh prepare|publish <作業フォルダ>"; exit 2; }
+[ -n "$work" ] || { echo "使い方: digest.sh prepare|publish|publish-updates <作業フォルダ>"; exit 2; }
 
 # 指定した実行が終わるまで待つ（最大およそ6分）
 wait_run() {
@@ -62,7 +63,7 @@ case "$mode" in
     git -c user.name="Oharu-AI" \
         -c user.email="287705237+Oharu-AI@users.noreply.github.com" \
         commit -q -m "Update morning digest" -- digest.json articles.json
-    git pull -q --rebase origin main
+    git pull -q --rebase --autostash origin main
     git push -q origin HEAD:main
     sha=$(git rev-parse HEAD)
     run=$(find_run "[.[]|select(.headSha==\"$sha\")][0].databaseId // empty") || { echo "公開処理が始まりません"; exit 1; }
@@ -79,5 +80,36 @@ sys.exit(0 if title in html.unescape(sys.stdin.read()) else 1)'; then
     done
     echo "公開処理は成功しましたが、サイトで見出しを確認できませんでした"; exit 1
     ;;
-  *) echo "使い方: digest.sh prepare|publish <作業フォルダ>"; exit 2 ;;
+  publish-updates)
+    cd "$work"
+    python3 updates_check.py check
+    python3 -m unittest -q
+    git add features/updates
+    if git diff --cached --quiet -- features/updates; then echo "3つのタブに変更はありません"; exit 0; fi
+    git -c user.name="Oharu-AI" \
+        -c user.email="287705237+Oharu-AI@users.noreply.github.com" \
+        commit -q -m "Update product version summaries" -- features/updates
+    git pull -q --rebase --autostash origin main
+    git push -q origin HEAD:main
+    sha=$(git rev-parse HEAD)
+    run=$(find_run "[.[]|select(.headSha==\"$sha\")][0].databaseId // empty") || { echo "公開処理が始まりません"; exit 1; }
+    wait_run "$run"
+    # 3ページとも、手元と同じ題名と確認日が公開サイトに出るまで確かめる
+    for _ in $(seq 1 12); do
+      if python3 -c '
+import html, json, sys, time, urllib.request
+from feature_page import format_day
+from updates_page import load_updates, update_path
+for slug, data in load_updates().items():
+    with urllib.request.urlopen(f"{sys.argv[1]}{update_path(slug)}?t={int(time.time())}", timeout=20) as response:
+        page = html.unescape(response.read().decode("utf-8"))
+    if data["title_ja"] not in page or format_day(data["checked"]) not in page:
+        sys.exit(1)' "$SITE" 2>/dev/null; then
+        echo "公開を確認しました: $SITE"; exit 0
+      fi
+      sleep 10
+    done
+    echo "公開処理は成功しましたが、サイトで更新を確認できませんでした"; exit 1
+    ;;
+  *) echo "使い方: digest.sh prepare|publish|publish-updates <作業フォルダ>"; exit 2 ;;
 esac

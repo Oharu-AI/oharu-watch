@@ -11,6 +11,7 @@
 5. `python3 digest.py check` が「合格」になるまで直す
 6. 下の「公開前の見直し」をする
 7. `bash scripts/digest.sh publish <作業フォルダ>` … 公開し、サイトに出たことまで確かめる
+8. **続けて [updates_rules.md](updates_rules.md) の手順で、Claude Code・OpenAI・Geminiの3つのタブも確かめて更新する。** 必ず7の公開が終わってから始める。7が失敗しても行ってよい
 
 ## 選び方
 
