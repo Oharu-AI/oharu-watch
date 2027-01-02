@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from digest import load_digest, render_digest
 from feature_page import FEATURE_PATH, load_reports, render_feature_page
 
 ARTICLES_PATH = Path("articles.json")
@@ -147,7 +148,9 @@ def render_index(articles: list[dict[str, Any]]) -> str:
 
     updated_at = datetime.now(JST).strftime("%Y.%m.%d %H:%M")
     total_count = len(articles)
-    recommended_articles = select_recommended_articles(articles)
+    # 「今朝の10本」がある日は「今日の注目」の代わりに出す。無い日・古い日は従来どおり。
+    digest = load_digest()
+    recommended_articles = [] if digest else select_recommended_articles(articles)
     recommended_ids = {article.get("id") for article in recommended_articles}
     regular_grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for article in articles:
@@ -165,14 +168,19 @@ def render_index(articles: list[dict[str, Any]]) -> str:
         </section>
         """
     else:
-        main_content = f"""
+        if digest:
+            top_section = render_digest(digest)
+        else:
+            top_section = f"""
         <section class="lead-section">
           <div class="section-heading">
             <h2>今日の注目</h2>
             <span>TOP {len(recommended_articles)}</span>
           </div>
           {render_recommendations(recommended_articles)}
-        </section>
+        </section>"""
+        main_content = f"""
+        {top_section}
         <section class="latest-section">
           <div class="section-heading">
             <h2>カテゴリ別ニュース</h2>
@@ -190,6 +198,7 @@ def render_index(articles: list[dict[str, Any]]) -> str:
   <title>OHARU WATCH</title>
   <meta name="description" content="興味のあるニュースだけを自動収集する個人用ニュースダッシュボード">
   <link rel="stylesheet" href="style.css?v=20270102-feature">
+  <link rel="stylesheet" href="digest.css?v=20270102">
 </head>
 <body>
   <header class="site-header">

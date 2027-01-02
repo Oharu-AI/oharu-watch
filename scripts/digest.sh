@@ -1,0 +1,76 @@
+#!/bin/bash
+# 「今朝の10本」の準備と公開。使い方は digest_rules.md。
+#   bash scripts/digest.sh prepare <作業フォルダ>
+#   bash scripts/digest.sh publish <作業フォルダ>
+# 手元のプロジェクトフォルダには触らず、毎回新しいコピーで作業する（ほかの作業とぶつからないため）。
+set -euo pipefail
+REPO="Oharu-AI/oharu-watch"
+SITE="https://oharu-ai.github.io/oharu-watch/"
+mode="${1:-}"; work="${2:-}"
+[ -n "$work" ] || { echo "使い方: digest.sh prepare|publish <作業フォルダ>"; exit 2; }
+
+# 指定した実行が終わるまで待つ（最大およそ6分）
+wait_run() {
+  for _ in $(seq 1 36); do
+    state=$(gh run view "$1" -R "$REPO" --json status,conclusion -q '.status+" "+(.conclusion//"")' || true)
+    case "$state" in
+      "completed success") return 0 ;;
+      completed*) echo "GitHubの処理が失敗しました: $state (run $1)"; return 1 ;;
+    esac
+    sleep 10
+  done
+  echo "GitHubの処理が時間内に終わりませんでした (run $1)"; return 1
+}
+
+# 条件に合う実行の番号を探す（始まるまで最大およそ1分半）
+find_run() {
+  for _ in $(seq 1 18); do
+    id=$(gh run list -R "$REPO" --workflow update.yml --limit 10 --json databaseId,event,headSha,createdAt -q "$1" || true)
+    [ -n "$id" ] && { echo "$id"; return 0; }
+    sleep 5
+  done
+  return 1
+}
+
+case "$mode" in
+  prepare)
+    [ ! -e "$work" ] || { echo "$work はすでにあります。新しいフォルダ名を指定してください"; exit 1; }
+    since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    gh workflow run update.yml -R "$REPO" --ref main
+    if run=$(find_run "[.[]|select(.event==\"workflow_dispatch\" and .createdAt>=\"$since\")][0].databaseId // empty") && wait_run "$run"; then
+      echo "記事を更新しました"
+    else
+      echo "注意: 記事の更新を確認できませんでした。今ある記事で続けます"
+    fi
+    git clone -q --depth 1 "https://github.com/$REPO.git" "$work"
+    echo "準備できました: $work"
+    ;;
+  publish)
+    cd "$work"
+    python3 digest.py check
+    python3 -m unittest -q
+    git add digest.json
+    if git diff --cached --quiet; then echo "digest.json が変わっていません"; exit 1; fi
+    # 生成ページは公開時にGitHub側で作り直されるので、digest.json だけを保存する（衝突を防ぐ）
+    git -c user.name="Oharu-AI" \
+        -c user.email="287705237+Oharu-AI@users.noreply.github.com" \
+        commit -q -m "Update morning digest" -- digest.json
+    git pull -q --rebase origin main
+    git push -q origin HEAD:main
+    sha=$(git rev-parse HEAD)
+    run=$(find_run "[.[]|select(.headSha==\"$sha\")][0].databaseId // empty") || { echo "公開処理が始まりません"; exit 1; }
+    wait_run "$run"
+    # 公開サイトに1件目の見出しが出るまで確かめる
+    for _ in $(seq 1 12); do
+      if curl -fsS "$SITE?t=$(date +%s)" | python3 -c '
+import html, json, sys
+title = json.load(open("digest.json", encoding="utf-8"))["items"][0]["title"]
+sys.exit(0 if title in html.unescape(sys.stdin.read()) else 1)'; then
+        echo "公開を確認しました: $SITE"; exit 0
+      fi
+      sleep 10
+    done
+    echo "公開処理は成功しましたが、サイトで見出しを確認できませんでした"; exit 1
+    ;;
+  *) echo "使い方: digest.sh prepare|publish <作業フォルダ>"; exit 2 ;;
+esac

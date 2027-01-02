@@ -30,6 +30,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # articles.json の最終更新時刻を調べるため、履歴も取る。
+          fetch-depth: 0
+
+      # 朝はMacの定期タスクが workflow_dispatch で更新する。同じ日に二重に集めると
+      # 記事数と翻訳回数が倍になり翻訳の回数制限にかかるため、定時実行は「朝の更新が無かった日の予備」にする。
+      - name: Decide whether to fetch
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          fetch=true
+          if [ "$EVENT_NAME" = "push" ]; then fetch=false; fi
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            age=$(( $(date +%s) - $(git log -1 --format=%ct -- articles.json) ))
+            echo "articles.json was updated ${age}s ago"
+            if [ "$age" -lt 57600 ]; then fetch=false; fi
+          fi
+          echo "fetch=$fetch" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,7 +56,7 @@ jobs:
           python-version: "3.11"
 
       - name: Fetch and summarize news
-        if: github.event_name != 'push'
+        if: steps.gate.outputs.fetch == 'true'
         # Gemini要約は既定で停止中のため、APIキーは渡さない（外部データを処理するステップに秘密情報を置かない）。
         # 復活させる場合のみ GEMINI_API_KEY と USE_GEMINI_SUMMARY=1 をここに足す。
         env:
@@ -49,7 +68,7 @@ jobs:
         run: python generate_html.py
 
       - name: Commit updates
-        if: github.event_name != 'push'
+        if: steps.gate.outputs.fetch == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,7 +80,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/assets _site/design-proposals
-          cp index.html article.html anthropic-rsi.html style.css feature.css articles.json .nojekyll _site/
+          cp index.html article.html anthropic-rsi.html style.css feature.css digest.css articles.json .nojekyll _site/
           cp -R assets/. _site/assets/
           cp -R design-proposals/. _site/design-proposals/
 
