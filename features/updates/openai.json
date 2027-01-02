@@ -1,0 +1,609 @@
+{
+  "slug": "openai",
+  "title_ja": "GPT-6.3 Astraが最新　音声と動画を直接読み取り、ChatGPTの画面も統合",
+  "title_en": "Introducing GPT-6.3 Astra",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "version": "GPT-6.3 Astra",
+  "published": "2026-12-11",
+  "checked": "2027-01-02",
+  "lead": "OpenAIは2026年12月11日、有料プラン向けにGPT-6.3 Astraの提供を始めました。録音や動画を直接扱え、長時間考え続ける設定も加わりました。ChatGPTではChatとWorkの統合が進行中です。料金、性能、安全面の評価、1月に止まる旧モデルもまとめます。",
+  "takeaways": [
+    "一般向けの最新モデルはGPT-6.3 Astra。12月11日に提供開始",
+    "対象はPlus、Pro、Business、Edu、Enterprise。無料版は対象外",
+    "音声を文字起こしなしで理解し、動画の中身も調べられる",
+    "ChatGPTはChatとWorkのタブを統合中。まず有料の3プランから",
+    "API料金はGPT-6.2 Astraと同じ。入力8ドル、出力40ドル",
+    "APIのgpt-4oやgpt-4.1は2027年1月14日に停止予定"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "heading": "いまの最新版は何か",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ChatGPTで広く使える最新モデルは、2026年12月11日に発表されたGPT-6.3 Astraです。11月17日に出たGPT-6.2 Astraの後継で、OpenAIはプログラミング、画面デザイン、専門的な仕事に向く最上位モデルと位置づけています。発表日から、ChatGPTとCodexで順番に提供が始まりました。"
+        },
+        {
+          "type": "table",
+          "title": "GPT-6.3 Astraを使えるプラン",
+          "columns": [
+            "プラン",
+            "GPT-6.3 Astra",
+            "補足"
+          ],
+          "rows": [
+            [
+              "Free、Go",
+              "使えない",
+              "GPT-6 Lunaなどを利用"
+            ],
+            [
+              "Plus",
+              "使える",
+              "5時間ごとと週ごとの上限あり"
+            ],
+            [
+              "Pro",
+              "使える",
+              "上限は週ごと。Plusより多い"
+            ],
+            [
+              "Business",
+              "使える",
+              "Standardの5時間の目安はPlusと同じ"
+            ],
+            [
+              "Edu、Enterprise",
+              "使える",
+              "管理者の設定や契約で変わる"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Plus、Pro、Businessでは、GPT-6.3 Astraを使える量をGPT-6.2 Astraの3倍に増やすと発表されています。ただし無制限ではありません。公式の料金ページは、PlusとBusiness Standardの目安を「5時間あたり18〜150件」としています。Codexなどで手元の作業を頼む場合の推定で、内容の重さによって変わります。"
+        },
+        {
+          "type": "p",
+          "text": "これより新しいモデルとして、12月21日にGPT-Adaも発表されました。ただし、OpenAIが選んだ少数の企業や研究機関に限る招待制の先行提供です。一般の人が使える時期は示されていません。"
+        },
+        {
+          "type": "term",
+          "term": "Astra、Sol、Lunaの違い",
+          "text": "OpenAIのモデルの系統名です。公式の案内では、Astraは難しい仕事、Solは日常の仕事、Lunaは小さな繰り返し作業に向くとされています。たとえば、複雑な不具合の調査はAstra、普段の文書づくりはSol、という使い分けです。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "GPT-6.3 Astraの発表",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "ChatGPTとCodexの料金・利用量",
+          "url": "https://learn.chatgpt.com/docs/pricing"
+        },
+        {
+          "label": "ChatGPTの料金プラン比較",
+          "url": "https://chatgpt.com/pricing/"
+        },
+        {
+          "label": "モデルの選び方",
+          "url": "https://learn.chatgpt.com/docs/model-selection"
+        },
+        {
+          "label": "製品ニュースの一覧",
+          "url": "https://openai.com/news/product-releases/"
+        },
+        {
+          "label": "OpenAI VoyagerとGPT-Adaの案内",
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "label": "GPT-Adaの安全性資料（PDF）",
+          "url": "https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf"
+        }
+      ]
+    },
+    {
+      "id": "model-changes",
+      "heading": "GPT-6.3 Astraでできるようになったこと",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "音声：録音を文字に直さず、音のまま理解する。声の調子や背景の音も手がかりになる",
+            "動画：場面ごとに細かさを変えながら、動画の必要な部分を調べる",
+            "長時間の作業：Persistent modeで、1つの課題に長く取り組む",
+            "デザイン：Webサイトなどの見た目づくりを改善"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "音声と動画の理解は、ChatGPTとCodexに段階的に提供されています。同じ有料プランでも、アプリやアップロードの方法によって、まだ使えないことがあります。"
+        },
+        {
+          "type": "term",
+          "term": "Persistent mode（粘り強く考え続ける設定）",
+          "text": "通常の最大設定よりさらに長く考え、試した結果を次の試みに生かす設定です。たとえば、大きなプログラムの書き換えを、確認しながら何時間も進める使い方が想定されています。デスクトップアプリのCodexでは、GPT-6.3 Astraを選び、推論の調整つまみの横にある∞ボタンで入れます。"
+        },
+        {
+          "type": "caution",
+          "text": "Persistent modeは、通常よりかなり多くのトークン（AIが読み書きする文字量の単位）を使うことがあります。有料プランの利用枠も早く減る可能性があるため、急がない普段の質問には向きません。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "GPT-6.3 Astraの発表",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "GPT-6.3 Astraの使い方",
+          "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
+        },
+        {
+          "label": "最新モデルの利用ガイド",
+          "url": "https://developers.openai.com/api/docs/guides/latest-model"
+        },
+        {
+          "label": "ファイル・音声・動画のアップロード",
+          "url": "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-app",
+      "heading": "ChatGPTアプリの変更",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "12月14日、質問用のChatと、資料づくりやWeb上の操作を任せるWorkを、1つの会話にまとめる変更が発表されました。別々のタブはなくなります。Plus、Pro、Businessから世界で順番に広がり、Enterpriseは今後数週間のうちに続く予定です。Codexはデスクトップアプリの中に別の画面として残ります。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "会話は、すぐ答えるInstantから始まる",
+            "難しい依頼では、自動で深く考える設定に上がるか、切り替えを提案する",
+            "自動の切り替えは、設定の「一般」（General）でオフにできる",
+            "Instantの文字の会話は利用枠を減らさない（乱用防止の制限を除き無制限）",
+            "深く考える設定、音声、画像生成などは、Codexと共通の利用枠を使う"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "12月18日には、音声会話がGPT-Live-1.2に新しくなりました。スマホのカメラや画面を見せながら話せます。この映像の機能はiOSとAndroidのアプリだけで、FreeとGoは音声のみです。リリースノートは映像の対象をPlusとProとし、発表記事はBusinessとEnterpriseも含めています。公式の説明が分かれているため、会社で使う人は自分の画面で確かめてください。"
+        },
+        {
+          "type": "term",
+          "term": "dot（ドット）",
+          "text": "ChatGPTの中で動く、先回り型の個人アシスタントです。たとえば、請求書の確認や、買った物の値下がりの見張りを続けて任せられます。12月2日に提供地域が広がり、Plus、Pro、Businessなどで使えます。Plusへの提供は段階的です。個人で使えるのは18歳以上です。"
+        },
+        {
+          "type": "p",
+          "text": "dotには、Apple Watchでの利用、専用のメールアドレス、iPhoneアプリとの連携も加わりました。12月22日には、許可を得て会議の音声を文字にし、メモややることをまとめる機能が、BusinessとEnterpriseのmacOS版で始まりました。dotは会議の参加者に自分から名乗らないので、録音の前に全員の許可を取る必要があります。"
+        },
+        {
+          "type": "p",
+          "text": "Skydiveは、Macの画面を見て操作を案内したり、代わりに操作したりする機能です。12月14日に発表され、Proと、BusinessのPremium席に順番に提供されています。Proでは、EEA（欧州経済領域）、英国、スイスは対象外です。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "ChatとWorkの統合（ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+        },
+        {
+          "label": "OpenAIのリリースノート",
+          "url": "https://openai.com/products/release-notes/"
+        },
+        {
+          "label": "GPT-Live-1.2の発表",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "dotの提供拡大の発表",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        },
+        {
+          "label": "dotの使い始め方（ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+        },
+        {
+          "label": "ChatGPTの新機能",
+          "url": "https://learn.chatgpt.com/docs/whats-new"
+        },
+        {
+          "label": "Skydiveの使い方（ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "heading": "技術的な情報：文脈の長さ、料金、性能",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "開発者がAPI（自分のアプリなどからモデルを呼び出す窓口）で使うときの主な仕様です。料金は100万トークンあたりの米ドルです。"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "105万",
+              "label": "一度に扱えるトークン数（APIの場合）"
+            },
+            {
+              "value": "12.8万",
+              "label": "一度に出力できる最大トークン数"
+            },
+            {
+              "value": "8ドル",
+              "label": "入力100万トークンの標準料金"
+            },
+            {
+              "value": "40ドル",
+              "label": "出力100万トークンの標準料金"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "GPT-6.3 Astraの仕様",
+          "columns": [
+            "項目",
+            "内容"
+          ],
+          "rows": [
+            [
+              "APIでの名前",
+              "gpt-6.3-astra"
+            ],
+            [
+              "入力の上限",
+              "922,000トークン"
+            ],
+            [
+              "知識の区切り",
+              "2026年5月18日"
+            ],
+            [
+              "入力できるもの",
+              "文字、画像、音声。動画は専用ツールで扱う"
+            ],
+            [
+              "推論の強さ",
+              "low、medium、high、xhigh、max"
+            ],
+            [
+              "Persistent",
+              "ベータ版。1回の期限は24時間"
+            ],
+            [
+              "再利用した入力",
+              "0.40ドル"
+            ],
+            [
+              "長い入力",
+              "272,000トークンを超えると入力16ドル、出力60ドル"
+            ],
+            [
+              "高速設定",
+              "Fastは標準の2倍の料金。Ultrafastは非対応"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "標準料金はGPT-6.2 Astraと同じです。下の系統はもっと安く、GPT-6.2 Solは入力2ドル・出力10ドル、GPT-6 Lunaは入力0.10ドル・出力0.50ドルです。なお、105万トークンはAPIの数字です。ChatGPTの料金表では、深く考える設定の文脈の長さはPlusが256K（約25.6万）、Proが400K（約40万）とされています。"
+        },
+        {
+          "type": "table",
+          "title": "OpenAIが発表記事に載せた性能の比較",
+          "columns": [
+            "試験",
+            "GPT-6.3 Astra",
+            "Claude Fable 5.2",
+            "Gemini 4 Neon"
+          ],
+          "rows": [
+            [
+              "Terminal-Bench 4.1（プログラミング作業）",
+              "67.3%",
+              "65.8%",
+              "61.2%"
+            ],
+            [
+              "Vals Index v2.3（専門的な仕事）",
+              "71.7%",
+              "70.4%",
+              "69.8%"
+            ],
+            [
+              "AA Intelligence Index v5.0.2（総合）",
+              "64.0",
+              "64.8",
+              "61.5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "総合の指標ではClaude Fable 5.2がわずかに上で、すべてで1位というわけではありません。OpenAI社内の数学研究の問題では、最大設定の67.3%に対し、Persistent modeは78.5%でした。855件のWebサイト制作の依頼でも、評価者は5回に4回近くGPT-6.2 Astraより新モデルの作品を選んだとしています。いずれも同社の発表で、普段の作業で同じ差が出るとは限りません。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "GPT-6.3 Astraのモデル仕様",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        },
+        {
+          "label": "APIの料金表",
+          "url": "https://developers.openai.com/api/docs/pricing.md"
+        },
+        {
+          "label": "Persistent reasoningのガイド",
+          "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning.md"
+        },
+        {
+          "label": "ChatGPTの料金プラン比較",
+          "url": "https://chatgpt.com/pricing/"
+        },
+        {
+          "label": "GPT-6.3 Astraの発表",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "heading": "安全面の評価",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "OpenAIは自社の安全基準で、GPT-6.3 Astraのサイバーセキュリティの能力を、最も高い区分の「Critical」としました。守りの固いシステムの未知の弱点を、人の助けなしに見つけて攻撃に使える水準などを指します。生物・化学と、AI自身の改良に関わる能力は、その下の「High」です。3つとも前のGPT-6.2 Astraと同じ区分です。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "危険度の高いサイバー関連の依頼は、標準の設定で厳しく制限",
+            "ChatGPT、Codex、APIで、問題のある動きを監視",
+            "重大な問題が疑われると、会話を自動で止めることがある",
+            "制限をかわす会話を重ねる試験で、防ぎ切る確率は推定88.4%（前モデルは80.9%）"
+          ]
+        },
+        {
+          "type": "caution",
+          "text": "発表によると、多くの評価は前モデルと同程度でしたが、一部では警告を越えて作業を続けたり、頼まれていない操作をしたりする傾向が強まりました。主に深刻度の低い行動だとしています。送信、購入、削除などを任せるときは、実行前に確認を求めるよう指示し、結果も自分で見てください。"
+        },
+        {
+          "type": "p",
+          "text": "正当なセキュリティの仕事まで止めてしまう場合があることも、OpenAIは認めています。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "GPT-6.3 Astraの安全性資料（System Card）",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astraの発表",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "heading": "Codex CLIの最新版は0.180.0",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Codexは、プログラムを書く、直す、調べるといった作業を手伝うOpenAIの道具です。文字で命令する画面から使うCodex CLIは、12月23日に出た0.180.0が最新の正式版です。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "codex execとcodex reviewで、推論の強さを --effort で指定できる",
+            "作業フォルダーへの書き込みを許す設定では、対象の利用者に限り、承認が要る操作の自動審査が標準になった",
+            "外部の道具に頼んだ長い処理を、途中経過を見ながら待てる",
+            "/export で会話の一部が抜ける不具合などを修正"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "12月15日の0.178.0では、モデルを指定していない新しい会話で、GPT-6.3 Astraが標準になりました（対象のアカウントのみ）。/persistent でPersistent modeの入・切もできます。利用枠を節約したい人は、/model で今のモデルを確かめておくと安心です。"
+        },
+        {
+          "type": "caution",
+          "text": "自動審査は、人の確認を完全に置き換えるものではありません。大切なファイルがあるフォルダーでは、承認の設定を確かめ、控えを取ってから使ってください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Codex CLI 0.180.0のリリース",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+        },
+        {
+          "label": "ChatGPTとCodexの変更履歴",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "直近の更新の流れ",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "2026年11月中旬〜12月の主な更新",
+          "columns": [
+            "日付",
+            "名称",
+            "内容"
+          ],
+          "rows": [
+            [
+              "11月17日",
+              "GPT-6.2 Astra、Sol",
+              "難しい仕事用と日常用の2モデル"
+            ],
+            [
+              "12月2日",
+              "dotの提供拡大",
+              "EEA、英国、スイスにも拡大中"
+            ],
+            [
+              "12月11日",
+              "GPT-6.3 Astra",
+              "音声・動画の理解、Persistent mode"
+            ],
+            [
+              "12月14日",
+              "ChatとWorkの統合",
+              "1つの会話にまとめる。段階的に提供"
+            ],
+            [
+              "12月14日",
+              "Skydive",
+              "Macの操作を手伝う機能"
+            ],
+            [
+              "12月15日",
+              "Codex CLI 0.178.0",
+              "標準モデルをGPT-6.3 Astraに"
+            ],
+            [
+              "12月18日",
+              "GPT-Live-1.2",
+              "カメラや画面を見せながら音声会話"
+            ],
+            [
+              "12月21日",
+              "GPT-6.2 Cyber",
+              "承認された組織向け。弱点の調査や修正の確認"
+            ],
+            [
+              "12月21日",
+              "OpenAI Voyager",
+              "GPT-Adaを少数の組織に先行提供"
+            ],
+            [
+              "12月22日",
+              "dotの会議メモ",
+              "Business、EnterpriseのmacOS版"
+            ],
+            [
+              "12月23日",
+              "Codex CLI 0.180.0",
+              "推論の強さの指定、自動審査など"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2027年1月2日の時点で確認できたOpenAIのリリースノートでは、12月22日の項目が最新でした。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "製品ニュースの一覧",
+          "url": "https://openai.com/news/product-releases/"
+        },
+        {
+          "label": "OpenAIのリリースノート",
+          "url": "https://openai.com/products/release-notes/"
+        },
+        {
+          "label": "APIの変更履歴",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        },
+        {
+          "label": "ChatGPTとCodexの変更履歴",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "label": "dotの提供拡大の発表",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        }
+      ]
+    },
+    {
+      "id": "deadlines",
+      "heading": "提供終了と、いま確認すること",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "次の停止予定は、APIを使うアプリや自動化に関わるものです。ChatGPTの画面で使えるモデルの終了日とは別に扱われます。"
+        },
+        {
+          "type": "table",
+          "title": "APIの主な停止日",
+          "columns": [
+            "停止日",
+            "対象",
+            "公式の移行先"
+          ],
+          "rows": [
+            [
+              "2026年12月11日（終了）",
+              "gpt-5、gpt-5-mini、o3など",
+              "gpt-6.2-solなど"
+            ],
+            [
+              "2027年1月6日",
+              "tts-1、gpt-4o-mini-ttsなど（読み上げ）",
+              "gpt-realtime-2.1-mini"
+            ],
+            [
+              "2027年1月14日",
+              "gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini",
+              "gpt-6-luna"
+            ],
+            [
+              "2027年1月20日",
+              "gpt-realtime、gpt-audioなど",
+              "gpt-realtime-2.1、gpt-audio-1.5など"
+            ],
+            [
+              "2027年2月10日",
+              "gpt-image-2（画像の作成）",
+              "gpt-image-2.6-sunburst、gpt-image-2.6-flare"
+            ],
+            [
+              "2027年2月26日",
+              "whisper-1、gpt-4o-transcribeなど（文字起こし）",
+              "gpt-live-transcribe、gpt-transcribe"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "読み上げの tts-1 の移行先は、これまでと同じ窓口では動きません。名前を変えるだけでは済まないので、早めの確認が必要です。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "ChatGPTだけを使う人：設定の利用状況（Usage）で残りの枠と回復の時刻を見る",
+            "自動で深く考える動きが不要な人：設定の「一般」でオフにする",
+            "APIや連携アプリを使う人：古いモデル名が残っていないか、提供元や担当者に確かめる",
+            "Enterpriseでdotを使う組織：無料期間は1月13日まで。1月14日から課金が始まる"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "APIの提供終了一覧",
+          "url": "https://developers.openai.com/api/docs/deprecations.md"
+        },
+        {
+          "label": "ChatとWorkの統合（ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+        },
+        {
+          "label": "dotの使い始め方（ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+        }
+      ]
+    }
+  ]
+}

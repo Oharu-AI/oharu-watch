@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from digest import load_digest, render_digest
 from feature_page import FEATURE_PATH, format_day, load_reports, render_feature_page
+from updates_page import load_updates, render_update_page, render_update_panel, render_update_section, update_path
 
 ARTICLES_PATH = Path("articles.json")
 INDEX_PATH = Path("index.html")
@@ -27,7 +28,7 @@ CATEGORIES = [
     "Apple（最新公式）",
     "Apple（リーク情報）",
 ]
-STYLE_HREF = "style.css?v=20270103-votes"
+STYLE_HREF = "style.css?v=20270103-updates"
 EXCLUDED_KEYWORDS = ["deepmind"]
 # 「良い／不要」の送り先。実際のURLと合言葉は公開ページに書かず、本人の専用リンクからスマホに保存する。
 VOTE_HOSTS = "https://*.workers.dev"
@@ -49,7 +50,11 @@ def main() -> int:
     INDEX_PATH.write_text(add_security_meta(clean_output(render_index(articles))), encoding="utf-8")
     ARTICLE_PATH.write_text(add_security_meta(clean_output(render_article_page(articles))), encoding="utf-8")
     FEATURE_PATH.write_text(add_security_meta(clean_output(render_feature_page(load_reports()))), encoding="utf-8")
-    print(f"Generated {INDEX_PATH}, {ARTICLE_PATH} and {FEATURE_PATH} with {len(articles)} articles.")
+    header = render_header(count_by_category(articles), edition_label(datetime.now(JST)), "index.html")
+    for slug, update in load_updates().items():
+        page = render_update_page(update, header, STYLE_HREF, READER_SCRIPT)
+        update_path(slug).write_text(add_security_meta(clean_output(page)), encoding="utf-8")
+    print(f"Generated {INDEX_PATH}, {ARTICLE_PATH}, {FEATURE_PATH} and update pages with {len(articles)} articles.")
     return 0
 
 
@@ -157,7 +162,11 @@ def render_header(counts: dict[str, int], edition: str, home: str = "") -> str:
         f'        <a href="{home}#{category_anchor(category)}">{escape(labels[category])}<span class="nav-count">{counts.get(category, 0)}</span></a>'
         for category in CATEGORIES
     )
-    links = f'        <a href="{home}#anthropic">Anthropic<span class="nav-count">{len(load_reports())}</span></a>\n' + links
+    # 公式情報の解説。Anthropicはレポート解説とClaude Codeの最新更新を合わせた数。
+    guides = [("anthropic", "Anthropic", len(load_reports()) + 1), ("openai", "OpenAI", 1), ("gemini", "Gemini", 1)]
+    links = "".join(
+        f'        <a href="{home}#{anchor}">{label}<span class="nav-count">{count}</span></a>\n' for anchor, label, count in guides
+    ) + links
     return f"""<header class="site-header">
     <div class="edition-bar">
       <p><span>{escape(edition)}</span><span>個人朝刊版</span></p>
@@ -210,10 +219,13 @@ def render_index(articles: list[dict[str, Any]]) -> str:
       <p>GitHub Actionsの初回更新が完了すると、ここにOHARU WATCHの記事が並びます。</p>
     </section>"""
     else:
+        updates = load_updates()
         top_section = render_digest(digest) if digest else render_recommendations(recommended_articles)
         main_content = f"""
     {top_section}
-    {render_anthropic_section(load_reports())}
+    {render_anthropic_section(load_reports(), updates["claude-code"])}
+    {render_update_section(updates["openai"])}
+    {render_update_section(updates["gemini"])}
     {category_sections}"""
 
     return f"""<!doctype html>
@@ -340,8 +352,8 @@ def render_category_section(category: str, articles: list[dict[str, Any]]) -> st
     </section>"""
 
 
-def render_anthropic_section(reports: list[dict[str, Any]]) -> str:
-    """Anthropic公式記事の日本語解説。ニュースではないため「良い／不要」と既読（data-read-id）は付けない。"""
+def render_anthropic_section(reports: list[dict[str, Any]], claude_code: dict[str, Any]) -> str:
+    """先頭にClaude Codeの最新更新、続けてAnthropic公式記事の日本語解説。ニュースではないため「良い／不要」と既読（data-read-id）は付けない。"""
     items = "".join(
         f"""
         <article class="article-card">
@@ -353,7 +365,7 @@ def render_anthropic_section(reports: list[dict[str, Any]]) -> str:
     )
     return f"""
     <section class="category-section" id="anthropic">
-      <div class="section-heading"><h2>Anthropic（公式記事の解説）</h2><span>{len(reports)}件</span></div>
+      <div class="section-heading"><h2>Anthropic（最新更新と公式記事の解説）</h2><span>{len(reports) + 1}件</span></div>{render_update_panel(claude_code)}
       <div class="article-list">{items}
       </div>
     </section>"""

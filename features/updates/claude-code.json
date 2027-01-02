@@ -1,0 +1,507 @@
+{
+  "slug": "claude-code",
+  "title_ja": "Claude Code 2.1.358が最新、標準モデルは2.1.354で5.6世代に",
+  "title_en": "Claude Code changelog",
+  "url": "https://code.claude.com/docs/en/changelog",
+  "version": "v2.1.358",
+  "published": "2026-12-24",
+  "checked": "2027-01-02",
+  "lead": "Claude Codeの最新版は2026年12月24日公開の2.1.358です。ただし中身は小さな改善1件で、大きな変更は12月22日の2.1.354にあります。標準のモデルがOpus 5.6とSonnet 5.6に変わり、考える深さの設定は引き継がれません。",
+  "takeaways": [
+    "最新版は2.1.358。大きな変更は2.1.354に入っている",
+    "多くのプランで標準がOpus 5.6に。APIの単価は5.5と同じ",
+    "effortは「medium」から始まり、5.5で保存した設定は引き継がれない",
+    "安定版は2.1.352のままで、5.6世代を使うには2.1.354以上が必要",
+    "ホームフォルダなどを消すrmを拒む確認が加わった",
+    "自動モードを使う人は2027年2月16日までに2.1.345以上へ更新"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "heading": "最新バージョンの要点",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Claude Codeは、ターミナル（文字で操作する画面）やデスクトップアプリ、VS Codeなどで使う、Anthropicのプログラミング支援AIです。使うにはPro、Max、Ultra、Team、Enterpriseのいずれかのプランか、APIを使うConsoleアカウントなどが必要で、無料プランでは使えません。"
+        },
+        {
+          "type": "p",
+          "text": "2027年1月2日の時点で、最新版は2.1.358です。変更履歴に書かれているのは、Windowsの自動モードで、消す対象がはっきり書かれていない rm（削除の命令）を確かめられるようにした改善1件だけです。その前の2.1.355〜2.1.357は「不具合の修正と信頼性の改善」とだけ書かれています。"
+        },
+        {
+          "type": "p",
+          "text": "使い方に関わる大きな変更は2.1.354にあります。Opus 5.6とSonnet 5.6に対応し、多くのプランと提供元で標準のモデルになりました。"
+        },
+        {
+          "type": "table",
+          "title": "配布の種類と版（2027年1月2日時点）",
+          "columns": [
+            "種類",
+            "版",
+            "特徴"
+          ],
+          "rows": [
+            [
+              "latest（最新）",
+              "2.1.358",
+              "出たらすぐ届く"
+            ],
+            [
+              "stable（安定）",
+              "2.1.352",
+              "およそ1週間遅れ。大きな不具合のある版は飛ばす"
+            ]
+          ]
+        },
+        {
+          "type": "caution",
+          "text": "このページの版の公開日は日本時間です。米国の日付で書かれた公式の変更履歴とは、1日ずれる版があります。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "CHANGELOG.md（公式GitHub）",
+          "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+        },
+        {
+          "label": "npmの公開記録（版ごとの公開日時）",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code"
+        },
+        {
+          "label": "導入と更新（公式文書）",
+          "url": "https://code.claude.com/docs/en/setup"
+        }
+      ]
+    },
+    {
+      "id": "new-models",
+      "heading": "標準モデルが5.6世代に変わった",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "2.1.354から、モデル選びで「opus」と書けばOpus 5.6、「sonnet」と書けばSonnet 5.6が動くのが基本です。Pro、Max、Ultra、Teamでは、何も選ばないときのモデルがOpus 5.6になります。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "アカウントに保存したOpus 5.5・Sonnet 5.5の選択は、5.6へ移る。設定ファイルに書いたモデルIDはそのまま",
+            "5.5へ戻すときは /model claude-opus-5-5 と入力する",
+            "effortは「medium」から始まる。5.5で保存したeffortや自動要約の設定は引き継がれないので、/effort と /autocompact で設定し直す",
+            "Enterpriseでは最初はオフ。管理者が許可するまで標準はOpus 5.5のまま",
+            "Amazon Bedrockでは、EU・日本・オーストラリアは5.6用の設定ができるまで古いOpusとSonnetのまま。Microsoft Foundryの標準はSonnet 5.6"
+          ]
+        },
+        {
+          "type": "term",
+          "term": "effort（考える深さ）",
+          "text": "答える前にどれだけ考えるかの段階です。low、medium、high、xhigh、maxがあります。公式文書は、名前の変更のような小さな直しにはlow、範囲のはっきりした日常の開発にはmedium、見落としが心配な不具合の修正にはhighを勧めています。"
+        },
+        {
+          "type": "caution",
+          "text": "Opus 5.6は、Anthropicが対象と認めた組織を除き、データの保存が必要なモデルです。保存しない契約（ZDR）の組織でエラーが出たら、Opus 5.5に切り替える方法が案内されています。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "モデルの設定（公式文書）",
+          "url": "https://code.claude.com/docs/en/model-config"
+        },
+        {
+          "label": "データを保存しない契約での利用（公式文書）",
+          "url": "https://code.claude.com/docs/en/zero-data-retention"
+        }
+      ]
+    },
+    {
+      "id": "daily-use",
+      "heading": "ふだんの使い方に関わる変更",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "2.1.347から2.1.354までの変更から、日常の操作に影響しやすいものを選びました。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "考える深さをキーで変更：Shift+上下キー。Macの標準ターミナルではCtrl+Xのあとに = か -（2.1.354。会社の中継サーバー経由などでは使えない）",
+            "ファイルの受け渡し：対応する外部サービスへ手元のファイルを送れる。サービスごとに、最初の1件の前に確認が出る。TeamとEnterpriseでは所有者が機能をオンにする（2.1.354）",
+            "二重に開いたときの知らせ：デスクトップアプリや別のターミナルで開いたままの会話をターミナルで再開すると、知らせが出る（2.1.354）",
+            "/goal の指示は4,000字から8,000字に拡大。達成後に早く止まるようになった（2.1.354）",
+            "/usage の統計でトークン数が2〜3倍に見えていた不具合を修正。表示される合計は減る（2.1.354）",
+            "日本語などでコマンド名を打つと「/」のメニューが閉じる不具合を修正（2.1.352）",
+            "同時に動かせるサブエージェント（作業を分担するAI）の標準の上限が20から64に。メモリが4GB以下なら32（2.1.349）",
+            "自動メモリのMEMORY.mdは、必ず守る指示としては扱われなくなった。厳しい決まりはCLAUDE.mdに書く（2.1.348）"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "CHANGELOG.md（公式GitHub）",
+          "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+        },
+        {
+          "label": "モデルの設定（公式文書）",
+          "url": "https://code.claude.com/docs/en/model-config"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "heading": "安全と権限の変更",
+      "blocks": [
+        {
+          "type": "term",
+          "term": "自動モード",
+          "text": "操作のたびに人へ聞く代わりに、別の安全確認の仕組みが命令を調べ、問題がなければ進める方式です。ターミナルとVS Codeでは標準の始まり方です。公式文書は、確認の回数は減るものの安全を保証するものではないと断っています。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "macOS・Linux・WSLで、ホームフォルダ、ディスク全体、システムの上位フォルダを消す rm を拒む。スクリプトの中でも働く（2.1.347。一部の環境は対象外）",
+            "Windowsでは、Git Bashの命令に直接書いた、ホームフォルダを消す rm だけを拒む。スクリプトやPowerShellは対象外（2.1.348）",
+            "自動モードが止めた操作を、その場で許可できる画面を追加。ターミナルの命令なら Ctrl+X のあと o で1回だけ、y で常に許可（2.1.347）",
+            "自動モードは、安全確認で問題ありとされた「フォルダごとの削除」を、確認ルールがあっても先に止める。許可すれば続けられる場合もある（2.1.352）",
+            "-prune と -delete を併用した find が、除外したはずのフォルダの中まで消す不具合があり、この形の命令は拒むようになった（macOSとLinux、2.1.353）",
+            "サンドボックス内の命令は、SSHやクラウドの保存済みログイン情報を標準では読めなくなった（2.1.341。デスクトップアプリでは一部を除き見合わせ中）"
+          ]
+        },
+        {
+          "type": "term",
+          "term": "サンドボックス",
+          "text": "AIが動かす命令に、書き込める場所や通信先の制限をかける仕組みです。たとえば、作業フォルダの外のファイルを書き換える命令を失敗させられます。最初はオフで、macOS、Linux、WSL2で使えます。公式文書は、完全な防壁ではないとしています。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "CHANGELOG.md（公式GitHub）",
+          "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+        },
+        {
+          "label": "権限モード（公式文書）",
+          "url": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "label": "サンドボックスの概要（公式文書）",
+          "url": "https://code.claude.com/docs/en/sandboxing"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "heading": "技術的な情報：性能・料金・安全対策",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "モデルの仕様（料金はAPIの100万トークンあたり、米ドル）",
+          "columns": [
+            "項目",
+            "Opus 5.6",
+            "Sonnet 5.6"
+          ],
+          "rows": [
+            [
+              "モデルID",
+              "claude-opus-5-6",
+              "claude-sonnet-5-6"
+            ],
+            [
+              "入力／出力",
+              "4ドル／20ドル",
+              "2ドル／10ドル"
+            ],
+            [
+              "キャッシュの読み出し",
+              "0.20ドル",
+              "0.10ドル"
+            ],
+            [
+              "文脈の長さ",
+              "100万トークン",
+              "100万トークン"
+            ],
+            [
+              "一度の最大出力",
+              "12.8万トークン",
+              "12.8万トークン"
+            ],
+            [
+              "effortの初期値",
+              "medium",
+              "medium"
+            ],
+            [
+              "確かな知識の範囲",
+              "2026年10月まで",
+              "2026年10月まで"
+            ]
+          ]
+        },
+        {
+          "type": "term",
+          "term": "文脈の長さ",
+          "text": "一度に覚えておける量です。公式文書は、100万トークンを英語でおよそ55万5千語としています。Claude Codeは標準では約40万トークンを目安に会話を自動で要約し、費用を抑えます。上限まで使うには /autocompact 1M と入力します。"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "57.6%",
+              "label": "Opus 5.6のFrontierCode 2.0（5.5は47.3%）"
+            },
+            {
+              "value": "73.0%",
+              "label": "Opus 5.6のTerminal-Bench 4.1（5.5は69.2%）"
+            },
+            {
+              "value": "52.1%",
+              "label": "Sonnet 5.6のFrontierCode 2.0（5.5は42.2%）"
+            },
+            {
+              "value": "67.9%",
+              "label": "Sonnet 5.6のTerminal-Bench 4.1（5.5は68.8%）"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "数字は、プログラミングの作業を測る2つのテストについて、Anthropicが発表で示したものです。Sonnet 5.6は、Terminal-Bench 4.1では前の世代をわずかに下回っています。"
+        },
+        {
+          "type": "p",
+          "text": "単価は前の世代と同じですが、かかる費用は同じとは限りません。発表では、Sonnet 5.6はClaude Codeの標準設定で費用が約10%増えるとしています。費用を抑えたいときは、effortをlowにする方法が挙げられています。"
+        },
+        {
+          "type": "p",
+          "text": "高速モードは、速さの代わりに単価が上がる設定です。Opus 5.6ではGoogle Cloudで使えますが、Anthropicに直接つなぐ場合はまだ一般提供されていません。高速モードがオンの新しい会話は、Opus 5.5で始まることがあります。"
+        },
+        {
+          "type": "p",
+          "text": "Opus 5.6では、生物学、サイバー攻撃、暗号の解読、大規模言語モデルの事前学習に関わる依頼が自動の審査にかかると、多くの場合、前のモデルに切り替わって知らせが出ます。Anthropicは、問題のない作業まで止まる場合があると認めています。会話は切り替わったモデルで続くので、戻すときは /model を使います。切り替えの前に確認させる設定も /config にあります。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Opus 5.6 / Sonnet 5.6 の公式発表",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "モデル一覧（公式文書）",
+          "url": "https://platform.claude.com/docs/en/models/overview"
+        },
+        {
+          "label": "料金（公式文書）",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "label": "モデルの設定（公式文書）",
+          "url": "https://code.claude.com/docs/en/model-config"
+        },
+        {
+          "label": "高速モード（公式文書）",
+          "url": "https://code.claude.com/docs/en/fast-mode"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "直近の更新の流れ",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "2026年11月〜12月の主な版（日本時間）",
+          "columns": [
+            "日付",
+            "版",
+            "主な内容"
+          ],
+          "rows": [
+            [
+              "12月24日",
+              "2.1.358",
+              "Windowsの自動モードで、rmの確認を改善"
+            ],
+            [
+              "12月22〜23日",
+              "2.1.355〜357",
+              "不具合の修正のみ"
+            ],
+            [
+              "12月22日",
+              "2.1.354",
+              "Opus 5.6とSonnet 5.6に対応。ファイルの受け渡し"
+            ],
+            [
+              "12月19日",
+              "2.1.353",
+              "MCPサーバーのスキルが正式提供に。findの削除の不具合に対応"
+            ],
+            [
+              "12月18日",
+              "2.1.352",
+              "積み重ねたブランチをまとめて見る /code-review --stack"
+            ],
+            [
+              "12月17日",
+              "2.1.349〜351",
+              "同時に動くサブエージェントの上限を拡大。350と351は修正のみ"
+            ],
+            [
+              "12月16日",
+              "2.1.348",
+              "MEMORY.mdの扱いを変更。Windowsのrm対策"
+            ],
+            [
+              "12月15日",
+              "2.1.347",
+              "危険なrmを拒む確認。自動モードが止めた操作の許可画面"
+            ],
+            [
+              "12月11日",
+              "2.1.345",
+              "更新内容を見る /changelog（旧 /release-notes）"
+            ],
+            [
+              "12月10日",
+              "2.1.341",
+              "サンドボックスでログイン情報を保護"
+            ],
+            [
+              "12月2日",
+              "2.1.334",
+              "約40万トークンでの自動要約を段階的に開始"
+            ],
+            [
+              "11月21日",
+              "2.1.330",
+              "定期作業と /loop の期間が最長7日から30日に"
+            ],
+            [
+              "11月10日",
+              "2.1.321",
+              "Fable 5.2に対応"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "CHANGELOG.md（公式GitHub）",
+          "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+        },
+        {
+          "label": "npmの公開記録（版ごとの公開日時）",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "heading": "更新方法と、期限のある注意点",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "版の確認：ターミナルで claude --version",
+            "今すぐ更新：claude update。入れ直した版は、次に起動したときから使われる",
+            "公式の導入手順（ネイティブ版）で入れた場合は、自動で更新される",
+            "Homebrewは brew upgrade claude-code（最新を追う種類は claude-code@latest）、WinGetは winget upgrade Anthropic.ClaudeCode。どちらも標準では自動更新されない",
+            "デスクトップアプリ：中のClaude Codeはターミナル版とは別物。Codeタブで /status と入力すると版が分かる。更新はアプリの「Check for Updates…」から",
+            "調子が悪いとき：claude doctor で設定や更新の状態を調べる"
+          ]
+        },
+        {
+          "type": "caution",
+          "text": "安定版（2.1.352）は、公式文書が5.6世代に必要としている2.1.354にまだ届いていません。5.6世代を使うには、/config の「Auto-update channel」で最新版の配布に切り替えます。Homebrewの場合は claude-code@latest を使います。"
+        },
+        {
+          "type": "table",
+          "title": "期限と提供終了",
+          "columns": [
+            "時期",
+            "内容"
+          ],
+          "rows": [
+            [
+              "2027年1月4日 午前9時（日本時間）",
+              "年末の利用上限の引き上げ（最大2倍）が終了。対象は条件を満たす有料プラン"
+            ],
+            [
+              "1月5日以降",
+              "会社の中継サーバーなどを通す有料プランで、通信先が /v1/messages/ 以下にも広がる。許可の設定を確認"
+            ],
+            [
+              "1月8日",
+              "Amazon BedrockでOpus 4.1が終了"
+            ],
+            [
+              "1月22日",
+              "Claude APIでOpus 4.5が終了"
+            ],
+            [
+              "2月16日（日本時間では17日 午前3時）",
+              "自動モードの古い安全確認が終了。2.1.345より前の版では、確認の画面が出たり、操作が拒まれたりすることがある"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pro、Max、Ultraでは、2026年12月17日にSonnet 4.6がモデルの一覧から外れました。使い続けたい場合は claude --model claude-sonnet-4-6 で起動する方法が案内されています。"
+        },
+        {
+          "type": "caution",
+          "text": "環境変数 CLAUDE_CONFIG_DIR を使っている人は、2.1.347から ~/.claude の指示が読み込まれなくなっています。必要なら、変更履歴の手順で読み込みを足してください。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "導入と更新（公式文書）",
+          "url": "https://code.claude.com/docs/en/setup"
+        },
+        {
+          "label": "デスクトップアプリ（公式文書）",
+          "url": "https://code.claude.com/docs/en/desktop"
+        },
+        {
+          "label": "Claude Code 公式の変更履歴（公式文書）",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "Opus 5.6 / Sonnet 5.6 の公式発表",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "自動モードの安全確認の変更（公式文書）",
+          "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing"
+        },
+        {
+          "label": "モデルの提供終了予定（公式文書）",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "モデルの設定（公式文書）",
+          "url": "https://code.claude.com/docs/en/model-config"
+        }
+      ]
+    }
+  ]
+}

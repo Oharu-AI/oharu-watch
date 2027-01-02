@@ -2,6 +2,18 @@
 
 最終更新: 2027-01-02（Claude）
 
+## 2027-01-02 Claude Code・OpenAI・Geminiの最新バージョン要約を追加（Claude）
+
+- 目的: Anthropicの先頭にClaude Codeの最新更新を載せ、上のタグに「OpenAI」「Gemini」を足す（本人依頼）。
+- 動き: 一覧の `#anthropic` の先頭、`#openai`、`#gemini` に要約の枠を出し、題名を押すと `update-claude-code.html`、`update-openai.html`、`update-gemini.html` が開く。
+- 中身: `features/updates/*.json`（Opus 5.6・effort highの3体が公式情報を読んで執筆）。表示: `updates_page.py`、`generate_html.py`、`style.css`。
+- 守ること: 全文訳にしない。出典は各社の公式サイト・公式GitHub・公式npmだけ（`updates_page.py` の `PRODUCTS` で制限し、外れるとエラー）。`update.yml` の2か所の `update-*.html` を消すと404になる。
+- 内容の時点: 2027-01-02。Claude Code 2.1.358、GPT-6.3 Astra（Codex CLI 0.180.0）、Gemini Helium（Gemini CLI 0.74.1）。
+- **自動では更新されない。** 新しい版が出たらJSONを書き直し、`version`・`published`・`checked` を変える。1月中に期限が来る項目（1/4、1/6、1/8、1/12、1/14、1/20、1/22）が多いので、過ぎたら見直す。
+- 確認済み: 自動テスト43件成功。幅375・1100・1280pxで一覧と3ページの横はみ出しなし、タグの移動、文字サイズ「大」で題字の帯が収まること（1100・1200・1280px）。主な数字は執筆とは別に公式ページでもう一度照合した（全項目ではない）。
+- 未確認: OpenAIのヘルプにあるモデル／ChatGPTのリリースノート2ページは読めず、openai.comのリリースノートなどで代用した。1月12日のキャッシュ有料化がGemini Heliumに及ぶかは公式で確定できず、ページにもそう書いた。
+- 公開状況: ブランチ `claude/project-thread-k3cpvu`。mainに入ると自動で公開される。生成ページは自動更新と衝突するため含めていない。
+
 ## 2027-01-02 上のタグに「Anthropic」を追加（Claude）
 
 - 目的: Anthropic公式記事の解説を、上のタグ（カテゴリの帯）から開けるようにする（本人依頼）。

@@ -4,7 +4,9 @@ import re
 import unittest
 
 from feature_page import load_reports, render_block, render_feature_page, source_url
+from updates_page import PRODUCTS, load_updates, official_url, render_update_page, update_path
 from generate_html import (
+    READER_SCRIPT,
     add_security_meta,
     article_image,
     render_article_page,
@@ -105,6 +107,42 @@ class AnthropicTagTest(unittest.TestCase):
         self.assertNotIn("data-read-id", section)
         self.assertIn('href="index.html#anthropic"', render_article_page([]))
         self.assertIn('href="index.html#anthropic"', feature)
+
+
+class UpdatePagesTest(unittest.TestCase):
+    def test_tags_lead_to_each_update_and_claude_code_comes_first(self):
+        page = render_index([{"id": "a", "title": "見出し", "category": "AI最新情報（国内）"}])
+        for slug, product in PRODUCTS.items():
+            self.assertIn(f'<a href="#{product["anchor"]}">', page)
+            section = page.split(f'id="{product["anchor"]}"')[1].split("</section>")[0]
+            self.assertIn(f'href="{update_path(slug)}"', section)
+            self.assertNotIn("data-read-id", section)
+            self.assertIn(f'href="index.html#{product["anchor"]}"', render_article_page([]))
+            self.assertIn(f'href="index.html#{product["anchor"]}"', render_feature_page(load_reports()))
+        anthropic = page.split('id="anthropic"')[1].split("</section>")[0]
+        self.assertLess(anthropic.index("update-claude-code.html"), anthropic.index("anthropic-rsi.html"))
+
+    def test_update_pages_have_sources_and_working_anchors(self):
+        for slug, update in load_updates().items():
+            self.assertEqual(update["slug"], slug)
+            page = add_security_meta(render_update_page(update, "", "style.css", READER_SCRIPT))
+            ids = re.findall(r' id="([^"]+)"', page)
+            self.assertEqual(len(ids), len(set(ids)))
+            for anchor in re.findall(r'href="#([^"]+)"', page):
+                self.assertIn(anchor, ids)
+            for section in update["sections"]:
+                self.assertTrue(section["sources"], section["id"])
+            self.assertNotIn(" style=", page)
+
+    def test_only_official_sources_are_allowed(self):
+        self.assertTrue(official_url("https://github.com/openai/codex/releases", "openai"))
+        for bad in ["javascript:alert(1)", "http://openai.com/", "https://openai.com.evil.example/", "https://notopenai.com/", "https://github.com/someone/openai/"]:
+            with self.assertRaises(ValueError, msg=bad):
+                official_url(bad, "openai")
+
+    def test_workflow_publishes_the_update_pages(self):
+        with open(".github/workflows/update.yml", encoding="utf-8") as file:
+            self.assertEqual(file.read().count("update-*.html"), 2)
 
 
 class FeaturePageTest(unittest.TestCase):
