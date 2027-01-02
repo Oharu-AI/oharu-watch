@@ -1032,7 +1032,11 @@ def parse_feed(xml_text: str, feed: dict[str, Any]) -> list[FeedItem]:
                 "{http://purl.org/dc/elements/1.1/}date",
             ],
         )
-        published_at = parse_datetime(published_raw).isoformat()
+        # 掲載日が分からない記事は載せない（取得した日時をニュースの日付として見せないため）。
+        published = try_parse_datetime(published_raw)
+        if published is None:
+            continue
+        published_at = published.isoformat()
 
         if not title or not is_http_url(url):
             continue
@@ -1447,12 +1451,17 @@ def make_title_reader_friendly(
 
 
 def parse_datetime(value: str) -> datetime:
+    return try_parse_datetime(value) or datetime.now(timezone.utc)
+
+
+def try_parse_datetime(value: Any) -> datetime | None:
+    """日時として読めなければ None。"""
     if isinstance(value, datetime):
         date = value
     else:
         text = str(value or "").strip()
         if not text:
-            return datetime.now(timezone.utc)
+            return None
         try:
             date = parsedate_to_datetime(text)
         except (TypeError, ValueError):
@@ -1460,7 +1469,7 @@ def parse_datetime(value: str) -> datetime:
             try:
                 date = datetime.fromisoformat(normalized)
             except ValueError:
-                return datetime.now(timezone.utc)
+                return None
     if date.tzinfo is None:
         date = date.replace(tzinfo=timezone.utc)
     return date.astimezone(timezone.utc)

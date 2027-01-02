@@ -140,10 +140,10 @@ def render_digest(data: dict[str, Any]) -> str:
     more = f'<div class="front-more">{"".join(stories[6:])}</div>' if stories[6:] else ""
     return f"""
     <section class="front" aria-labelledby="front-title">
-      <div class="section-heading"><h2 id="front-title">今朝の{len(stories)}本</h2><span>{made.month}月{made.day}日 {made:%H:%M} AIが要約</span></div>
+      <div class="section-heading"><h2 id="front-title">今朝の{len(stories)}本</h2><span>AIが要約</span></div>
       <div class="front-grid">{columns}</div>
       {more}
-      <p class="front-note">AIが元記事を読んで書いた要約です。大事な判断の前に、見出しから元記事を確認してください。</p>
+      <p class="front-note">日付は元記事の掲載日（日本時間）です。{made.month}月{made.day}日 {made:%H:%M}に、AIが元記事を読んで要約しました。大事な判断の前に、見出しから元記事を確認してください。</p>
     </section>"""
 
 

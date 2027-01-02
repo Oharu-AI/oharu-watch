@@ -157,10 +157,11 @@ class GlobalArticleTranslationTest(unittest.TestCase):
 
 RSS_WITH_HOSTILE_LINKS = """<?xml version="1.0"?>
 <rss version="2.0"><channel>
-  <item><title>Safe article</title><link>https://example.com/ok</link><description>ok</description></item>
-  <item><title>Script link</title><link>javascript:alert(document.cookie)</link><description>x</description></item>
-  <item><title>Local file link</title><link>file:///etc/passwd</link><description>x</description></item>
-  <item><title>Relative link</title><link>/translate-update/</link><description>x</description></item>
+  <item><title>Safe article</title><link>https://example.com/ok</link><pubDate>Sat, 02 Jan 2027 08:00:00 +0900</pubDate><description>ok</description></item>
+  <item><title>Script link</title><link>javascript:alert(document.cookie)</link><pubDate>Sat, 02 Jan 2027 08:00:00 +0900</pubDate><description>x</description></item>
+  <item><title>Local file link</title><link>file:///etc/passwd</link><pubDate>Sat, 02 Jan 2027 08:00:00 +0900</pubDate><description>x</description></item>
+  <item><title>Relative link</title><link>/translate-update/</link><pubDate>Sat, 02 Jan 2027 08:00:00 +0900</pubDate><description>x</description></item>
+  <item><title>No date</title><link>https://example.com/nodate</link><description>x</description></item>
 </channel></rss>"""
 
 
@@ -176,6 +177,8 @@ class UrlSafetyTest(unittest.TestCase):
         feed = {"category": "AI最新情報（国外）", "source": "Test", "url": "https://example.com/feed", "filter_keywords": False}
         items = parse_feed(RSS_WITH_HOSTILE_LINKS, feed)
         self.assertEqual([item.url for item in items], ["https://example.com/ok"])
+        # 日付はニュースの掲載日。日付の無い記事(nodate)は、取得日時で埋めずに載せない。
+        self.assertEqual(items[0].published_at, "2027-01-01T23:00:00+00:00")
 
     def test_fetch_text_refuses_non_http_urls_without_opening_them(self):
         with patch("fetch_news.urllib.request.urlopen") as urlopen:
