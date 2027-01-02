@@ -249,4 +249,7 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; }
   .detail-block { padding: 16px; }
 }
 
+/* 幅の狭いスマホでは題字の札がはみ出すので出さない */
+@media (max-width: 359px) { .brand-badge { display: none; } }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
